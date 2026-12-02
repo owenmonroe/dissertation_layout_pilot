@@ -1,0 +1,85 @@
+{
+  "page_image": "/Users/owenmonroe/Desktop/GitHub/dissertation_layout_pilot/build_texts/v7_masthead_check/images/masthead_saturday_images/masthead_saturday_page_065.png",
+  "regions": [
+    {
+      "type": "abandon",
+      "score": 0.7921,
+      "bbox": [
+        1753.9,
+        3109.1,
+        1833.3,
+        3154.6
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.6402,
+      "bbox": [
+        326.4,
+        3372.6,
+        751.5,
+        3464.8
+      ]
+    },
+    {
+      "type": "figure",
+      "score": 0.4484,
+      "bbox": [
+        96.6,
+        277.4,
+        1968.3,
+        3306.0
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.4347,
+      "bbox": [
+        1380.6,
+        3380.6,
+        1838.0,
+        3466.3
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.3132,
+      "bbox": [
+        155.3,
+        3133.8,
+        356.2,
+        3185.7
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.3067,
+      "bbox": [
+        184.5,
+        419.4,
+        889.3,
+        493.8
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.2525,
+      "bbox": [
+        359.1,
+        3100.8,
+        1791.0,
+        3192.8
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.2106,
+      "bbox": [
+        1209.7,
+        219.1,
+        1990.4,
+        381.8
+      ]
+    }
+  ]
+}

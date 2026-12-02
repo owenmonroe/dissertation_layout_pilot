@@ -1,0 +1,185 @@
+{
+  "page_image": "/Users/owenmonroe/Desktop/GitHub/dissertation_layout_pilot/build_texts/v7_masthead_check/images/masthead_penny_images/masthead_penny_page_023.png",
+  "regions": [
+    {
+      "type": "plain text",
+      "score": 0.9746,
+      "bbox": [
+        1038.2,
+        2202.6,
+        1890.9,
+        2717.6
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9721,
+      "bbox": [
+        158.7,
+        1785.9,
+        1015.1,
+        2439.2
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9704,
+      "bbox": [
+        1036.9,
+        1788.3,
+        1891.3,
+        2200.0
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9669,
+      "bbox": [
+        163.2,
+        2438.6,
+        1015.4,
+        2716.6
+      ]
+    },
+    {
+      "type": "figure",
+      "score": 0.9645,
+      "bbox": [
+        180.3,
+        386.2,
+        1851.4,
+        1730.0
+      ]
+    },
+    {
+      "type": "figure_caption",
+      "score": 0.8911,
+      "bbox": [
+        692.9,
+        1738.8,
+        1349.1,
+        1772.6
+      ]
+    },
+    {
+      "type": "isolate_formula",
+      "score": 0.8798,
+      "bbox": [
+        314.3,
+        2721.2,
+        515.1,
+        2785.6
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.7816,
+      "bbox": [
+        773.3,
+        115.9,
+        1262.7,
+        155.2
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.6921,
+      "bbox": [
+        156.9,
+        114.8,
+        397.2,
+        154.3
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.6867,
+      "bbox": [
+        313.0,
+        2969.3,
+        715.9,
+        3057.8
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.571,
+      "bbox": [
+        1840.0,
+        113.0,
+        1886.5,
+        150.1
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.5704,
+      "bbox": [
+        356.8,
+        304.6,
+        1684.3,
+        354.5
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.5528,
+      "bbox": [
+        1504.0,
+        2734.1,
+        1754.3,
+        2776.5
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.4496,
+      "bbox": [
+        1319.7,
+        2978.4,
+        1758.4,
+        3057.9
+      ]
+    },
+    {
+      "type": "isolate_formula",
+      "score": 0.4442,
+      "bbox": [
+        1504.0,
+        2734.1,
+        1754.3,
+        2776.5
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.3401,
+      "bbox": [
+        0.6,
+        1393.7,
+        77.9,
+        2962.9
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.3094,
+      "bbox": [
+        1.1,
+        1410.9,
+        77.5,
+        3001.3
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.2251,
+      "bbox": [
+        2.7,
+        1659.3,
+        71.6,
+        3015.9
+      ]
+    }
+  ]
+}

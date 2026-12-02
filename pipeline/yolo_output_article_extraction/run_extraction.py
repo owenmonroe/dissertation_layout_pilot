@@ -125,44 +125,54 @@ def save_check_image(pg, article_of: dict, out_path: Path) -> None:
     image.save(out_path, quality=85)
 
 
+def read_page(mag: str, n: int, ocr: str = "docai"):
+    """One page through the page-level steps: boxes, words, clean-up, rules,
+    masthead, reading order, and what the page itself reads (printed page,
+    issue start, number, date). Nothing from other pages is used. Returns the
+    page and its row for the pages table."""
+    pg = load_page(mag, n)
+    use_docai = ocr == "docai" and docai_json_path(mag, n).exists()
+    unboxed = assign_docai_text(pg) if use_docai else assign_tesseract_text(pg)
+    unboxed = recover_unboxed(pg, unboxed)
+    split_headings(pg)
+    split_footnote_tails(pg)
+    strip_junk_tails(pg)
+    split_heading_tails(pg)
+    clean_marks(pg)
+    drop_empty(pg)
+    promote_content(pg)
+    mark_rules(pg)
+    mark_masthead(pg)
+    mark_foot_issue(pg)
+    order_regions(pg)
+    # Unboxed text joins the masthead text: masthead lines YOLO drew no box
+    # for (e.g. the issue number) are found there.
+    meta = page_metadata(pg, " | ".join(l.text for l in unboxed))
+    masthead_text = " | ".join([r.text for r in pg.regions if r.role == "masthead" and r.text]
+                               + ([t] if (t := picture_masthead_text(pg)) else []))
+    row = {
+        "magazine": mag, "page": n, **meta, "issue_start": pg.issue_start,
+        "masthead_text": masthead_text or None,
+        "ocr": "docai" if use_docai else "tesseract",
+        "n_boxes": len(pg.regions),
+        "n_content": sum(1 for r in pg.regions if r.order),
+        "n_dropped": sum(1 for r in pg.regions if r.role == "dropped"),
+        "n_recovered": sum(1 for r in pg.regions if r.yolo_type == "unboxed_ocr"),
+        "unboxed_lines": len(unboxed),
+        "unboxed_text": " | ".join(l.text for l in unboxed),
+        "page_image": str(pg.image_path.relative_to(REPO_ROOT)),
+    }
+    return pg, row
+
+
 def extract(mag: str, page_spec: str | None = None, ocr: str = "docai") -> dict:
     """Run the pipeline for one magazine in memory: returns the pages, the
     articles, the region -> article map, and the three tables. Writes nothing."""
     pages, page_rows = [], []
     for n in parse_pages(page_spec, mag):
-        pg = load_page(mag, n)
-        use_docai = ocr == "docai" and docai_json_path(mag, n).exists()
-        unboxed = assign_docai_text(pg) if use_docai else assign_tesseract_text(pg)
-        unboxed = recover_unboxed(pg, unboxed)
-        split_headings(pg)
-        split_footnote_tails(pg)
-        strip_junk_tails(pg)
-        split_heading_tails(pg)
-        clean_marks(pg)
-        drop_empty(pg)
-        promote_content(pg)
-        mark_rules(pg)
-        mark_masthead(pg)
-        mark_foot_issue(pg)
-        order_regions(pg)
+        pg, row = read_page(mag, n, ocr)
         pages.append(pg)
-        # Unboxed text joins the masthead text: masthead lines YOLO drew no box
-        # for (e.g. the issue number) are found there.
-        meta = page_metadata(pg, " | ".join(l.text for l in unboxed))
-        masthead_text = " | ".join([r.text for r in pg.regions if r.role == "masthead" and r.text]
-                                   + ([t] if (t := picture_masthead_text(pg)) else []))
-        page_rows.append({
-            "magazine": mag, "page": n, **meta, "issue_start": pg.issue_start,
-            "masthead_text": masthead_text or None,
-            "ocr": "docai" if use_docai else "tesseract",
-            "n_boxes": len(pg.regions),
-            "n_content": sum(1 for r in pg.regions if r.order),
-            "n_dropped": sum(1 for r in pg.regions if r.role == "dropped"),
-            "n_recovered": sum(1 for r in pg.regions if r.yolo_type == "unboxed_ocr"),
-            "unboxed_lines": len(unboxed),
-            "unboxed_text": " | ".join(l.text for l in unboxed),
-            "page_image": str(pg.image_path.relative_to(REPO_ROOT)),
-        })
+        page_rows.append(row)
 
     duplicates = find_duplicates(pages)
     for pg in pages:

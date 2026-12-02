@@ -1,0 +1,255 @@
+{
+  "page_image": "/Users/owenmonroe/Desktop/GitHub/dissertation_layout_pilot/build_texts/v7_masthead_check/images/masthead_saturday_images/masthead_saturday_page_075.png",
+  "regions": [
+    {
+      "type": "plain text",
+      "score": 0.9724,
+      "bbox": [
+        1146.3,
+        2166.8,
+        2043.5,
+        3041.2
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9615,
+      "bbox": [
+        218.9,
+        2285.5,
+        1117.2,
+        2943.1
+      ]
+    },
+    {
+      "type": "figure_caption",
+      "score": 0.8702,
+      "bbox": [
+        903.0,
+        2093.1,
+        1447.1,
+        2128.7
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.8024,
+      "bbox": [
+        578.5,
+        2177.0,
+        753.4,
+        2224.5
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.7536,
+      "bbox": [
+        221.3,
+        121.9,
+        927.9,
+        284.8
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.7325,
+      "bbox": [
+        224.8,
+        2957.8,
+        1123.9,
+        3055.7
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.7188,
+      "bbox": [
+        1273.3,
+        319.5,
+        1530.2,
+        383.2
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.7097,
+      "bbox": [
+        1275.5,
+        102.5,
+        2038.8,
+        275.1
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.6828,
+      "bbox": [
+        618.0,
+        324.9,
+        915.4,
+        389.6
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.6512,
+      "bbox": [
+        1806.7,
+        310.7,
+        2038.6,
+        394.0
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.6404,
+      "bbox": [
+        199.5,
+        323.4,
+        917.1,
+        393.7
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.5953,
+      "bbox": [
+        328.9,
+        3285.7,
+        750.0,
+        3378.1
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.5695,
+      "bbox": [
+        488.4,
+        554.2,
+        1740.1,
+        615.3
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.5671,
+      "bbox": [
+        202.1,
+        324.3,
+        447.8,
+        396.3
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.518,
+      "bbox": [
+        244.4,
+        2233.2,
+        1084.9,
+        2274.5
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.4788,
+      "bbox": [
+        1499.0,
+        3295.8,
+        1715.1,
+        3378.4
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.469,
+      "bbox": [
+        2.9,
+        1642.9,
+        81.5,
+        3291.6
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.3326,
+      "bbox": [
+        962.2,
+        35.9,
+        1257.4,
+        427.7
+      ]
+    },
+    {
+      "type": "figure",
+      "score": 0.3043,
+      "bbox": [
+        253.9,
+        615.6,
+        2002.4,
+        2090.3
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.2875,
+      "bbox": [
+        488.4,
+        554.2,
+        1740.1,
+        615.3
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.2243,
+      "bbox": [
+        1829.9,
+        3032.6,
+        1892.3,
+        3065.8
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.2239,
+      "bbox": [
+        2.3,
+        1650.7,
+        81.2,
+        3316.9
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.2219,
+      "bbox": [
+        244.4,
+        2233.2,
+        1084.9,
+        2274.5
+      ]
+    },
+    {
+      "type": "figure",
+      "score": 0.2186,
+      "bbox": [
+        257.4,
+        631.8,
+        1998.3,
+        2089.6
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.2019,
+      "bbox": [
+        224.8,
+        2957.8,
+        1123.9,
+        3055.7
+      ]
+    }
+  ]
+}

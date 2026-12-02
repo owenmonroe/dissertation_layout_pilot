@@ -1,0 +1,175 @@
+{
+  "page_image": "/Users/owenmonroe/Desktop/GitHub/dissertation_layout_pilot/build_texts/v7_masthead_check/images/masthead_penny_images/masthead_penny_page_022.png",
+  "regions": [
+    {
+      "type": "plain text",
+      "score": 0.9789,
+      "bbox": [
+        1090.6,
+        774.9,
+        1990.1,
+        1515.1
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9754,
+      "bbox": [
+        1110.3,
+        2024.6,
+        2009.9,
+        2369.4
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9739,
+      "bbox": [
+        1084.1,
+        148.4,
+        1980.7,
+        774.0
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9728,
+      "bbox": [
+        1102.4,
+        1640.1,
+        2000.9,
+        2024.3
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9717,
+      "bbox": [
+        194.3,
+        1844.9,
+        1090.8,
+        3055.1
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9671,
+      "bbox": [
+        1120.3,
+        2367.8,
+        2017.9,
+        3000.2
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9592,
+      "bbox": [
+        171.3,
+        328.1,
+        1064.2,
+        1844.1
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9267,
+      "bbox": [
+        1097.8,
+        1515.5,
+        1993.5,
+        1632.9
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.8979,
+      "bbox": [
+        166.2,
+        165.4,
+        1058.2,
+        328.0
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.7915,
+      "bbox": [
+        804.1,
+        80.0,
+        1322.0,
+        123.5
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.6898,
+      "bbox": [
+        1149.0,
+        3001.9,
+        2028.4,
+        3035.5
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.6894,
+      "bbox": [
+        315.3,
+        3297.2,
+        726.7,
+        3385.8
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.6633,
+      "bbox": [
+        1928.1,
+        68.7,
+        1976.6,
+        106.3
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.4904,
+      "bbox": [
+        0.0,
+        1706.2,
+        74.8,
+        3313.2
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.4208,
+      "bbox": [
+        0.1,
+        1885.5,
+        72.9,
+        3335.3
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.3583,
+      "bbox": [
+        167.8,
+        101.6,
+        266.9,
+        144.0
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.2455,
+      "bbox": [
+        1383.6,
+        3306.5,
+        1742.3,
+        3386.7
+      ]
+    }
+  ]
+}

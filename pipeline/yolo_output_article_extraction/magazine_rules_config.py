@@ -130,7 +130,10 @@ MODEL_OUTPUT_DIRS = {
     "test": "output/output_images_json_v3_article_extraction",
     "v4_test": "output/output_images_json_v4_article_extraction",
     "v5_test": "output/output_images_json_v5_article_extraction",
+    "masthead_check": "output/output_images_json_v7_masthead_check",
 }
+
+_MASTHEAD_PDF = "build_texts/v7_masthead_check/masthead_pages.pdf"
 
 VOLUMES = {
     v.key: v for v in [
@@ -186,6 +189,15 @@ VOLUMES = {
         Volume("chambers_1840", "chambers", "v5_test",
                "evaluation/evaluating_v5_article_extraction/test_text_extraction_v5/chambers_v9_1840_v5_test_3issues.pdf",
                pages="8-31", index_pages="5-7"),
+        # v7 masthead check (build material): single masthead, supplement and
+        # running-head pages from many volumes, in one PDF; one entry per
+        # magazine. Expected values: build_texts/v7_masthead_check/masthead_check_sheet.csv.
+        Volume("masthead_chambers", "chambers", "masthead_check", _MASTHEAD_PDF,
+               pages="45-49,84"),
+        Volume("masthead_penny", "penny", "masthead_check", _MASTHEAD_PDF,
+               pages="16-38,40-44,50-52"),
+        Volume("masthead_saturday", "saturday", "masthead_check", _MASTHEAD_PDF,
+               pages="1-15,39,53-83"),
     ]
 }
 
@@ -196,8 +208,11 @@ def magazine_rules(key: str) -> Magazine:
 
 
 def page_range(spec: str | None) -> list[int] | None:
-    """"7-30" -> [7, ..., 30]; "4" -> [4]; None -> None."""
+    """"7-30" -> [7, ..., 30]; "4" -> [4]; "1-3,9" -> [1, 2, 3, 9]; None -> None."""
     if not spec:
         return None
-    lo, _, hi = spec.partition("-")
-    return list(range(int(lo), int(hi or lo) + 1))
+    pages = []
+    for part in spec.split(","):
+        lo, _, hi = part.strip().partition("-")
+        pages += range(int(lo), int(hi or lo) + 1)
+    return pages

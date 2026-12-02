@@ -1,0 +1,125 @@
+{
+  "page_image": "/Users/owenmonroe/Desktop/GitHub/dissertation_layout_pilot/build_texts/v7_masthead_check/images/masthead_saturday_images/masthead_saturday_page_058.png",
+  "regions": [
+    {
+      "type": "abandon",
+      "score": 0.7831,
+      "bbox": [
+        220.9,
+        3088.0,
+        402.0,
+        3141.0
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.7791,
+      "bbox": [
+        1798.8,
+        3087.1,
+        1871.4,
+        3129.4
+      ]
+    },
+    {
+      "type": "figure",
+      "score": 0.6681,
+      "bbox": [
+        184.7,
+        117.4,
+        2005.7,
+        2958.2
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.6168,
+      "bbox": [
+        329.7,
+        3282.0,
+        751.7,
+        3372.7
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.5913,
+      "bbox": [
+        1266.0,
+        411.9,
+        1500.1,
+        468.8
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.5109,
+      "bbox": [
+        620.1,
+        398.3,
+        914.0,
+        457.0
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.4578,
+      "bbox": [
+        0.7,
+        1629.2,
+        83.9,
+        3285.3
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.4425,
+      "bbox": [
+        262.2,
+        204.3,
+        941.0,
+        361.0
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.431,
+      "bbox": [
+        1253.4,
+        222.5,
+        2001.8,
+        379.3
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.4084,
+      "bbox": [
+        1960.5,
+        1288.5,
+        2009.2,
+        2381.3
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.3615,
+      "bbox": [
+        1796.9,
+        411.8,
+        2021.2,
+        495.5
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.2459,
+      "bbox": [
+        1384.3,
+        3291.2,
+        1846.6,
+        3374.0
+      ]
+    }
+  ]
+}

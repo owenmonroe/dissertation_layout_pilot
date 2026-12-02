@@ -1,0 +1,125 @@
+{
+  "page_image": "/Users/owenmonroe/Desktop/GitHub/dissertation_layout_pilot/build_texts/v7_masthead_check/images/masthead_saturday_images/masthead_saturday_page_064.png",
+  "regions": [
+    {
+      "type": "plain text",
+      "score": 0.9443,
+      "bbox": [
+        1029.6,
+        2013.5,
+        1935.9,
+        3150.0
+      ]
+    },
+    {
+      "type": "figure",
+      "score": 0.8979,
+      "bbox": [
+        110.4,
+        5.2,
+        1946.3,
+        1779.4
+      ]
+    },
+    {
+      "type": "figure_caption",
+      "score": 0.8444,
+      "bbox": [
+        855.3,
+        1792.5,
+        1184.0,
+        1826.6
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.7292,
+      "bbox": [
+        1689.9,
+        3143.7,
+        1757.3,
+        3178.8
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.7259,
+      "bbox": [
+        317.1,
+        3323.1,
+        723.3,
+        3411.0
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.7167,
+      "bbox": [
+        102.9,
+        1868.0,
+        1000.9,
+        3182.7
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.5731,
+      "bbox": [
+        0.0,
+        1736.1,
+        77.1,
+        3344.7
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.4797,
+      "bbox": [
+        1031.0,
+        1852.1,
+        1935.9,
+        2014.4
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.3255,
+      "bbox": [
+        2.5,
+        1854.0,
+        75.5,
+        3364.4
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.285,
+      "bbox": [
+        105.2,
+        1890.1,
+        1001.9,
+        2176.5
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.2592,
+      "bbox": [
+        1030.9,
+        1852.2,
+        1937.0,
+        2014.4
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.2474,
+      "bbox": [
+        1330.1,
+        3332.3,
+        1776.8,
+        3411.8
+      ]
+    }
+  ]
+}

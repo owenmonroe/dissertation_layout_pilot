@@ -1,0 +1,125 @@
+{
+  "page_image": "/Users/owenmonroe/Desktop/GitHub/dissertation_layout_pilot/build_texts/v7_masthead_check/images/masthead_penny_images/masthead_penny_page_030.png",
+  "regions": [
+    {
+      "type": "plain text",
+      "score": 0.9729,
+      "bbox": [
+        1057.5,
+        1157.3,
+        1903.2,
+        1771.6
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9724,
+      "bbox": [
+        185.3,
+        1631.4,
+        1034.1,
+        2716.1
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.97,
+      "bbox": [
+        1051.1,
+        198.4,
+        1895.8,
+        1156.1
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9694,
+      "bbox": [
+        1058.8,
+        1770.1,
+        1915.6,
+        2723.0
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.964,
+      "bbox": [
+        178.8,
+        201.6,
+        1026.7,
+        1630.6
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.8249,
+      "bbox": [
+        775.7,
+        129.3,
+        1274.5,
+        168.2
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.8035,
+      "bbox": [
+        1600.4,
+        134.1,
+        1892.8,
+        169.5
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.7913,
+      "bbox": [
+        308.7,
+        2980.3,
+        702.4,
+        3065.9
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.7427,
+      "bbox": [
+        171.4,
+        137.8,
+        217.8,
+        171.9
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.4385,
+      "bbox": [
+        1292.8,
+        2989.4,
+        1725.2,
+        3066.4
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.3415,
+      "bbox": [
+        2.2,
+        1462.9,
+        76.3,
+        3005.6
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.237,
+      "bbox": [
+        2.3,
+        1445.1,
+        75.3,
+        2990.6
+      ]
+    }
+  ]
+}
