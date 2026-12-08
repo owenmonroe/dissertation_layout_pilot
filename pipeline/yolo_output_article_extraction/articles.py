@@ -75,6 +75,24 @@ ROW_DATE = re.compile(r"\b(" + "|".join(MONTHS) + r")\.?(?:\s+(?![^\s]*\d)(?!(?:
 MONTH_YEAR = re.compile(r"\b(" + "|".join(MONTHS) + r")\.?\s*,?\s*(1[78]\d\d)\b", re.I)
 
 
+ORDINAL_ENDING = {1: "st", 2: "nd", 3: "rd"}
+
+
+def day_number(m) -> int | None:
+    """The day of a date match. A day over 31 that ends in an ordinal
+    ("69TH", "98TH") has picked up a digit from an emblem beside it (the rim
+    of Saturday's seal): its last digit is the day when the ending fits it
+    ("9TH", "8TH") (v7 rule 2b). Otherwise an impossible day is no day."""
+    digits = m.group(2)
+    if 1 <= int(digits) <= 31:
+        return int(digits)
+    last = int(digits[-1])
+    ending = m.string[m.end(2):m.end(2) + 2].lower()
+    if len(digits) == 2 and last and ending == ORDINAL_ENDING.get(last, "th"):
+        return last
+    return None
+
+
 def month_number(name: str) -> int:
     return MONTHS.index(name.lower()) + 1
 
@@ -553,7 +571,7 @@ def page_metadata(pg, extra_text: str = "") -> dict:
     # On an issue's first page, a full date read along a masthead row comes
     # first: the boxes' own word order can split it (v7 rule 2).
     row_date = next((m for t in masthead_rows(pg) for m in ROW_DATE.finditer(t)
-                     if 1 <= int(m.group(2)) <= 31), None)
+                     if day_number(m)), None)
     if row_date and not any(d.group(3) for d in dates):
         dates = [row_date]
     # A monthly supplement is dated by its range: "May 31 to June 30, 1836."
@@ -567,8 +585,10 @@ def page_metadata(pg, extra_text: str = "") -> dict:
     # borrows the year. With no day printed, a monthly supplement is dated
     # by month and year: "SUPPLEMENT FOR AUGUST, 1834." gives "08-1834".
     date_text = None
+    if date and not day_number(date):
+        date = None
     if date:
-        date_text = f"{month_number(date.group(1)):02d}-{int(date.group(2)):02d}"
+        date_text = f"{month_number(date.group(1)):02d}-{day_number(date):02d}"
         date_text += f"-{date.group(3)}" if date.group(3) else ""
     elif m := MONTH_YEAR.search(source):
         date_text = f"{month_number(m.group(1)):02d}-{m.group(2)}"

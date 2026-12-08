@@ -92,16 +92,22 @@ def docai_json_path(magazine: str, page: int) -> Path:
 
 
 def docai_tokens(pg: Page) -> list[Line]:
-    """Document AI words, each with its own trailing space / newline."""
+    """Document AI words, each with its own trailing space / newline.
+
+    Document AI sometimes turns a page a quarter turn before reading it (a
+    page that is mostly one engraving: Saturday 1837-1842 mastheads): its page
+    is then landscape where the image is portrait, and every word position is
+    in the turned frame. The positions are turned back, whichever way puts
+    more words inside YOLO's text boxes (v7)."""
     doc = json.loads(docai_json_path(pg.magazine, pg.page).read_text())
     page = doc["pages"][0]
-    sx = pg.width / page["dimension"]["width"]
-    sy = pg.height / page["dimension"]["height"]
+    w, h = page["dimension"]["width"], page["dimension"]["height"]
+    turned = (w > h) != (pg.width > pg.height)
     line_starts = sorted(
         int(line["layout"]["textAnchor"]["textSegments"][0].get("startIndex", 0))
         for line in page["lines"]
     )
-    tokens = []
+    words = []
     for token in page["tokens"]:
         layout = token["layout"]
         segments = layout["textAnchor"]["textSegments"]
@@ -109,12 +115,35 @@ def docai_tokens(pg: Page) -> list[Line]:
         text = "".join(
             doc["text"][int(s.get("startIndex", 0)):int(s["endIndex"])] for s in segments
         ).replace("\n", " ")
-        xs = [v.get("x", 0) * sx for v in layout["boundingPoly"]["vertices"]]
-        ys = [v.get("y", 0) * sy for v in layout["boundingPoly"]["vertices"]]
+        points = [(v.get("x", 0), v.get("y", 0)) for v in layout["boundingPoly"]["vertices"]]
         if text.strip():
+            words.append((text, points, start))
+
+    def place(turn):
+        """turn: None (as read), "back_cw" or "back_ccw"."""
+        if turn is None:
+            frame, move = (w, h), lambda x, y: (x, y)
+        elif turn == "back_cw":
+            frame, move = (h, w), lambda x, y: (y, w - x)
+        else:
+            frame, move = (h, w), lambda x, y: (h - y, x)
+        sx, sy = pg.width / frame[0], pg.height / frame[1]
+        tokens = []
+        for text, points, start in words:
+            moved = [move(x, y) for x, y in points]
+            xs = [x * sx for x, _ in moved]
+            ys = [y * sy for _, y in moved]
             tokens.append(Line(text, (min(xs), min(ys), max(xs), max(ys)),
                                bisect.bisect_right(line_starts, start), start))
-    return tokens
+        return tokens
+
+    if not turned:
+        return place(None)
+    # Text, title and caption boxes only: a full-page picture box holds words
+    # either way round (Saturday 1840 p6, an engraving printed sideways).
+    boxes = [r for r in pg.regions if r.yolo_type not in ("abandon", "figure")]
+    return max((place("back_cw"), place("back_ccw")),
+               key=lambda tokens: sum(any(contains(r, t) for r in boxes) for t in tokens))
 
 
 def contains(r, token: Line, pad: float = PAD_PX) -> bool:
