@@ -18,18 +18,10 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "pipeline" / "yolo_output_article_extraction"))
-from articles import HEAD_BAND, SUPPLEMENT_MARK  # noqa: E402
+from articles import says_supplement  # noqa: E402
 from run_extraction import PIPELINE_VERSION, read_page  # noqa: E402
 
 VOLUME = {"chambers": "masthead_chambers", "penny": "masthead_penny", "saturday": "masthead_saturday"}
-
-
-def supplement_word(pg) -> bool:
-    """The page-level half of articles.supplement_issue: SUPPLEMENT in the
-    masthead or the running head."""
-    return any(r.text and SUPPLEMENT_MARK.search(r.text) and (
-        r.role == "masthead" or (r.role == "furniture" and r.y2 < HEAD_BAND * pg.height))
-        for r in pg.regions)
 
 
 def date_result(expected: str, read) -> str:
@@ -53,7 +45,7 @@ def main():
         pg, row = read_page(VOLUME[s.magazine], int(s.pdf_page))
         start, number = bool(row["issue_start"]), row["issue_no"]
         number = "" if number is None else str(int(number)) if str(number).isdigit() else str(number)
-        supp = supplement_word(pg)
+        supp = says_supplement(pg)
         rows.append({
             "order": int(s.order), "pdf_page": int(s.pdf_page), "magazine": s.magazine,
             "page_kind": s.page_kind, "seen_before": s.seen_before,

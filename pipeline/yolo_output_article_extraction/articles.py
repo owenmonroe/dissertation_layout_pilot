@@ -57,7 +57,7 @@ import re
 from dataclasses import dataclass, field
 
 from magazine_rules_config import magazine_rules
-from layout import column_of
+from layout import column_of, picture_masthead_text
 from rules import FOOTNOTE, numeric
 from text import MARKED_TITLE, SENTENCE_END, SMALL_TYPE, join_lines, join_regions, type_size
 
@@ -537,6 +537,9 @@ def page_metadata(pg, extra_text: str = "") -> dict:
                  and r.y2 < HEAD_BAND * pg.height]
     masthead = [r.text.strip() for r in pg.regions if r.role == "masthead"
                 or (r.role == "figure" and r.text and r.y1 < HEAD_FIGURE_TOP * pg.height)]
+    # The masthead row YOLO boxed with the picture under it, wherever the
+    # picture starts: the lines the masthead record keeps (v7 rule 1).
+    masthead += [t for t in picture_masthead_text(pg).split(" | ") if t]
     source = " ".join(masthead + head_band)
     source += " " + extra_text if pg.issue_start else ""
     dates = list(DATE.finditer(source))
@@ -758,11 +761,18 @@ def supplement_issue(pages: list, n_page: int) -> bool:
         pg = pages[k]
         if k > n_page and pg.issue_start:
             break
-        if any(r.text and SUPPLEMENT_MARK.search(r.text) and (
-                r.role == "masthead" or (r.role == "furniture" and r.y2 < HEAD_BAND * pg.height))
-               for r in pg.regions):
+        if says_supplement(pg):
             return True
     return False
+
+
+def says_supplement(pg) -> bool:
+    """SUPPLEMENT in the page's masthead (including masthead lines boxed with
+    the picture, v7 rule 1) or its running head."""
+    return bool(SUPPLEMENT_MARK.search(picture_masthead_text(pg))) or any(
+        r.text and SUPPLEMENT_MARK.search(r.text) and (
+            r.role == "masthead" or (r.role == "furniture" and r.y2 < HEAD_BAND * pg.height))
+        for r in pg.regions)
 
 
 def clean_heading(text: str) -> str:

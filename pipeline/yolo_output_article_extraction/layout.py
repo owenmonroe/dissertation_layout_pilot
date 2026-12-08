@@ -329,11 +329,15 @@ def picture_masthead_text(pg: Page) -> str:
         if r.role != "figure" or r.y1 >= ISSUE_MARK_TOP * pg.height or not r.lines:
             continue
         lines = sorted((l for l in r.lines if l.cy < ISSUE_MARK_TOP * pg.height), key=lambda l: l.cy)
+        # The magazine's own issue-number form ("502.]") is masthead wording
+        # too (v7 rule 1).
         wording = [i for i, l in enumerate(lines) if ISSUE_MARKS.search(l.text) or MASTHEAD_WORDS.search(l.text)
-                   or magazine.masthead_words.search(l.text) or magazine.name.search(l.text)]
+                   or magazine.masthead_words.search(l.text) or magazine.name.search(l.text)
+                   or magazine.issue_number.search(l.text)]
         # The name alone is a running head swallowed by the picture ("THE PENNY
         # MAGAZINE.", Penny from 1841): furniture, not a masthead.
-        if wording and any(ISSUE_MARKS.search(l.text) or magazine.masthead_words.search(l.text) for l in lines):
+        if wording and any(ISSUE_MARKS.search(l.text) or magazine.masthead_words.search(l.text)
+                           or magazine.issue_number.search(l.text) for l in lines):
             out += [l.text for l in lines[:wording[-1] + 1]]
     return " | ".join(out)
 
