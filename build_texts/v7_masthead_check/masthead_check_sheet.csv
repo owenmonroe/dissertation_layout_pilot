@@ -1,85 +1,85 @@
 order,pdf_page,magazine,printed_page,page_kind,expected_issue_start,expected_issue_no,expected_date,expected_supplement_word,seen_before,note,owen_checked
-1,46,chambers,1,masthead,1,1,02-04-1832,0,same issue as 1832 build text,EIGHTH EDITION reprint; masthead 'CONDUCTED BY WILLIAM CHAMBERS',
-2,45,chambers,,masthead,1,261,01-28-1837,0,,"'NUMBER 1, VOLUME VI.' at foot",
-3,48,chambers,,masthead,1,521,01-22-1842,0,,,
-4,47,chambers,,masthead,1,573,01-21-1843,0,v3 test (chambers_1843),,
-5,49,chambers,,masthead,1,573,01-21-1843,0,v3 test (chambers_1843),repeat of PDF page 47,
-6,84,chambers,8,"inner, issue's last page",0,,,0,,London imprint (W. S. Orr; Bradbury and Evans); no date on the page,
-7,18,penny,,supplement masthead,1,10,05-31-1832,1,,"Monthly Supplement, April 30 to May 31, 1832",
-8,19,penny,82,inner,0,,05-31-1832,1,,running head 'MONTHLY SUPPLEMENT OF [MAY 31'; no year,
-9,20,penny,,supplement masthead,1,,04-30-1832,1,,"Monthly Supplement, March 31 to April 30, 1832; issue number: check the page",
-10,21,penny,42,inner,0,,04-30-1832,1,,running head 'MONTHLY SUPPLEMENT OF [APRIL 30'; no year,
-11,22,penny,43,inner,0,,,0,,running head '1832.]' (year only),
-12,51,penny,,masthead,1,306,01-07-1837,0,,,
-13,52,penny,8,inner,0,,01-07-1837,0,,"running head '[JANUARY 7,' (year on facing page)",
-14,43,penny,,masthead,1,307,01-14-1837,0,,,
-15,42,penny,,masthead,1,308,01-21-1837,0,,,
-16,17,penny,,supplement masthead,1,438,01-31-1839,1,,"Monthly Supplement, December 31, 1838, to January 31, 1839",
-17,16,penny,,masthead,1,439,02-02-1839,0,,,
-18,34,penny,,masthead,1,498,01-04-1840,0,,,
-19,33,penny,,supplement masthead,1,502,01-31-1840,1,,"Monthly Supplement, December 31, 1839, to January 31, 1840",
-20,32,penny,,supplement masthead,1,513,03-31-1840,1,,"Monthly Supplement, February 29 to March 31, 1840",
-21,35,penny,,supplement masthead,1,518,04-30-1840,1,,"Monthly Supplement, March 31 to April 30, 1840",
-22,36,penny,41,"supplement start, number at foot",1,631,,1,,'SUPPLEMENT.]' running head; No. 631 at foot; date on facing page,
-23,37,penny,42,inner,0,,01-1842,0,,"running head '[JANUARY, 1842.'; inside a supplement, but this page doesn't print the word",
-24,38,penny,43,inner,0,,,1,,running head 'SUPPLEMENT.]',
-25,29,penny,81,"supplement start, number at foot",1,636,,1,,No. 636 at foot,
-26,30,penny,82,inner,0,,02-1842,0,,"running head '[FEBRUARY, 1842.'; inside a supplement, but this page doesn't print the word",
-27,31,penny,83,inner,0,,,1,,running head 'SUPPLEMENT.]',
-28,44,penny,1,"volume-start masthead, number at foot",1,691,,0,v4 test (penny_1843),masthead has no number or date; No. 691 at foot; no date printed on this page,
-29,50,penny,17,"issue start, number at foot",1,693,,0,v4 test (penny_1843),running head '1843.]'; foot number cut off in scan; no date printed on this page (running head '1843.]' only),
-30,41,penny,283?,"supplement start, number at foot",1,,,1,,Barrowfield Dye-Works; foot number cut off in scan; date not on page,
-31,26,penny,33,"supplement start, number at foot",1,759,,1,,No. 759 at foot,
-32,27,penny,34,inner,0,,01-1844,0,,"running head '[JANUARY, 1844.'; inside a supplement, but this page doesn't print the word",
-33,28,penny,35,inner,0,,,1,,running head 'SUPPLEMENT.]',
-34,23,penny,73,"supplement start, number at foot",1,764,,1,,foot number partly cut off ('764'),
-35,24,penny,74,inner,0,,02-1844,0,,"running head '[FEBRUARY, 1844.'; inside a supplement, but this page doesn't print the word",
-36,25,penny,75,inner,0,,,1,,running head 'SUPPLEMENT.]',
-37,40,penny,297,"issue start, number at foot",1,792,08-03-1844,0,,"running head 'AUG. 3, 1844.]'; foot number cut off in scan",
-38,69,saturday,,masthead,1,2,07-14-1832,0,1832 build text,,
-39,5,saturday,,masthead,1,3,07-21-1832,0,1832 build text,,
-40,70,saturday,,masthead,1,3,07-21-1832,0,1832 build text,repeat of PDF page 5,
-41,71,saturday,,masthead,1,4,07-28-1832,0,,,
-42,3,saturday,,supplement masthead,1,5,07-28-1832,1,,"'SUPPLEMENT FOR JULY 28, 1832.'",
-43,4,saturday,34,inner,0,,,0,,running head has no date or 'SUPPLEMENT' (inside supplement No. 5),
-44,72,saturday,,masthead,1,97,01-04-1834,0,,,
-45,2,saturday,,supplement masthead,1,101,01-1834,1,,,
-46,73,saturday,,supplement masthead,1,101,01-1834,1,,repeat of PDF page 2,
-47,1,saturday,,masthead,1,102,02-01-1834,0,,,
-48,74,saturday,,supplement masthead,1,106,02-1834,1,,,
-49,7,saturday,,masthead,1,290,01-07-1837,0,,last issues with the SPCK committee line,
-50,68,saturday,,masthead,1,291,01-14-1837,0,v5 test (saturday_1837),,
-51,6,saturday,,masthead,1,292,01-21-1837,0,v5 test (saturday_1837),first issue without the committee line,
-52,65,saturday,,supplement masthead,1,294,01-1837,1,,,
-53,66,saturday,34,inner,0,,,0,,"head is the article title, no date; inside a supplement, but this page doesn't print the word",
-54,8,saturday,,masthead,1,295,02-04-1837,0,,,
-55,9,saturday,42,inner,0,,02-04-1837,0,,"running head '[FEBRUARY 4,'",
-56,67,saturday,,masthead,1,296,02-11-1837,0,,,
-57,62,saturday,192,"inner, issue's last page",0,,11-11-1837,0,,"running head '[NOVEMBER 11, 1837.'",
-58,63,saturday,,masthead,1,345,11-18-1837,0,,,
-59,64,saturday,,masthead,1,346,11-25-1837,0,,,
-60,59,saturday,,masthead,1,546,01-02-1841,0,,,
-61,60,saturday,2,inner,0,,01-02-1841,0,,"running head '[JANUARY 2,'",
-62,61,saturday,,masthead,1,547,01-09-1841,0,,,
-63,10,saturday,,supplement masthead,1,551,01-1841,1,,,
-64,53,saturday,,masthead,1,610,01-01-1842,0,,,
-65,54,saturday,,masthead,1,611,01-08-1842,0,,,
-66,55,saturday,,supplement masthead,1,615,01-1842,1,,,
-67,56,saturday,42,inner,0,,,0,,"running head has no date or 'SUPPLEMENT'; inside a supplement, but this page doesn't print the word",
-68,57,saturday,43,inner,0,,01-1842,1,,"running head 'SUPPLEMENT FOR JANUARY, 1842.'",
-69,58,saturday,,masthead,1,616,02-05-1842,0,,,
-70,11,saturday,,supplement masthead,1,620,02-1842,1,,,
-71,15,saturday,,masthead,1,739,01-06-1844,0,,,
-72,39,saturday,,supplement masthead,1,743,01-1844,1,,,
-73,13,saturday,,supplement masthead,1,748,02-1844,1,,,
-74,14,saturday,74,inner,0,,,0,,"head is the article title, no date; inside a supplement, but this page doesn't print the word",
-75,12,saturday,,masthead,1,750,03-09-1844,0,,,
-76,79,saturday,160,"inner, issue's last page",0,,10-26-1844,0,,"running head '[OCTOBER 26, 1844.'",
-77,80,saturday,,supplement masthead,1,791,10-1844,1,,,
-78,81,saturday,162,inner,0,,,0,,"running head has no date or 'SUPPLEMENT'; inside a supplement, but this page doesn't print the word",
-79,82,saturday,163,inner,0,,10-1844,1,,"running head 'SUPPLEMENT FOR OCTOBER, 1844.'",
-80,76,saturday,208,"inner, issue's last page",0,,11-30-1844,0,,running head '[NOVEMBER 30 1844.',
-81,77,saturday,,supplement masthead,1,797,11-1844,1,,,
-82,78,saturday,210,inner,0,,,0,,"running head has no date or 'SUPPLEMENT'; inside a supplement, but this page doesn't print the word",
-83,83,saturday,,masthead,1,800,12-21-1844,0,,,
-84,75,saturday,,masthead,1,801,12-28-1844,0,,,
+1,46,chambers,,masthead,1,1,02-04-1832,0,same issue as 1832 build text,EIGHTH EDITION reprint; masthead 'CONDUCTED BY WILLIAM CHAMBERS',1
+2,45,chambers,,masthead,1,261,01-28-1837,0,,"'NUMBER 1, VOLUME VI.' at foot",1
+3,48,chambers,,masthead,1,521,01-22-1842,0,,,1
+4,47,chambers,,masthead,1,573,01-21-1843,0,v3 test (chambers_1843),,1
+5,49,chambers,,masthead,1,573,01-21-1843,0,v3 test (chambers_1843),repeat of PDF page 47,1
+6,84,chambers,8,"inner, issue's last page",0,,,0,,London imprint (W. S. Orr; Bradbury and Evans); no date on the page,1
+7,18,penny,,supplement masthead,1,10,05-31-1832,1,,"Monthly Supplement, April 30 to May 31, 1832",1
+8,19,penny,82,inner,0,,05-31-1832,1,,running head 'MONTHLY SUPPLEMENT OF [MAY 31'; no year,1
+9,20,penny,,supplement masthead,1,,04-30-1832,1,,"Monthly Supplement, March 31 to April 30, 1832; issue number: check the page",1
+10,21,penny,42,inner,0,,04-30-1832,1,,running head 'MONTHLY SUPPLEMENT OF [APRIL 30'; no year,1
+11,22,penny,43,inner,0,,,0,,running head '1832.]' (year only),1
+12,51,penny,,masthead,1,306,01-07-1837,0,,,1
+13,52,penny,8,inner,0,,01-07-1837,0,,"running head '[JANUARY 7,' (year on facing page)",1
+14,43,penny,,masthead,1,307,01-14-1837,0,,,1
+15,42,penny,,masthead,1,308,01-21-1837,0,,,1
+16,17,penny,,supplement masthead,1,438,01-31-1839,1,,"Monthly Supplement, December 31, 1838, to January 31, 1839",1
+17,16,penny,,masthead,1,439,02-02-1839,0,,,1
+18,34,penny,,masthead,1,498,01-04-1840,0,,,1
+19,33,penny,,supplement masthead,1,502,01-31-1840,1,,"Monthly Supplement, December 31, 1839, to January 31, 1840",1
+20,32,penny,,supplement masthead,1,513,03-31-1840,1,,"Monthly Supplement, February 29 to March 31, 1840",1
+21,35,penny,,supplement masthead,1,518,04-30-1840,1,,"Monthly Supplement, March 31 to April 30, 1840",1
+22,36,penny,41,"supplement start, number at foot",1,631,,1,,'SUPPLEMENT.]' running head; No. 631 at foot; date on facing page,1
+23,37,penny,42,inner,0,,01-1842,0,,"running head '[JANUARY, 1842.'; inside a supplement, but this page doesn't print the word",1
+24,38,penny,43,inner,0,,,1,,running head 'SUPPLEMENT.]',1
+25,29,penny,81,"supplement start, number at foot",1,636,,1,,No. 636 at foot,1
+26,30,penny,82,inner,0,,02-1842,0,,"running head '[FEBRUARY, 1842.'; inside a supplement, but this page doesn't print the word",1
+27,31,penny,83,inner,0,,,1,,running head 'SUPPLEMENT.]',1
+28,44,penny,,"volume-start masthead, number at foot",1,691,,0,v4 test (penny_1843),masthead has no number or date; No. 691 at foot; no date printed on this page,1
+29,50,penny,17,"issue start, number at foot",1,693,,0,v4 test (penny_1843),running head '1843.]'; no date printed on this page (running head '1843.]' only),1
+30,41,penny,283?,"supplement start, number at foot",1,791,,1,,"Barrowfield Dye-Works; foot number cut off in scan (number visible on scan to Owen); date not on page, not sure why this is cut off / difficult to read the issue no, whereas others are not",1
+31,26,penny,33,"supplement start, number at foot",1,759,,1,,No. 759 at foot,1
+32,27,penny,34,inner,0,,01-1844,0,,"running head '[JANUARY, 1844.'; inside a supplement, but this page doesn't print the word",1
+33,28,penny,35,inner,0,,,1,,running head 'SUPPLEMENT.]',1
+34,23,penny,73,"supplement start, number at foot",1,764,,1,,foot number partly cut off ('764'),1
+35,24,penny,74,inner,0,,02-1844,0,,"running head '[FEBRUARY, 1844.'; inside a supplement, but this page doesn't print the word",1
+36,25,penny,75,inner,0,,,1,,running head 'SUPPLEMENT.]',1
+37,40,penny,297,"issue start, number at foot",1,792,08-03-1844,0,,"running head 'AUG. 3, 1844.]'; foot number cut off in scan, issue number clear and visible to Owen and detected",1
+38,69,saturday,,masthead,1,2,07-14-1832,0,1832 build text,,1
+39,5,saturday,,masthead,1,3,07-21-1832,0,1832 build text,,1
+40,70,saturday,,masthead,1,3,07-21-1832,0,1832 build text,repeat of PDF page 5,1
+41,71,saturday,,masthead,1,4,07-28-1832,0,,,1
+42,3,saturday,,supplement masthead,1,5,07-28-1832,1,,"'SUPPLEMENT FOR JULY 28, 1832.'",1
+43,4,saturday,34,inner,0,,,0,,running head has no date or 'SUPPLEMENT' (inside supplement No. 5),1
+44,72,saturday,,masthead,1,97,01-04-1834,0,,,1
+45,2,saturday,,supplement masthead,1,101,01-1834,1,,,1
+46,73,saturday,,supplement masthead,1,101,01-1834,1,,repeat of PDF page 2,1
+47,1,saturday,,masthead,1,102,02-01-1834,0,,,1
+48,74,saturday,,supplement masthead,1,106,02-1834,1,,,1
+49,7,saturday,,masthead,1,290,01-07-1837,0,,,1
+50,68,saturday,,masthead,1,291,01-14-1837,0,v5 test (saturday_1837),last issue with the SPCK committee line,1
+51,6,saturday,,masthead,1,292,01-21-1837,0,v5 test (saturday_1837),"first issue without the committee line, still has GLEC crest",1
+52,65,saturday,,supplement masthead,1,294,01-1837,1,,still GLEC crest,1
+53,66,saturday,34,inner,0,,,0,,"head is the article title, no date; inside a supplement, but this page doesn't print the word",1
+54,8,saturday,,masthead,1,295,02-04-1837,0,,new crest,1
+55,9,saturday,42,inner,0,,02-04-1837,0,,"running head '[FEBRUARY 4,'",1
+56,67,saturday,,masthead,1,296,02-11-1837,0,,,1
+57,62,saturday,192,"inner, issue's last page",0,,11-11-1837,0,,"running head '[NOVEMBER 11, 1837.'",1
+58,63,saturday,,masthead,1,345,11-18-1837,0,,,1
+59,64,saturday,,masthead,1,346,11-25-1837,0,,,1
+60,59,saturday,,masthead,1,546,01-02-1841,0,,,1
+61,60,saturday,2,inner,0,,01-02-1841,0,,"running head 'THE SATURDAY MAGAZINE [JANUARY 2,'",1
+62,61,saturday,,masthead,1,547,01-09-1841,0,,,1
+63,10,saturday,,supplement masthead,1,551,01-1841,1,,,1
+64,53,saturday,,masthead,1,610,01-01-1842,0,,,1
+65,54,saturday,,masthead,1,611,01-08-1842,0,,,1
+66,55,saturday,,supplement masthead,1,615,01-1842,1,,,1
+67,56,saturday,42,inner,0,,,0,,"running head has no date or 'SUPPLEMENT'; inside a supplement, but this page doesn't print the word",1
+68,57,saturday,43,inner,0,,01-1842,1,,"running head 'SUPPLEMENT FOR JANUARY, 1842.'",1
+69,58,saturday,,masthead,1,616,02-05-1842,0,,,1
+70,11,saturday,,supplement masthead,1,620,02-1842,1,,,1
+71,15,saturday,,masthead,1,739,01-06-1844,0,,,1
+72,39,saturday,,supplement masthead,1,743,01-1844,1,,,1
+73,13,saturday,,supplement masthead,1,748,02-1844,1,,,1
+74,14,saturday,74,inner,0,,,0,,"head is the article title, no date; inside a supplement, but this page doesn't print the word",1
+75,12,saturday,,masthead,1,750,03-09-1844,0,,,1
+76,79,saturday,160,"inner, issue's last page",0,,10-26-1844,0,,"running head '[OCTOBER 26, 1844.'",1
+77,80,saturday,,supplement masthead,1,791,10-1844,1,,,1
+78,81,saturday,162,inner,0,,,0,,"running head has no date or 'SUPPLEMENT'; inside a supplement, but this page doesn't print the word",1
+79,82,saturday,163,inner,0,,10-1844,1,,"running head 'SUPPLEMENT FOR OCTOBER, 1844.'",1
+80,76,saturday,208,"inner, issue's last page",0,,11-30-1844,0,,running head '[NOVEMBER 30 1844.',1
+81,77,saturday,,supplement masthead,1,797,11-1844,1,,,1
+82,78,saturday,210,inner,0,,,0,,"running head has no date or 'SUPPLEMENT'; inside a supplement, but this page doesn't print the word",1
+83,83,saturday,,masthead,1,800,12-21-1844,0,,,1
+84,75,saturday,,masthead,1,801,12-28-1844,0,,,1
