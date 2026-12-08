@@ -314,7 +314,7 @@ def mark_foot_issue(pg: Page) -> None:
                 return
 
 
-def picture_masthead_text(pg: Page) -> str:
+def picture_masthead_lines(pg: Page) -> list:
     """On an issue's first page, the masthead lines YOLO took into a picture
     box with the picture under it (Saturday 1834-1840): from the top of the
     box down to the last line with masthead wording, so the record of each
@@ -322,7 +322,7 @@ def picture_masthead_text(pg: Page) -> str:
     SOCIETY FOR PROMOTING CHRISTIAN KNOWLEDGE" from 21 January 1837) keeps
     them (v6). The picture's OCR noise below is left out."""
     if not pg.issue_start:
-        return ""
+        return []
     magazine = magazine_rules(pg.magazine)
     out = []
     for r in pg.regions:
@@ -338,8 +338,46 @@ def picture_masthead_text(pg: Page) -> str:
         # MAGAZINE.", Penny from 1841): furniture, not a masthead.
         if wording and any(ISSUE_MARKS.search(l.text) or magazine.masthead_words.search(l.text)
                            or magazine.issue_number.search(l.text) for l in lines):
-            out += [l.text for l in lines[:wording[-1] + 1]]
-    return " | ".join(out)
+            out += lines[:wording[-1] + 1]
+    return out
+
+
+def picture_masthead_text(pg: Page) -> str:
+    return " | ".join(l.text for l in picture_masthead_lines(pg))
+
+
+# A line box this many times taller than the masthead's usual line is
+# lettering set round an emblem (Saturday's seal), not a row of type (v7 rule 2).
+EMBLEM_LINE_HEIGHT = 1.8
+# Lines whose centres are within this share of the usual line height of each
+# other are one printed row (v7 rule 2).
+ROW_TOLERANCE = 0.6
+
+
+def masthead_rows(pg: Page) -> list[str]:
+    """The masthead read as printed rows, left to right (v7 rule 2). OCR gives
+    the pieces of a row split by an emblem in any order: Saturday's
+    "Nº 290.  JANUARY  [seal]  7TH, 1837.  PRICE ONE PENNY" comes back as
+    "7TH, 1837." before "JANUARY". Lines at the same height are put back in
+    order; the emblem's own lettering (tall line boxes) is left out."""
+    if not pg.issue_start:
+        return []
+    top = ISSUE_MARK_TOP * pg.height
+    lines = [l for r in pg.regions if r.role == "masthead" for l in r.lines if l.cy < top]
+    lines += picture_masthead_lines(pg)
+    lines = [l for l in lines if l.text.strip()]
+    if not lines:
+        return []
+    heights = sorted(l.bbox[3] - l.bbox[1] for l in lines)
+    usual = heights[len(heights) // 2]
+    lines = [l for l in lines if l.bbox[3] - l.bbox[1] <= EMBLEM_LINE_HEIGHT * usual]
+    rows = []
+    for l in sorted(lines, key=lambda l: l.cy):
+        if rows and abs(l.cy - rows[-1][0].cy) <= ROW_TOLERANCE * usual:
+            rows[-1].append(l)
+        else:
+            rows.append([l])
+    return [" ".join(l.text.strip() for l in sorted(row, key=lambda l: l.bbox[0])) for row in rows]
 
 
 def order_regions(pg: Page) -> None:

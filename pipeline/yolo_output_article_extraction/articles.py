@@ -57,7 +57,7 @@ import re
 from dataclasses import dataclass, field
 
 from magazine_rules_config import magazine_rules
-from layout import column_of, picture_masthead_text
+from layout import column_of, masthead_rows, picture_masthead_text
 from rules import FOOTNOTE, numeric
 from text import MARKED_TITLE, SENTENCE_END, SMALL_TYPE, join_lines, join_regions, type_size
 
@@ -65,6 +65,13 @@ MONTHS = ("january february march april may june july august september october "
           "november december").split()
 # Year optional: some mastheads lose it to OCR (run_extraction borrows it).
 DATE = re.compile(r"\b(" + "|".join(MONTHS) + r")\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:\s*,?\s*(1[78]\d\d))?", re.I)
+# A masthead date split by an emblem, read along its printed row (v7 rule 2):
+# the month, up to three stray pieces of the emblem's lettering, then the
+# day and the year ("JANUARY S 7TH, 1837."). The year must be printed.
+# The stray pieces hold no figure and no month name, so a range ("April 30
+# to May 31, 1832") is never read as one date.
+ROW_DATE = re.compile(r"\b(" + "|".join(MONTHS) + r")\.?(?:\s+(?![^\s]*\d)(?!(?:" + "|".join(MONTHS)
+                      + r")\b)\S+){0,3}?\s+(\d{1,2})(?:st|nd|rd|th)?\b\s*,?\s*(1[78]\d\d)\b", re.I)
 MONTH_YEAR = re.compile(r"\b(" + "|".join(MONTHS) + r")\.?\s*,?\s*(1[78]\d\d)\b", re.I)
 
 
@@ -543,6 +550,12 @@ def page_metadata(pg, extra_text: str = "") -> dict:
     source = " ".join(masthead + head_band)
     source += " " + extra_text if pg.issue_start else ""
     dates = list(DATE.finditer(source))
+    # On an issue's first page, a full date read along a masthead row comes
+    # first: the boxes' own word order can split it (v7 rule 2).
+    row_date = next((m for t in masthead_rows(pg) for m in ROW_DATE.finditer(t)
+                     if 1 <= int(m.group(2)) <= 31), None)
+    if row_date and not any(d.group(3) for d in dates):
+        dates = [row_date]
     # A monthly supplement is dated by its range: "May 31 to June 30, 1836."
     date = None
     if dates:
