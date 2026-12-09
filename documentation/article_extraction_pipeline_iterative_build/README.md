@@ -21,7 +21,9 @@ juxtaposition analysis and publishing history. Pipeline code:
 | `v3_decisions.md` | the v3 decisions, built 2026-11-02, with evidence, status, v2-vs-v3 results and the held-out test (frozen as `extraction-v3`) |
 | `v4_decisions.md` | the v4 rules, built 2026-11-03 to 11-06, with evidence, status and v3-vs-v4 results on the seen volumes (frozen as `extraction-v4`, with the held-out test) |
 | `v5_decisions.md` | the v5 fixes A–H, built 2026-11-06, with evidence and results on the seen volumes (frozen as `extraction-v5`, with the held-out test) |
-| `v6_decisions.md` | the v6 fixes to issue starts, issue numbers and the masthead record, built 2026-11-10 (not frozen, not yet tested on new texts) |
+| `v6_decisions.md` | the v6 fixes to issue starts, issue numbers and the masthead record, built 2026-11-10 (frozen as `extraction-v6`) |
+| `v7_decisions.md` | the v7 masthead, date and SUPPLEMENT fixes from the 84-page masthead check, built 2026-12-02 to 12-09 (frozen as `extraction-v7`) |
+| `v6_rules_and_limits.md` | every v6 rule, its known limits, and a code map |
 
 **Before this:** choosing and checking the layout and OCR models (Document AI,
 DocLayout-YOLO, LayoutParser), the box study that chose DocLayout-YOLO, and the
@@ -40,7 +42,8 @@ it's always clear which rules produced which output.
 | v3 | `extraction-v3` | `output/article_extraction/v3/` | `evaluation/evaluating_v3_article_extraction/gold_article_list_test_v3.csv`, `v3_gold_comp_eval_summary.md` | Frozen 2026-11-02. Held-out test: 62/76 exact (82%). |
 | v4 | `extraction-v4` | `output/article_extraction/v4/` | development: v2 and v3 gold lists; held-out: `evaluation/evaluating_v4_article_extraction/gold_article_list_test_v4.csv`, `v4_gold_comp_eval_summary.md` | Frozen 2026-11-06. Held-out test: 95/118 exact (81%). |
 | v5 | `extraction-v5` | `output/article_extraction/v5/` | development: v2, v3 and v4 gold lists; held-out: `evaluation/evaluating_v5_article_extraction/gold_article_list_test_v5.csv`, `v5_gold_comp_eval_summary.md`, `evaluate_v5_with_gold.ipynb` | Frozen 2026-11-10. Held-out test: 68/87 exact (78%). |
-| v6 | `extraction-v6` | `output/article_extraction/v6/` | development: v2–v5 gold lists | Frozen 2026-11-11. Issue starts and mastheads only. No held-out test yet. |
+| v6 | `extraction-v6` | `output/article_extraction/v6/` | development: v2–v5 gold lists | Frozen 2026-11-11. Issue starts and mastheads only. No held-out test. |
+| v7 | `extraction-v7` | `output/article_extraction/v7/` | development: v2–v5 gold lists, `build_texts/v7_masthead_check/`; held-out: `evaluation/evaluating_v7_article_extraction/` (to build) | Frozen 2026-12-09. Mastheads, dates and SUPPLEMENT only; articles identical to v6. Held-out test to come. |
 
 How versions are kept apart:
 - **Code:** `PIPELINE_VERSION` in `run_extraction.py` decides the output folder.

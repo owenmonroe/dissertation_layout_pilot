@@ -1,0 +1,12 @@
+{
+  "pipeline_version": "v7",
+  "git_commit": "c18f900",
+  "uncommitted_changes": false,
+  "run_date": "2026-12-09T10:48:48",
+  "volume": "saturday_1834",
+  "magazine": "saturday",
+  "split": "test",
+  "pdf": "evaluation/evaluating_v3_article_extraction/test_texts_extraction_v3/saturday_v4.5_1834_v3_test_3issues.pdf",
+  "pages": "5-28",
+  "ocr": "docai"
+}
