@@ -14,6 +14,28 @@ says so.
 
 ## Notes and suggestions
 
+### Chambers new series (1844): its own stage (suggestion, not decided)
+
+**The problem.** Chambers's Journal starts a new series in 1844
+(`chambers_v1.2_1844_osu-…pdf`) with a new look (Owen, 2026-12-09):
+- a masthead similar to before;
+- two columns, not three;
+- a border around the text and clear rule lines, almost like boxes;
+- footnotes that run across several pages, not seen before;
+- miscellany articles at the end, spaced out, often signed off with a dash.
+
+The rules were built on the old three-column Chambers and have never seen
+this layout. It has to be in the final study.
+
+**Suggestion.** Keep it out of the v7 held-out test, which scores the layout
+the rules were built for, and give it its own stage after that:
+1. a build sample of new-series issues (seen, used to build rules);
+2. v9 rules for what fails there, checked so the old Chambers volumes don't
+   change;
+3. its own held-out test: three fresh new-series issues, gold written first.
+
+Check with Owen how many new-series volumes fall in the study's years.
+
 ### Volume keys: name by volume number and edition, not by year (suggestion, not decided)
 
 **The problem.** Volume keys are named by the year a volume starts
