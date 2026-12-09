@@ -63,16 +63,21 @@ from text import MARKED_TITLE, SENTENCE_END, SMALL_TYPE, join_lines, join_region
 
 MONTHS = ("january february march april may june july august september october "
           "november december").split()
+# A month name in full, or cut short with a full stop ("AUG. 3, 1844.", Penny
+# running heads from 1844) (v7). The stop is required, so "mar" or "may" in
+# a line is never a month by itself.
+MONTH = (r"(" + "|".join(MONTHS)
+         + r"|(?:jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)(?=\.))")
 # Year optional: some mastheads lose it to OCR (run_extraction borrows it).
-DATE = re.compile(r"\b(" + "|".join(MONTHS) + r")\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:\s*,?\s*(1[78]\d\d))?", re.I)
+DATE = re.compile(r"\b" + MONTH + r"\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:\s*,?\s*(1[78]\d\d))?", re.I)
 # A masthead date split by an emblem, read along its printed row (v7 rule 2):
 # the month, up to three stray pieces of the emblem's lettering, then the
 # day and the year ("JANUARY S 7TH, 1837."). The year must be printed.
 # The stray pieces hold no figure and no month name, so a range ("April 30
 # to May 31, 1832") is never read as one date.
-ROW_DATE = re.compile(r"\b(" + "|".join(MONTHS) + r")\.?(?:\s+(?![^\s]*\d)(?!(?:" + "|".join(MONTHS)
+ROW_DATE = re.compile(r"\b" + MONTH + r"\.?(?:\s+(?![^\s]*\d)(?!(?:" + "|".join(MONTHS)
                       + r")\b)\S+){0,3}?\s+(\d{1,2})(?:st|nd|rd|th)?\b\s*,?\s*(1[78]\d\d)\b", re.I)
-MONTH_YEAR = re.compile(r"\b(" + "|".join(MONTHS) + r")\.?\s*,?\s*(1[78]\d\d)\b", re.I)
+MONTH_YEAR = re.compile(r"\b" + MONTH + r"\.?\s*,?\s*(1[78]\d\d)\b", re.I)
 
 
 ORDINAL_ENDING = {1: "st", 2: "nd", 3: "rd"}
@@ -94,7 +99,7 @@ def day_number(m) -> int | None:
 
 
 def month_number(name: str) -> int:
-    return MONTHS.index(name.lower()) + 1
+    return [m[:3] for m in MONTHS].index(name.lower()[:3]) + 1
 
 
 ISSUE_NO = re.compile(r"(?:\bN[oº°]\.?\s*|№\s*\.?\s*|\bNUMBER\s+|\[\s*)(\d{1,4})\s*\.?\s*\]?", re.I)
@@ -577,7 +582,8 @@ def page_metadata(pg, extra_text: str = "") -> dict:
     # A monthly supplement is dated by its range: "May 31 to June 30, 1836."
     date = None
     if dates:
-        ranged = len(dates) > 1 and re.fullmatch(r"\s*to\s*", source[dates[0].end():dates[1].start()])
+        # "December 31, 1838, to January 31, 1839": a comma may come before "to" (v7).
+        ranged = len(dates) > 1 and re.fullmatch(r"\s*,?\s*to\s*", source[dates[0].end():dates[1].start()])
         date = dates[1] if ranged else dates[0]
     if pg.issue_start:
         masthead += head_band + extra_text.split(" | ")
