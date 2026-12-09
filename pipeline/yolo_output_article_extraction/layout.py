@@ -254,13 +254,23 @@ def mark_masthead(pg: Page) -> None:
     # Saturday 1837's run to 50-60 words.
     pictures = [r for r in content if r.role == "figure" and r.y1 < ISSUE_MARK_TOP * pg.height]
     magazine = magazine_rules(pg.magazine)
-    marks = any(ISSUE_MARKS.search(r.text) for r in top + pictures) or any(
-        magazine.issue_number and magazine.issue_number.search(r.text)
-        and magazine.masthead_words.search(r.text) for r in pictures)  # "No 292." + "ONE PENNY."
+
+    def numbered_masthead(r):  # "No 292." + "ONE PENNY."
+        return magazine.issue_number and magazine.issue_number.search(r.text) \
+            and magazine.masthead_words.search(r.text)
+
+    # YOLO sometimes boxes the whole masthead as page furniture (v7): Saturday
+    # 1844 Nos. 739 and 791, "... KNOWLEDGE ... PRICE N° 739. JANUARY ...".
+    banners = [r for r in pg.regions if r.role == "furniture" and r.text
+               and r.y1 < ISSUE_MARK_TOP * pg.height and numbered_masthead(r)]
+    marks = any(ISSUE_MARKS.search(r.text) for r in top + pictures) \
+        or any(numbered_masthead(r) for r in pictures) or bool(banners)
     pg.issue_start = marks or any(named_masthead(pg, r, magazine) for r in top)
     pg.issue_evidence = "masthead wording" if marks else ("magazine name" if pg.issue_start else "")
     if not pg.issue_start:
         return
+    for r in banners:
+        r.role = "masthead"
     for r in sorted(content, key=lambda r: r.y1):
         if r.role == "figure":
             if r.y1 < MASTHEAD_FIGURE_TOP * pg.height \
