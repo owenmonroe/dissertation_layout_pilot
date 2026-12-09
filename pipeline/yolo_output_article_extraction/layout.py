@@ -272,6 +272,10 @@ def mark_masthead(pg: Page) -> None:
     for r in banners:
         r.role = "masthead"
     for r in sorted(content, key=lambda r: r.y1):
+        # The masthead is at the top: below that the walk is past an opening
+        # picture, into its caption and the article (v7: Penny No. 306).
+        if r.y1 >= ISSUE_MARK_TOP * pg.height:
+            break
         if r.role == "figure":
             if r.y1 < MASTHEAD_FIGURE_TOP * pg.height \
                     and r.y2 - r.y1 < MASTHEAD_FIGURE_MAX_HEIGHT * pg.height:

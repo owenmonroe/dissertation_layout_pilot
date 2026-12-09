@@ -575,7 +575,11 @@ def page_metadata(pg, extra_text: str = "") -> dict:
     dates = list(DATE.finditer(source))
     # On an issue's first page, a full date read along a masthead row comes
     # first: the boxes' own word order can split it (v7 rule 2).
-    row_date = next((m for t in masthead_rows(pg) for m in ROW_DATE.finditer(t)
+    # A tilted page can drop the row's second half to the next row ("N° 345.
+    # NOVEMBER" / "18TH, 1837."), so two rows read as one come next.
+    rows = masthead_rows(pg)
+    rows += [f"{a} {b}" for a, b in zip(rows, rows[1:])]
+    row_date = next((m for t in rows for m in ROW_DATE.finditer(t)
                      if day_number(m)), None)
     if row_date and not any(d.group(3) for d in dates):
         dates = [row_date]
