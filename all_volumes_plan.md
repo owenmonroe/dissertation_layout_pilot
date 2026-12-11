@@ -34,7 +34,9 @@ the rules were built for, and give it its own stage after that:
    change;
 3. its own held-out test: three fresh new-series issues, gold written first.
 
-Check with Owen how many new-series volumes fall in the study's years.
+**Scope.** 1844 is the last year of the study for all three magazines (Owen,
+2026-12-09), so the new series is one volume, `chambers_v1.2_1844`, the
+final Chambers volume in the study.
 
 ### Volume keys: name by volume number and edition, not by year (suggestion, not decided)
 
