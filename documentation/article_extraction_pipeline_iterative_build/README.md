@@ -7,6 +7,25 @@ juxtaposition analysis and publishing history. Pipeline code:
 `pipeline/yolo_output_article_extraction/`; one volume end to end:
 `pipeline/run_volume.py`.
 
+## Final version: v8
+
+**v8 (git tag `extraction-v8`, frozen 2026-12-19) is the final pipeline for
+this project.** Read **`v8_rules_and_limits.md`** first: it is the master
+documentation, with every rule in force, its known limits, the held-out
+scores, and a code map from each rule to the file, function and thresholds
+that apply it. The `v*_decisions.md` files are the history behind it: why
+each rule was added, with evidence.
+
+- **Output of the final pipeline:** `output/article_extraction/v8/`, one
+  folder per volume (CSVs, check images, `run_info.json`) and every volume in
+  `output/article_extraction/v8/articles.sqlite` (tables `pages`, `articles`,
+  `regions`, `imprints`, `index_check`).
+- **Volumes in it:** the 15 build and test volumes, the three v7 held-out
+  volumes, the Chambers 1844 build issue (`chambers_1844`) and the v8
+  held-out test (`chambers_1844_test`).
+- **Held-out score:** v7, three magazines, 56/67 exact (84%); v8, Chambers
+  1844, 20/21 exact (95%). Details in `v8_rules_and_limits.md` section 5.
+
 ## Where to read
 
 | File | What it is |
@@ -61,7 +80,15 @@ To re-run v1 exactly: `git checkout extraction-v1`, run the pipeline, then
 `git checkout main`. v1's code writes to the old unversioned folder, so move
 or compare its output by hand.
 
-## Roadmap (agreed 2026-10-16)
+## Status (2026-12-19)
+
+- **Done:** v1–v8 built, frozen and tested; v8 is final.
+- **Next:**
+  1. the OCR text evaluation (WER/CER; roadmap item 5.4 below);
+  2. the full run on all volumes, 1832–1844 (`all_volumes_plan.md` at the
+     repo root).
+
+## Roadmap (agreed 2026-10-16; kept as the record of the early plan)
 
 1. **Documentation zone; tag `extraction-v1`.** *Done.*
 2. **Build v2** from the decisions. *Done*; italics left out (Owen,
@@ -110,4 +137,5 @@ python pipeline/yolo_output_article_extraction/run_extraction.py --volume penny 
 python pipeline/yolo_output_article_extraction/check_verified.py                 # regression check
 ```
 
-See `v2_pipeline.md` §3 for environments and output.
+See `v2_pipeline.md` §3 for environments, and `v8_rules_and_limits.md`
+section 1 for the final pipeline's output.

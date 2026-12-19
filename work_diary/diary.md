@@ -169,3 +169,24 @@
   (saturday p3: 7 content boxes vs 13 gold).
 - Leaning towards YOLO plus a box-merging step for article extraction, rather than
   picking the model with the fewest raw errors. Caveat: only 3 pages per magazine.
+
+## 2026-12-19
+
+- **v7 held-out test:** ran frozen v7 once on three fresh volumes (Penny 1835,
+  Saturday 1838, Chambers 1836) and scored it against my gold list: 56/67
+  articles exact (84%), the best held-out score so far, with issue dates
+  66/66 and issue numbers 59/66. The masthead work from the 84-page check
+  shows clearly (v5's test: numbers 18%, dates 59%). The errors left are
+  mostly splits at section headings inside articles, which lose no text.
+- **v8, for the Chambers new series (1844) only:** two columns inside a ruled
+  border and 16-page issues. Ran v7 on one build issue, scored it against a
+  build gold list and went through it page by page. Built two rules: masthead
+  wording in lines YOLO drew no box for marks an issue start (with issue
+  length set per magazine, 16 pages for 1844), and a genre label under a title
+  ("A TALE.") is front matter. Every earlier volume came out identical to v7,
+  except one title in Chambers 1836 that the second rule fixed.
+- **Froze v8** (`extraction-v8`) and ran it once on two held-out Chambers 1844
+  issues: 20/21 exact (95%), issue numbers and dates 21/21.
+- **v8 is the final pipeline for the project.** Wrote
+  `v8_rules_and_limits.md` as the master documentation. Next: the OCR
+  evaluation, then the full run on all volumes.
