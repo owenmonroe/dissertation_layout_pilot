@@ -11,6 +11,7 @@ juxtaposition analysis and publishing history. Pipeline code:
 
 | File | What it is |
 |---|---|
+| **`v8_rules_and_limits.md`** | **start here: the master sheet for the final pipeline (v8):** every rule in force, its known limits, held-out scores, and a code map from each rule to its file, function and thresholds |
 | **`v2_pipeline.md`** | **the v2 pipeline, in full**: volumes, running, every extraction step and rule, output tables and columns, versions, known limits |
 | `gold_article_list_annotation_guide.md` | the gold article list of the held-out test volumes (`evaluation/evaluating_v2_article_extraction/gold_article_list_test.csv`, done) and how it is scored: `evaluation/evaluating_v2_article_extraction/evaluate_v2_with_gold.ipynb` → `evaluation/evaluating_v2_article_extraction/` |
 | **`v1_to_v2_process.md`** | **how v2 was made**, step by step: v1 checked box by box, v2 rules decided and built, v2 re-checked, front end and freeze; every file used |
@@ -24,7 +25,6 @@ juxtaposition analysis and publishing history. Pipeline code:
 | `v6_decisions.md` | the v6 fixes to issue starts, issue numbers and the masthead record, built 2026-11-10 (frozen as `extraction-v6`) |
 | `v7_decisions.md` | the v7 masthead, date and SUPPLEMENT fixes from the 84-page masthead check, built 2026-12-02 to 12-09 (frozen as `extraction-v7`) |
 | `v8_decisions.md` | v8: Chambers's new series (1844), two columns and 16-page issues; two rules from one build issue, built 2026-12-19 (frozen as `extraction-v8`) |
-| `v6_rules_and_limits.md` | every v6 rule, its known limits, and a code map |
 
 **Before this:** choosing and checking the layout and OCR models (Document AI,
 DocLayout-YOLO, LayoutParser), the box study that chose DocLayout-YOLO, and the

@@ -1,13 +1,15 @@
-# Article Extraction — v6 Rules and Known Limitations
+# Article Extraction — v8 Rules and Known Limitations
 
-The rules that frozen v6 (git tag `extraction-v6`) applies, and its known
-limitations, in one place.
+The rules that frozen v8 (git tag `extraction-v8`) applies, its known
+limitations, and the code that carries out each rule, in one place. **v8 is
+the final version of the pipeline for this project.**
 
 The decision files tell the story version by version, with evidence:
-`v2_pipeline.md` (the v2 base) and `v3_decisions.md`–`v6_decisions.md`. This
+`v2_pipeline.md` (the v2 base) and `v3_decisions.md`–`v8_decisions.md`. This
 file gives the result: what is in force now. It was written from those files
 and from the code itself. The code on `main` is the same as the tag apart from
-the version number (`PIPELINE_VERSION = "v7"`).
+the version number (`PIPELINE_VERSION = "v9"`) and the v8 test volume in
+`magazine_rules_config.py`.
 
 - **Section 1:** what the pipeline is.
 - **Section 2:** the conventions every rule follows.
@@ -18,7 +20,8 @@ the version number (`PIPELINE_VERSION = "v7"`).
   and thresholds the rules rely on.
 
 Where a rule came from is given in brackets: [v3 d1] means `v3_decisions.md`,
-decision 1; [v5 A] means `v5_decisions.md`, fix A.
+decision 1; [v5 A] means `v5_decisions.md`, fix A; [v7 6] means
+`v7_decisions.md`, fix 6; [v8 1] means `v8_decisions.md`, rule 1.
 
 ---
 
@@ -36,15 +39,27 @@ volume PDF ──► page images (300 DPI)
   - which box is a title;
   - where an article starts and ends;
   - what is a source line, a footnote or a masthead;
+  - which issue a page belongs to, and its number and date;
   - what belongs to a series.
 - **One command runs a volume:** `python pipeline/run_volume.py --volume <key>`.
   Extraction alone:
   `python pipeline/yolo_output_article_extraction/run_extraction.py --volume <key>`.
-- **Output:** `output/article_extraction/v6/<volume>/`, plus all volumes in
-  `output/article_extraction/v6/articles.sqlite`. Nothing is edited by hand.
-- **Volumes run with v6:** fifteen, three issues each (45 issues). They are
-  listed in `magazine_rules_config.py` (`VOLUMES`) and
-  `evaluation/full_build_test_texts_sample.md`.
+- **Output:** `output/article_extraction/v8/<volume>/`, plus all volumes in
+  `output/article_extraction/v8/articles.sqlite`. Nothing is edited by hand.
+- **Magazines:** four entries in `magazine_rules_config.py` (`MAGAZINES`):
+  - the Penny Magazine;
+  - the Saturday Magazine;
+  - Chambers's Edinburgh Journal, 1832–1843;
+  - Chambers's Edinburgh Journal, new series (1844), `chambers_ns` [v8].
+- **Volumes run with v8:**
+  - **nineteen at the freeze:** the fifteen build and test volumes (three
+    issues each), the three v7 held-out volumes, and the Chambers 1844 build
+    issue;
+  - **plus the v8 held-out test** (Chambers 1844, two issues).
+
+  They are listed in `magazine_rules_config.py` (`VOLUMES`) and
+  `evaluation/full_build_test_texts_sample.md`. The study covers 1832–1844 for
+  all three magazines (`all_volumes_plan.md`).
 
 ## 2. Conventions every rule follows (Owen)
 
@@ -54,22 +69,28 @@ volume PDF ──► page images (300 DPI)
   more complex, volumes. A miss that only one page shows stays a known miss.
 - **One rule at a time.** Each rule is decided, then built, then checked on
   every seen volume before the next one is started.
+- **Nothing else may move.** A new rule is checked against every earlier
+  volume: their output must stay the same, apart from changes the rule is
+  meant to make.
 - **A printed line proves a new item, but a missing line proves nothing.**
   Lines rarely fall inside articles, but many real articles have none.
 - **Captions stay captions.** An illustration caption is never front matter.
   It becomes a title only in the narrow case in 3.6.4.
 - **Dashes:** a dash can appear in text, titles and front matter. It is a
   sign-off only at the end of an article.
-- **Front matter** is one category: headers, subtitles, bylines, source lines,
-  epigraphs and continuation notes. Front matter never starts a new article.
-- **Series vs continuation** (see `series-vs-continuation` in memory and v3
-  d8, v4 rule 3):
+- **Front matter** is one category: headers, subtitles, genre labels, bylines,
+  source lines, epigraphs and continuation notes. Front matter never starts a
+  new article.
+- **Series vs continuation** (v3 d8, v4 rule 3):
   - **Continuation:** one piece carried on. It keeps the same title apart from
-    a part number or a note.
+    a part number or a note ("SECOND ARTICLE.").
   - **Series:** a recurring leader over different subjects.
   - **Both** can apply to one article.
 - **Footnotes** belong to the article carrying their mark, not to the
   nearest article.
+- **Errors to live with.** A split at a heading inside an article, or a front
+  or back matter piece left in the text, loses no text, so these are accepted
+  rather than chased with narrow rules (Owen, v8).
 - **Dates are numeric:** `MM-DD-YYYY`, or `MM-YYYY` for an issue dated by
   month only.
 - **Every number comes from the scripts.** Frozen versions are never
@@ -80,9 +101,10 @@ volume PDF ──► page images (300 DPI)
 ## 3. The rules in force, in the order the code applies them
 
 The extraction runs in three stages:
-1. **Page by page:** `run_extraction.extract`, which calls `layout.py`,
-   `text.py` and `rules.py`.
-2. **Across pages:** duplicate scans, then the 8-page issue rhythm.
+1. **Page by page:** `run_extraction.read_page`, which calls `layout.py`,
+   `text.py` and `rules.py`. Nothing from other pages is used, so one page can
+   be read on its own (the masthead check does this) [v7].
+2. **Across pages:** duplicate scans, then the issue rhythm (8 or 16 pages).
 3. **Across the volume:** articles (`articles.segment`), then series and
    continuations (`series.py`), the volume index (`volume_index.py`) and the
    issue-number checks.
@@ -102,17 +124,21 @@ The extraction runs in three stages:
    | abandon | furniture (running heads, page numbers, margins) |
 
 3. **Columns:** the text area is split into the magazine's column count
-   (Penny and Saturday 2, Chambers 3). A box covering at least 20% of two or
-   more columns spans them.
+   (Penny, Saturday and Chambers 1844: 2; Chambers 1832–1843: 3). A box
+   covering at least 20% of two or more columns spans them.
 
 ### 3.2 Words into boxes, and text YOLO missed (`text.py`)
 
-1. **Each Document AI word goes to the box containing its centre**, the
+1. **Turned pages** [v7 4]: when Document AI read a page a quarter turn round
+   (its page frame landscape, the image portrait), its words are turned back.
+   The direction chosen is the one that puts more words inside YOLO's text
+   boxes; figure and furniture boxes are not counted.
+2. **Each Document AI word goes to the box containing its centre**, the
    smallest one if several do. A word up to 30 px above or below a content box,
    within its width, joins that box. Document AI's own line grouping and word
    order are kept. [v2]
-2. **Column rules read as characters** (`| I l / ¦`) are ignored.
-3. **Lines no box contains** (`recover_unboxed`) [v2 d8, v3 d5, v4 rule 1]:
+3. **Column rules read as characters** (`| I l / ¦`) are ignored.
+4. **Lines no box contains** (`recover_unboxed`) [v2 d8, v3 d5, v4 rule 1]:
    - **The scan's watermark** (HathiTrust and Google stamps) is never text.
    - **An all-capitals line of 2 or more words with no box** becomes a heading.
      If it sits level with a figure, or just above or below a figure with no
@@ -126,7 +152,7 @@ The extraction runs in three stages:
    - **A single lost line** next to a paragraph box becomes its first or last
      line.
    - **The rest** stays unboxed and is recorded in the pages table
-     (`unboxed_text`).
+     (`unboxed_text`). It is still read for masthead wording (3.5).
 
 ### 3.3 Cleaning each text box (`text.py`)
 
@@ -193,13 +219,20 @@ These run in order:
 
 ### 3.5 Issues: mastheads, numbers and dates (`layout.py`, `articles.py`, `run_extraction.py`)
 
-1. **An issue starts** on a page whose top 35% holds:
+1. **An issue starts** on a page whose top 35% (`ISSUE_MARK_TOP`) holds:
    - **masthead wording** ("PUBLISHED EVERY", "PRICE ONE/TWO/THREE",
      "No./№/NUMBER" with a figure, "UNDER THE DIRECTION", "SOCIETY FOR THE
      DIFFUSION") in a box of 40 words or fewer; or
+   - **the same wording in a line YOLO drew no box for** [v8 1]. Chambers
+     1844's "No. 23. NEW SERIES." has no box, and its ribbon title is read out
+     of order; any masthead can lose a line this way; or
    - **a picture box of any length** holding masthead wording, or the
      magazine's own issue-number form together with its masthead words
      [v6 1]; or
+   - **a furniture box holding both the issue number and masthead words**
+     [v7 6]: YOLO sometimes boxes the whole masthead as page furniture
+     (Saturday 1844 Nos. 739, 791). Running heads carry no number, so they
+     don't pass; or
    - **the magazine's name in large type** (at least 70 px tall). In a picture
      box the name counts only if the box is masthead-sized (under 30% of the
      page height) or has other masthead wording [v6 2]. "EDINBURGH OURNAL",
@@ -214,16 +247,20 @@ These run in order:
    boxes are masthead while they hold masthead wording or no real word. A
    figure near the top (within 12%, under 30% of the height) is the masthead
    image. The walk stops at the first article title or full paragraph (120 px
-   or taller). The row of short boxes across the top (number, date, price)
-   stays masthead even below the first title [v3 d2].
+   or taller), and at the first box starting below the top band [v7 7]. The
+   row of short boxes across the top (number, date, price) stays masthead
+   even below the first title [v3 d2].
 4. **The masthead record** (`masthead_text`): the masthead boxes, plus the
    masthead lines inside a picture box down to its last masthead-wording line
-   [v6 7]. A picture holding only the magazine's name records nothing.
-5. **The 8-page rhythm** (`issue_rhythm`) [v6 5]:
-   - **Drop:** a start found only by the name, and not 8 scanned pages after
+   [v6 7]. Those picture lines are also read for the date and the SUPPLEMENT
+   word [v7 1]. A picture holding only the magazine's name records nothing.
+5. **The issue rhythm** (`issue_rhythm`) [v6 5, v8 1]. Each magazine has an
+   issue length (`issue_pages`): 8 pages, or 16 for Chambers 1844.
+   - **Drop:** a start found only by the name, and not one issue length after
      the last start, is dropped.
-   - **Fill:** a gap of more than 8 pages gets a start 8 pages on, if that
-     page's printed number (when read) is 1, 9, 17, …
+   - **Fill:** a gap longer than an issue gets a start one issue length on, if
+     that page's printed number (when read) is a first page (1, 9, 17, … or 1,
+     17, 33, …).
    - **Keep:** starts from masthead wording or a foot number are kept wherever
      they fall, so monthly supplements can break the rhythm.
    - Duplicate scans don't count.
@@ -236,11 +273,27 @@ These run in order:
    3. a bare Roman numeral of two or more letters ("CV.") [v6 3];
    4. the shared forms.
 
-   Years (1700–1899) are never issue numbers.
+   Years (1700–1899) are never issue numbers. On an issue's first page the
+   unboxed lines are read with the masthead, so a number line with no box
+   still gives the number.
 7. **The issue date** comes only from the masthead and the running head (top
    8%). Footnotes are never used [v3 d2].
+   - **Masthead rows** [v7 2]: on an issue's first page the masthead lines
+     are put back into printed rows, left to right (lines within 0.6 of a line
+     height of each other). Lines over 1.8 times the usual height (a seal's
+     lettering) are left out. A full date read along a row is used when no
+     date in the page's text has a year. Up to three stray tokens may sit
+     between month and day, but none holding a digit or a month name.
+   - **Tilted rows** [v7 8]: when no single row holds a full date, each pair
+     of neighbouring rows is read as one.
+   - **Days the seal adds a digit to** [v7 3]: a day over 31 is never used as
+     it stands. A two-digit day whose last digit takes the printed ending
+     ("69TH" → 9) is read as that digit; otherwise the date is dropped.
+   - **Month forms** [v7 5]: a month cut short with a full stop ("AUG.",
+     "SEPT.") counts; "mar" or "may" alone never does.
    - Ordinals ("18TH") are allowed.
-   - A range ("May 31 to June 30, 1836") takes its second date.
+   - A range ("May 31 to June 30, 1836", also with ", to") takes its second
+     date.
    - A month and year alone gives `MM-YYYY` [v4 rule 1].
    - A date with no year takes the year from the issue's own running heads
      [v5 C], or else from the issue before.
@@ -330,12 +383,16 @@ each box in this order, and the first check that fits decides the box:
       second title box is front matter when it is one of these:
       - a bracketed source, a quotation, "BY …", "Continued" or "Concluded";
       - a generic heading ("INTRODUCTION.", "SECOND ARTICLE");
+      - a genre label, the whole heading: "A" or "AN", up to two words, then
+        tale, story, sketch, legend, fable, romance, narrative, anecdote,
+        allegory, parable, ballad, poem, fragment or reminiscence ("A TALE.",
+        "AN ENGLISH VILLAGE SKETCH."; not "A TALE OF THE SEA") [v8 2];
       - "PART THE SECOND.";
       - any heading after front matter has begun (a subtitle after a byline);
       - an unboxed line under a title that ends in a full stop [v3 d5, v4
         rule 3].
     - **as the title running on:** otherwise a second title box joins the
-      title.
+      title (and may then be read as a series leader, 3.7).
     - **as a new article:** otherwise a title box **starts a new article**.
 12. **A table:** a box YOLO calls a table, or one of 8+ words with at least 30%
     of words holding figures and hardly any running prose. It stays with its
@@ -378,7 +435,8 @@ each box in this order, and the first check that fits decides the box:
         OCR lost the stop.
     - **A run-in head is only a subsection** (no new article):
       - in a titled article that opens on it;
-      - in Chambers, when it is mixed case;
+      - in Chambers (both series, `run_in_capitals_only`), when it is mixed
+        case;
       - in an article already divided by heads, or a titled Chambers article,
         with no gap or break before it;
       - after a colon;
@@ -400,7 +458,8 @@ After each page:
 - **A bracketed caption printed inside a figure box** ("[Restored View of
   Pompeii.]") is recorded.
 - **Footnotes and "To be continued" that YOLO set aside as furniture** are
-  attached as back matter (`attach_furniture_matter`).
+  attached as back matter (`attach_furniture_matter`). In Chambers 1844 this
+  rescues most footnotes.
 
 #### 3.6.3 Sign-offs and sources (back matter)
 
@@ -481,7 +540,8 @@ both.
 - **Stacked headings:** two heading boxes, where the first (the leader)
   becomes the series and the rest the title. The leader box gets the role
   `series_heading`. An unboxed second line under a heading with no full stop
-  is the title running on, not a leader.
+  is the title running on, not a leader. A genre label as the second heading
+  is front matter instead (3.6.2, 11) [v8 2].
 - **A leader inside an illustration box** above the title ("BRITISH
   ANIMALS.").
 - **A numbered caption over the picture** ("A BRIEF HISTORY OF THE FINE ARTS.
@@ -528,6 +588,8 @@ both.
   in three columns with a hanging indent. A line at the left margin, or one
   starting with a capital after an entry that ended on a page number, starts
   an entry. The list of illustrations is left out.
+- **Printed pages:** each scanned page's printed number, where read; pages
+  with no number read are counted on from their neighbours (`printed_pages`).
 - **Matching:** each entry is matched to the articles on the printed pages it
   cites. It compares the first 5 letters of each word of 4+ letters, with
   generic words left out, and title words count twice.
@@ -552,7 +614,7 @@ both.
   by article. `figures/` holds figure crops. `run_info.json` records the
   commit and whether the code had uncommitted changes.
 - **Freezing:** `PIPELINE_VERSION` decides the output folder. Versions in
-  `FROZEN_VERSIONS` (v1–v6) refuse to be written to.
+  `FROZEN_VERSIONS` (v1–v8) refuse to be written to.
 - **Regression check:** `check_verified.py` re-extracts the five hand-verified
   1832 pages (`verified_pages.json`) and compares their articles.
 
@@ -574,7 +636,8 @@ content, not an untested case.
   - OCR can mix words across columns ("Binns on Sleep", "Naval and Military
     Gazette").
   - Decorative series headings are garbled (Saturday 1843 "Royal Residences
-    of Scotland").
+    of Scotland"), as is Chambers 1844's ribbon title ("CHAMBERS JOURNAL
+    EDINBURGH").
   - A full-width line of real-looking noise words can't be told from text
     without a dictionary (Saturday 1843 p11).
   - The OCR itself hasn't been scored yet (WER/CER is on the to-do list in
@@ -590,12 +653,21 @@ content, not an untested case.
   filler with no title, no run-in head, no printed rule and no sign-off
   before it can't be told from the paragraph above. Examples: Saturday 1843
   p15; the Epictetus quote under the colossal statue picture, Saturday 1843
-  p7. The index check may flag these.
-- **Section headings inside articles can split them.** A heading YOLO boxed
-  as a title, inside an article, starts a new article when nothing marks it
-  as inner: Chambers 1837 "ENGLISH AND FRENCH.", "5. DRESSING FOR COMPANY.",
-  "FRANCE. BERANGER.". There is no general subsection rule (Owen). Most of
-  the remaining splits on the v3 test texts are of this kind.
+  p7; Saturday 1838 "Caister Castle" (v7 test). The index check may flag
+  these.
+- **Section headings inside articles split them.** This is the main error
+  left (Owen: an error to live with, since no text is lost). A heading YOLO
+  boxed as a title, inside an article, starts a new article when nothing
+  marks it as inner. Examples:
+  - Chambers 1837 "ENGLISH AND FRENCH.", "5. DRESSING FOR COMPANY.";
+  - Chambers 1836 "Turkish Improvements" (7 pieces) and "Kay's Portraits"
+    (4 pieces), Penny 1835 "Nares's Glossary" at its headwords, and both v7
+    test supplements at a section heading;
+  - Chambers 1844 "JEAN DE NIVELLE." (the song's heading under "No. IV. JEAN
+    DE NIVELLE.").
+
+  There is no general subsection rule (Owen). These pieces are why boundary
+  precision runs below recall.
 - **A printed rule at a sentence start inside an article** (a section break)
   splits it, since it looks the same as a rule between items. Examples:
   Saturday "On Garden Herbs", two Chambers cases.
@@ -604,7 +676,9 @@ content, not an untested case.
   under a captioned picture can merge (Saturday 1843 p7).
 - **Verse can split articles.** A verse line read as a sign-off just before a
   heading ends the article: Boswell's quoted play at "Flaw-Finder.", and
-  articles with verse in the v5 test.
+  articles with verse in the v5 test. A poem whose epigraph is read as text
+  opens a new untitled article at its first capitals word, leaving its title
+  behind (Chambers 1844 "The Bridge of Sighs", v8 test).
 - **Penny's run-in titles can merge** (Hudibras / Practical Philosophy, v5
   test).
 - **A heading opening a box with nothing to mark the end before it** stays a
@@ -619,8 +693,14 @@ content, not an untested case.
   and Domestic Life / In Germany", "The Forbidden Fruit / or, Eve's Apple
   Tree of Ceylon" (the website shows the second as "Or, Eve's Apple Tree of
   Ceylon").
+- **A title over a subtitle that isn't a genre label** is read as a series
+  leader over a title: Chambers 1844 "RECOLLECTIONS OF AN ITALIAN." / "ARREST
+  OF THE ABBÉ BARTHÉLEMY.*" (v8 test). Without seeing whether the first
+  heading recurs, the two readings can't be told apart. Run on whole volumes,
+  recurrence will show which leaders are real series.
 - **A title inside the masthead picture box,** garbled by OCR, is lost:
   Saturday 1837 "The Alligator".
+- **Footnote marks stay on titles** ("GEOGRAPHICAL DISCOVERY IN 1843.*").
 - **Untitled fillers** have no title. They are shown by their opening words,
   and `index_entries` may give them a subject.
 
@@ -628,7 +708,8 @@ content, not an untested case.
 
 - **Front matter written as ordinary prose or verse,** with no marker (an
   editor's introduction, an epigraph run into the first paragraph), stays in
-  the text. Accepted misses: "London, May —, 1835.—"; the Saturday Calendar.
+  the text. Accepted misses: "London, May —, 1835.—"; the Saturday Calendar;
+  Chambers 1844's dateline "MAY, 1844." and the Jean de Nivelle epigraph.
 - **Some sources are missed:**
   - short sources with no dash ("Milner.", "Guizot.");
   - "From …" sources whose dash OCR lost ("From Observations on the
@@ -640,6 +721,10 @@ content, not an untested case.
   (Hentzner), Penny 1838 p12 and p19, Saturday 1834 p14. Where OCR drops the
   mark in the text and two articles share a column, the footnote can go to
   the wrong one.
+- **A footnote runs into the next box** when it quotes verse: the verse is
+  read as article text (Chambers 1844, Jean de Nivelle).
+- **A footnote marked on the title** (the book under review) is back matter,
+  where it is printed, not front matter (Chambers 1844 "Beau Brummell").
 
 ### 4.5 Series and continuations
 
@@ -650,27 +735,43 @@ content, not an untested case.
 - **The compiler's index categories** (*Poetry*) are not used. The later
   indexes' text layers are too scrambled, and Chambers' index is arranged
   differently.
-- **Recurrence is counted within the pages run together.** With three issues
+- **Recurrence is counted within the pages run together.** With a few issues
   a volume, many leaders stay "candidate" until whole volumes are run.
   Continuation links across volumes don't exist yet.
+- **"To be continued" known only from the volume** (a later part follows, but
+  the page says nothing) can't be found: Chambers 1844 "Facts About the
+  Chinese", third article (v8 test).
 - **An edge case kept as built:** "On Dioramic Painting. II. Portable Diorama"
   is a continuation, not a series.
 
 ### 4.6 Issues and metadata
 
-- **v6's issue fixes are untested on new texts** (see 5). Every start in the
-  fifteen seen volumes is found directly. The 8-page rhythm is a safety net
-  that hasn't fired yet.
+- **Printed page numbers are often unread** in Chambers 1844: YOLO boxes them
+  as titles or draws no box (read on 2 of 16 build pages, 1 of 32 test
+  pages). Unread numbers are counted on from the ones read, which is safe
+  while scans run straight on. A missing or repeated scan makes the count
+  wrong without a sign, and then issue-number inference and the index check
+  can go wrong.
 - **An unread issue number** is filled from its neighbours only where the
   printed pages run straight on. Saturday 1837 No. 291 is inferred this way.
+  The same inference can overwrite a right number when issues are skipped:
+  Penny No. 200, read correctly, became 206 in the v7 test, whose extract
+  jumps from No. 200 to No. 207.
+- **Dates OCR can't read:** 12 of the 65 dated masthead-check pages have no
+  date read (fused or garbled months, show-through text, OCTOBER in Cyrillic
+  letters). In a full volume the running heads may still date the issue.
+  Saturday No. 291's seal garbles its number, read as 17.
+- **Month names match inside longer words** ("march" in "Marché"). With the
+  masthead walk stopped at the top band [v7 7], no error from this is seen.
 - **The Chambers 1840 volume is the American reprint** (numbered 105–107 on
   the dates of the Edinburgh Nos. 414–416, with different articles). Which
-  edition the corpus uses is still to be decided. Its imprint ("NEW YORK:
-  Printed and published by WILLIAM JACKSON…") is not in the Chambers imprint
-  wording, so it is extracted as an article (`chambers_1840_0045`).
+  edition the corpus uses is still to be decided with Owen. Its imprint
+  ("NEW YORK: Printed and published by WILLIAM JACKSON…") is not in the
+  Chambers imprint wording, so it is extracted as an article
+  (`chambers_1840_0045`).
 - **Mastheads of other forms** need a new pattern in
   `magazine_rules_config.py`. A volume printing its number or name in a
-  way not listed will miss its issue starts.
+  way not listed will miss its issue starts, unless another mark finds them.
 
 ### 4.7 Not structured (low importance for the study)
 
@@ -684,21 +785,28 @@ content, not an untested case.
 
 Each version was scored once on issues not opened while it was built, against
 a gold article list made from the printed pages. Scores on texts a version
-was built from show only that its fixes worked.
+was built from show only that its fixes worked. Each test used different
+texts, so versions compare only roughly.
 
-| Version | Held-out texts | Exact items | Boundary recall / precision | Titles | Issue numbers |
-|---|---|---|---|---|---|
-| v2 | Penny 1836, Saturday 1840, Chambers 1839 | 63/87 (72%) | 93% / 66% | 81% | 26% |
-| v3 | Penny 1838, Saturday 1834, Chambers 1843 | 62/76 (82%) | 97% / 74% | 88% | 100% |
-| v4 | Penny 1843, Saturday 1843, Chambers 1837 | 95/118 (81%) | 91% / 88% | 95% | 83% |
-| v5 | Penny 1844, Saturday 1837, Chambers 1840 | 68/87 (78%) | 92% / 83% | 89% | 18% |
-| **v6** | **none yet** | – | – | – | – |
+| Version | Held-out texts | Exact items | Boundary recall / precision | Titles | Issue numbers | Issue dates |
+|---|---|---|---|---|---|---|
+| v2 | Penny 1836, Saturday 1840, Chambers 1839 | 63/87 (72%) | 93% / 66% | 81% | 26% | – |
+| v3 | Penny 1838, Saturday 1834, Chambers 1843 | 62/76 (82%) | 97% / 74% | 88% | 100% | 99% |
+| v4 | Penny 1843, Saturday 1843, Chambers 1837 | 95/118 (81%) | 91% / 88% | 95% | 83% | 94% |
+| v5 | Penny 1844, Saturday 1837, Chambers 1840 | 68/87 (78%) | 92% / 83% | 89% | 18% | 59% |
+| v6 | none (issue metadata only) | – | – | – | – | – |
+| v7 | Penny 1835, Saturday 1838, Chambers 1836 | 56/67 (84%) | 99% / 73% | 94% | 89% | 100% |
+| **v8** | **Chambers 1844 (two issues)** | **20/21 (95%)** | **100% / 95%** | **90%** | **100%** | **100%** |
 
-- **v6 changed issue metadata only.** It made one case-test fix and left the
-  article rules alone. On the v5 test texts, which it was built from, issue
-  numbers rose to 80/80 and exact items to 69/87.
-- **Report v5's held-out score as the latest held-out result** (Owen). A v6
-  score needs a new test set annotated before v6's output is seen.
+- **v8's test is one magazine, Chambers 1844, only.** v8 changed nothing for
+  Penny, Saturday or the old Chambers (identical output, apart from one title
+  in Chambers 1836 now right), so the v7 test stands as the latest
+  three-magazine score.
+- **v8's one split is a scorer artifact:** Chinese Puffing's last words also
+  occur in the article before it (`v8_decisions.md`). The pipeline's article
+  is right.
+- **What the misses are:** splits at headings inside articles, and front or
+  back matter left in the text (4.2, 4.4), which lose no text.
 
 Sources:
 - `evaluation/evaluating_v*_article_extraction/v*_gold_comp_eval_summary.md`;
@@ -713,15 +821,16 @@ All in `pipeline/yolo_output_article_extraction/` unless noted. Pixel values
 are at 300 DPI, and shares are of the page height unless said otherwise.
 
 ### `run_extraction.py`: the driver
-- **Runs each page in order:** `assign_docai_text` → `recover_unboxed` →
-  `split_headings` → `split_footnote_tails` → `strip_junk_tails` →
-  `split_heading_tails` → `clean_marks` → `drop_empty` → `promote_content` →
-  `mark_rules` → `mark_masthead` → `mark_foot_issue` → `order_regions`, then
-  `page_metadata`.
-- **Then:** `find_duplicates` → `issue_rhythm` → `segment` → `parse_index` /
-  `check_index` → issue dates, numbers and `check_issue_numbers` → tables.
+- **Reads each page** (`read_page`), in order: `assign_docai_text` →
+  `recover_unboxed` → `split_headings` → `split_footnote_tails` →
+  `strip_junk_tails` → `split_heading_tails` → `clean_marks` → `drop_empty` →
+  `promote_content` → `mark_rules` → `mark_masthead` (with the unboxed lines)
+  → `mark_foot_issue` → `order_regions`, then `page_metadata`.
+- **Then** (`extract`): `find_duplicates` → `issue_rhythm` → `segment` →
+  `parse_index` / `check_index` → issue dates, numbers and
+  `check_issue_numbers` → tables.
 - **Leans on:**
-  - `ISSUE_PAGES = 8` for the rhythm;
+  - the magazine's `issue_pages` for the rhythm (8, or 16 for Chambers 1844);
   - `CONFUSABLE` digit pairs (3/8, 6/8, 0/8, 1/7, 5/6, 0/9);
   - majority voting (`Counter`) over a run of consecutive issues in
     `infer_from_neighbours`;
@@ -729,7 +838,10 @@ are at 300 DPI, and shares are of the page height unless said otherwise.
   - `git_state` for `run_info.json`.
 
 ### `magazine_rules_config.py`: what differs between magazines
-- **`MAGAZINES`:** per magazine, the column count and four patterns:
+- **`MAGAZINES`:** per magazine, the column count, the issue length and four
+  patterns:
+  - **`columns`:** Penny, Saturday and `chambers_ns` 2; Chambers 3;
+  - **`issue_pages`:** 8, or 16 for `chambers_ns` [v8 1];
   - **`name`:** the masthead name, e.g. `penny\s+magazine`;
     `edinburgh\s+j?ournal` (the J may be lost); Saturday's name split around
     its seal;
@@ -740,13 +852,15 @@ are at 300 DPI, and shares are of the page height unless said otherwise.
   - **`issue_number`:**
     - Penny `(\d{1,4})\s*\.\s*[\]3lI1]`, i.e. "270.]" with the bracket misread;
     - Saturday `(?:\bN[oº°]|№)\s*\.?\s*(\d{1,4})`;
-    - Chambers `(?:\bNUMBER|\bNo\.?)\s*(\d{1,4}|[IVXLCDM]{1,12})`, with the
-      Roman numeral in capitals only.
+    - Chambers and `chambers_ns` `(?:\bNUMBER|\bNo\.?)\s*(\d{1,4}|[IVXLCDM]{1,12})`,
+      with the Roman numeral in capitals only.
 
   Also `editorial` (Saturday's SPCK committee) and `run_in_capitals_only`
-  (Chambers).
+  (both Chambers entries).
 - **`VOLUMES`:** each volume's key, magazine, split, PDF, pages and index
-  pages.
+  pages. Page ranges accept comma lists ("1-15,39,53-83").
+- **`MODEL_OUTPUT_DIRS`:** where each split's YOLO and Document AI output
+  lives.
 - **Changes here** need a `check_verified.py` run afterwards.
 
 ### `layout.py`: boxes, columns, mastheads, reading order
@@ -754,15 +868,17 @@ are at 300 DPI, and shares are of the page height unless said otherwise.
 |---|---|---|
 | Overlapping duplicate boxes | `drop_overlaps` | `OVERLAP_DROP = 0.8` (share covered by higher-scoring boxes) |
 | Roles from YOLO labels | `assign_roles` | `YOLO_ROLES` map |
-| Columns, spanning boxes | `assign_columns`, `column_of` | `SPAN_SHARE = 0.2` of 2+ columns |
-| Issue start, masthead extent | `mark_masthead`, `named_masthead` | regex `ISSUE_MARKS` (`published every`, `PRICE … ONE/TWO/THREE/A` in capitals, `No./№/number` + digit, `under the direction`, `society for the diffusion`); `MASTHEAD_WORDS` (adds price, magazine, journal, supplement, month names, years 17xx–18xx); `MASTHEAD_ROW` (number, weekday date, price lines); thresholds `ISSUE_MARK_TOP = 0.35`, `MASTHEAD_MAX_WORDS = 40`, `NAME_MIN_PX = 70`, `MASTHEAD_FIGURE_TOP = 0.12`, `MASTHEAD_FIGURE_MAX_HEIGHT = 0.3`, `MIN_PARAGRAPH_PX = 120`, `MASTHEAD_ROW_WORDS = 12` |
+| Columns, spanning boxes | `assign_columns`, `column_of` | the magazine's `columns`; `SPAN_SHARE = 0.2` of 2+ columns |
+| Issue start, masthead extent | `mark_masthead`, `named_masthead` | regex `ISSUE_MARKS` (`published every`, `PRICE … ONE/TWO/THREE/A` in capitals, `No./№/number` + digit, `under the direction`, `society for the diffusion`), searched in boxes, picture boxes and unboxed lines [v8 1]; furniture boxes with the issue number and masthead words [v7 6]; `MASTHEAD_WORDS` (adds price, magazine, journal, supplement, month names, years 17xx–18xx); `MASTHEAD_ROW` (number, weekday date, price lines); thresholds `ISSUE_MARK_TOP = 0.35` (also where the walk stops [v7 7]), `MASTHEAD_MAX_WORDS = 40`, `NAME_MIN_PX = 70`, `MASTHEAD_FIGURE_TOP = 0.12`, `MASTHEAD_FIGURE_MAX_HEIGHT = 0.3`, `MIN_PARAGRAPH_PX = 120`, `MASTHEAD_ROW_WORDS = 12` |
 | Issue number at the page foot | `mark_foot_issue` | regex `FOOT_ISSUE` `N[oº°]\.?\s*(\d{2,4})\.?\s*$`; `FOOT_ISSUE_BELOW = 0.85`; at most 3 words |
-| Masthead record in a picture | `picture_masthead_text` | the masthead regexes, line by line |
+| Masthead lines in a picture | `picture_masthead_lines`, `picture_masthead_text` | the masthead regexes, line by line; read for the record, date and SUPPLEMENT [v7 1] |
+| Masthead rows | `masthead_rows` | `ROW_TOLERANCE = 0.6` of a line height; `EMBLEM_LINE_HEIGHT = 1.8` (seal lettering left out) [v7 2] |
 | Reading order | `order_regions` | bands cut at spanning boxes; columns left to right, top to bottom by box centre |
 
 ### `text.py`: words into boxes, recovery, cleaning
 | Rule | Function | Leans on |
 |---|---|---|
+| Turned pages | `docai_tokens` | Document AI's page frame against the image's orientation; the direction putting more words in text boxes [v7 4] |
 | Words to boxes | `assign_docai_text`, `contains` | word centre in box (`PAD_PX = 6`); `NEAR_PX = 30` above or below; `RULE_CHARS` ignored |
 | Unboxed text recovered | `recover_unboxed`, `rejoin` | regex `WATERMARK` (`hdl.handle.net`, `google-digitized`, `public domain`, `digitized by`, `generated at`, `original from`, `GMT` times); line grouping at about 1.5 line heights; `STRIP_WORDS_PER_LINE = 1.5`, `STRIP_MAX_WIDTH = 0.15` of a column; `SIDE_GAP_PX = 30`; `REJOIN_MIN_LINES = 3`; `REJOIN_BELOW = 0.15` |
 | Caption by a figure | `beside_figure` | `CAPTION_GAP_PX = 60`; the line within the figure's width; no caption box there |
@@ -792,8 +908,9 @@ are at 300 DPI, and shares are of the page height unless said otherwise.
 | Rule | Function | Leans on |
 |---|---|---|
 | The walk (3.6.2) | `segment` | the order of checks in 3.6.2; `close()` and `start()` |
-| Issue date | `page_metadata` | regex `DATE` (month name, day, optional ordinal, optional year 17xx–18xx), `MONTH_YEAR`; `HEAD_BAND = 0.08`; `PAGE_NO` for the printed page |
+| Issue date | `page_metadata`, `day_number`, `month_number` | regexes `DATE` (month name, day, optional ordinal, optional year 17xx–18xx), `ROW_DATE` (along a masthead row, up to three stray tokens) [v7 2], `MONTH_YEAR`; `MONTH` with abbreviations that need their full stop [v7 5]; days over 31 cut to their last digit by the printed ending [v7 3]; `HEAD_BAND = 0.08`; `PAGE_NO` for the printed page |
 | Issue number | `issue_number`, `number_value` | the magazine's `issue_number`; `ISSUE_LABEL` (a line that is only a number, with "1.]" misreads); `ROMAN_LABEL` (2–12 Roman letters alone); `ROMAN` (a well-formed numeral); `ISSUE_NO` (shared `No./№/NUMBER/[` forms); years 1700–1899 rejected |
+| SUPPLEMENT word | `says_supplement` | masthead, picture masthead lines and running head [v7 1] |
 | Run-in heads | `run_in_head` | regex `RUN_IN_SEPARATOR` (stop, `?`, `!`, an optional mark, and/or 1–2 dashes, before a capital or quote); 2–8 words; `SMALL_WORDS`; `ABBREVIATIONS`; `DASHED_HEAD_SHARE = 0.5`; `RUN_IN_SPAN = 90` characters; fallback `CAPITALS_HEAD` (3–8 capitals words before a normal word) |
 | New item from capitals or a rule | `new_item`, `ruled`, `item_break` | regex `CAPITALS_OPENING`; `SENTENCE_END`; `ITEM_GAP_PX = 20`; `rule_above`/`rule_below` from `rules.py` |
 | After a colon | `segment` | regex `INTRODUCES` `:\s*[—–-]{0,2}\s*$` |
@@ -801,7 +918,7 @@ are at 300 DPI, and shares are of the page height unless said otherwise.
 | Title inside an article | `inside_article` | a leading `(`; a leading quote in mixed case; a sum `\d[,.]?\d` (2 words or fewer); Chambers mixed case in a run; "No." removed before the case test |
 | Headings with numbers | `segment`, `numbered_title` | regexes `TITLE_WITH_PART`, `NAMED_NUMBER_SUBJECT`, `NUMBERED_SUBJECT`; `CAPS_TITLE_MAX_WORDS = 15` |
 | Sections | `segment`, `join_section_numbers` | regexes `SECTION_MARK` (`§ N. …`), `SECTION_NUMBER`, `SECTION_HEAD` (`SECTION/CHAPTER N.`); `SECTION_GAP_PX = 60` |
-| Front matter | `segment`, `is_epigraph`, `centred_under_title`, `is_verse` | regexes `FRONT_TITLE` (`[`, a quote, `BY`, continued/concluded), `GENERIC_HEADING` (introduction, "second article/paper/part"), `PART_LINE`, `BYLINE` (FROM/BY, `[From/Abridged/Extracted/Translated/Selected`), `BRACKETED`, `CONTINUATION_NOTE`, `SUBTITLE`, `FRONT_PREFIX`; `BYLINE_MAX_WORDS = 10`; `EPIGRAPH_MAX_WORDS = 130`; `CENTRED_MAX_WORDS = 14`, `CENTRED_INSET = 0.05`; `VERSE_FILL = 0.8` (average line fill) |
+| Front matter | `segment`, `is_epigraph`, `centred_under_title`, `is_verse` | regexes `FRONT_TITLE` (`[`, a quote, `BY`, continued/concluded), `GENERIC_HEADING` (introduction, "second article/paper/part"), `GENRE_LABEL` ("A TALE.", "AN ENGLISH VILLAGE SKETCH.") [v8 2], `PART_LINE`, `BYLINE` (FROM/BY, `[From/Abridged/Extracted/Translated/Selected`), `BRACKETED`, `CONTINUATION_NOTE`, `SUBTITLE`, `FRONT_PREFIX`; `BYLINE_MAX_WORDS = 10`; `EPIGRAPH_MAX_WORDS = 130`; `CENTRED_MAX_WORDS = 14`, `CENTRED_INSET = 0.05`; `VERSE_FILL = 0.8` (average line fill) |
 | Dash sign-offs | `attribution`, `title_case` | regexes `ATTRIBUTION` (sentence end, 1–3 characters of `SIGNOFF_DASH` `—–‒―−⸺⸻-`, then a capitalised phrase at the end) and `FROM_SOURCE`; `ATTRIBUTION_MAX_WORDS = 6`; `DASH_SOURCE_MAX_WORDS = 12`, `DASH_SOURCE_MAX_LOWER = 2`; `FROM_SOURCE_MAX_WORDS = 25`, `FROM_SOURCE_MIN_CAPS = 2`; `TITLE_SMALL_WORDS` |
 | Sources without a dash | `no_dash_source`, `last_line_source`, `reads_as_source`, `close_back_matter` | regexes `ATTRIBUTION_NO_DASH` (2–8 words; hyphen pieces without `.` or `,`), `INITIALS`, `INITIALS_DATED`; `LAST_LINE_MAX_WORDS = 8`, `LAST_LINE_INDENT = 0.3`; `SOURCE_BOX_MAX_WORDS = 8` |
 | "To be continued" | `segment`, `close_continued` | regexes `END_NOTE`, `CONTINUED_TAIL`; `TAIL_SOURCE_MAX_WORDS = 12` |
@@ -830,7 +947,7 @@ are at 300 DPI, and shares are of the page height unless said otherwise.
 | Rule | Function | Leans on |
 |---|---|---|
 | Parsing | `parse_index`, `column_lines`, `finish` | PyMuPDF text layer; three columns; margin from the median left edge; regexes `PAGE_NUMBER`, `ENDS_ON_PAGE`, `ILLUSTRATIONS` |
-| Printed pages | `printed_pages` | fills unread page numbers from neighbours |
+| Printed pages | `printed_pages` | fills unread page numbers by counting on from neighbours |
 | Matching | `check_index`, `stems` | 5-letter stems (`STEM = 5`) of words of 4+ letters; a `GENERIC` stop list; title words count twice |
 | Series from the index | `extend_series` | a group name that is a printed series name |
 
@@ -845,7 +962,13 @@ are at 300 DPI, and shares are of the page height unless said otherwise.
 - **`pipeline/run_doclayoutyolo_batch.py`, `pipeline/run_docai_batch.py`:**
   the model runs.
 - **Evaluation:**
-  - `evaluation/evaluating_v*_article_extraction/score_gold.py` and the
-    notebooks score output against the gold lists;
+  - `evaluation/evaluating_v2_article_extraction/score_gold.py` scores output
+    against a gold list (`--version`, `--gold`, `--out`); its
+    `VOLUME_ALIASES` maps gold volume names to pipeline keys, per gold list.
+    The `evaluate_v*_with_gold.ipynb` notebooks show the results;
+  - `build_texts/v7_masthead_check/score_mastheads.py` scores issue starts,
+    numbers, dates and SUPPLEMENT page by page against the masthead sheet;
   - `evaluation/evaluating_v1_article_extraction/compare_versions.py` checks
-    a version against the v1 reading-order log.
+    a version against the v1 reading-order log, and
+    `make_reading_order_template.py` makes a box-by-box log for a
+    page-by-page check.
