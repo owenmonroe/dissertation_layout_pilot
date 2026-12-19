@@ -17,9 +17,10 @@ study, so this is the final Chambers volume (`all_volumes_plan.md`).
 `extraction-v8`; all nineteen volumes rerun from commit `491f759` with no
 uncommitted changes. New work goes into v9.
 
-**Held-out test:** not yet run. Two Chambers 1844 issues, with Owen's gold
-list in `evaluation/evaluating_v8_article_extraction/`; neither of us has
-looked at them while building v8.
+**Held-out test (2026-12-19):** 20 of 21 gold items exact (95%), on two
+Chambers 1844 issues not opened while v8 was built (see "Held-out test"
+below). The build-issue scores below are build material: the rules were
+written from them.
 
 ## Build material
 
@@ -125,6 +126,70 @@ held-out score stays as recorded.
 
 ---
 
+## Held-out test (2026-12-19)
+
+**Setup.**
+- **Issues:** Chambers's Edinburgh Journal, new series, Nos. 24 and 25
+  (06-15-1844 and 06-22-1844), printed pp. 369–400, PDF pages 7–38, index on
+  3–6: `evaluation/evaluating_v8_article_extraction/test_text_extraction_v8/chambers_v1.2_1844_v8_test_2issues.pdf`.
+  Neither Owen's gold nor the PDF was opened while v8 was built.
+- **Gold:** `gold_article_list_test_v8.csv`, 21 articles and 2 imprints, by
+  Owen from the printed pages. Format only changed: Mac Roman converted to
+  UTF-8; the empty `gold_id` column numbered 1–23.
+- **Run:** once, with the code of tag `extraction-v8` and only the test volume
+  added to `magazine_rules_config.py`. Volume key `chambers_1844_test`
+  (`chambers_1844` is the build issue); `score_gold.py` maps the gold's name
+  for this gold list only (`VOLUME_ALIASES`, now per gold list; v2, v3 and v5
+  results unchanged).
+- **Results:** `v8_gold_comp_eval_{items,pipeline_articles,pieces,imprints}.csv`,
+  `v8_gold_comp_eval_summary.md`, `evaluate_v8_with_gold.ipynb`.
+
+**Results** (`score_gold.py`):
+
+| | Chambers 1844 (2 issues) |
+|---|---|
+| Exact | **20/21 (95%)** |
+| Merged / split / lost | 0 / 1 / 0 |
+| Boundary recall / precision | 21/21 (100%) / 21/22 (95%) |
+| Titles | 19/21 |
+| Front matter in place | 2/5 |
+| Back matter in place | 14/14 (12 footnotes, 2 source credits) |
+| Series | 3/4 |
+| Continued from / to be continued | 21/21 / 20/21 |
+| Illustrations / editorial notice | 21/21 / 21/21 |
+| Issue number / date | **21/21 / 21/21** |
+| Imprints complete | 2/2 |
+
+Earlier held-out tests (three magazines each, different texts, so only a rough
+comparison): v3 82%, v4 81%, v5 78%, v7 84% exact.
+
+**What went wrong.**
+- **Gold 21 (Chinese Puffing), the one split, is a scorer artifact:** the
+  gold's last words, "in the United Kingdom.'", also occur in the article
+  before it (Postage-Labels), and OCR read Chinese Puffing's own ending as
+  "Kingdoms.'", so the scorer finds the end in the wrong article. The
+  pipeline's article is right. The score is left as the scorer gives it.
+- **Gold 8 (The Bridge of Sighs), a poem:** its epigraph ("'Drowned!
+  Drowned!'—Hamlet.") is read as text, so the poem, opening with a word in
+  capitals ("ONE more unfortunate"), starts a new untitled article. The title
+  and epigraph are left as a two-word article (the one extra article); the
+  source line "[From Hood's Magazine, May, 1844.]" is missing. Title missing,
+  front matter missing.
+- **Gold 16, stacked headings:** "RECOLLECTIONS OF AN ITALIAN." over "ARREST
+  OF THE ABBÉ BARTHÉLEMY.*" Owen's gold reads the first as the title and the
+  second as front matter; the pipeline reads a series leader over a title
+  ("candidate: leader in one issue so far"). Title wrong, extra series. Whether
+  this is a recurring series will show in the full volume.
+- **Gold 4 (Beau Brummell):** the footnote giving the book under review is
+  front matter in the gold (its mark is on the title) and back matter in the
+  output, where it is printed. Kept, in the other field.
+- **Gold 3 (Facts About the Chinese, third article):** to be continued in the
+  gold from Owen's knowledge of the volume; the page prints nothing, so the
+  pipeline cannot know.
+- **Printed page numbers:** read on 1 of 32 pages, as on the build issue.
+  Both issue starts were found by their mastheads and the two issues run
+  straight on, so numbers and dates are all right.
+
 ## Code
 
 - `magazine_rules_config.py`: `Magazine.issue_pages` (default 8); the
@@ -159,7 +224,6 @@ text is lost.
 
 ## Next
 
-1. Held-out test: frozen v8, run once on the two Chambers 1844 test issues,
-   scored on Owen's gold list.
-2. OCR text evaluation.
-3. The all-volumes plan (`all_volumes_plan.md`).
+1. OCR text evaluation.
+2. The all-volumes plan (`all_volumes_plan.md`): v8 is expected to be the last
+   version before the pipeline is run on the full volumes (Owen).

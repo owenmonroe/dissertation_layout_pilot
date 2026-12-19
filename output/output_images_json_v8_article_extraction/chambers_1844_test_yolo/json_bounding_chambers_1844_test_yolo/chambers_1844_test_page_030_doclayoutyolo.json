@@ -1,0 +1,95 @@
+{
+  "page_image": "/Users/owenmonroe/Desktop/GitHub/dissertation_layout_pilot/evaluation/evaluating_v8_article_extraction/test_text_extraction_v8/images/chambers_1844_test_images/chambers_1844_test_page_030.png",
+  "regions": [
+    {
+      "type": "plain text",
+      "score": 0.9613,
+      "bbox": [
+        290.0,
+        2566.6,
+        1064.7,
+        2728.1
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9515,
+      "bbox": [
+        292.7,
+        1508.8,
+        1068.1,
+        2565.6
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9249,
+      "bbox": [
+        1095.2,
+        96.6,
+        1881.6,
+        2744.2
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.885,
+      "bbox": [
+        299.3,
+        211.1,
+        1080.9,
+        1513.1
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.7536,
+      "bbox": [
+        311.8,
+        2983.7,
+        706.1,
+        3069.8
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.6486,
+      "bbox": [
+        763.5,
+        155.7,
+        1425.9,
+        195.8
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.6014,
+      "bbox": [
+        1279.8,
+        2991.4,
+        1758.2,
+        3070.0
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.306,
+      "bbox": [
+        309.6,
+        159.5,
+        366.4,
+        196.7
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.2201,
+      "bbox": [
+        0.0,
+        1438.4,
+        83.3,
+        3012.5
+      ]
+    }
+  ]
+}

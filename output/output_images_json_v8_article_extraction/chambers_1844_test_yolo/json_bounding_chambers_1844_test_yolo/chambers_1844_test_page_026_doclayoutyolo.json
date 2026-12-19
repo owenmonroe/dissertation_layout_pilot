@@ -1,0 +1,125 @@
+{
+  "page_image": "/Users/owenmonroe/Desktop/GitHub/dissertation_layout_pilot/evaluation/evaluating_v8_article_extraction/test_text_extraction_v8/images/chambers_1844_test_images/chambers_1844_test_page_026.png",
+  "regions": [
+    {
+      "type": "plain text",
+      "score": 0.9746,
+      "bbox": [
+        289.8,
+        2476.6,
+        1065.2,
+        2735.1
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.968,
+      "bbox": [
+        294.2,
+        1133.4,
+        1069.9,
+        2475.1
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9539,
+      "bbox": [
+        1094.8,
+        218.8,
+        1880.5,
+        2068.4
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9535,
+      "bbox": [
+        1091.4,
+        2065.7,
+        1878.8,
+        2672.2
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9393,
+      "bbox": [
+        1088.2,
+        2674.4,
+        1873.1,
+        2741.5
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.7769,
+      "bbox": [
+        309.6,
+        2983.6,
+        702.8,
+        3069.7
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.6268,
+      "bbox": [
+        1273.7,
+        2993.1,
+        1750.0,
+        3070.0
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.5631,
+      "bbox": [
+        752.5,
+        163.5,
+        1414.2,
+        201.7
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.5517,
+      "bbox": [
+        297.0,
+        234.7,
+        1073.8,
+        1133.0
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.4547,
+      "bbox": [
+        301.4,
+        170.6,
+        356.6,
+        205.1
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.2785,
+      "bbox": [
+        5.1,
+        1615.6,
+        74.6,
+        2995.7
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.2575,
+      "bbox": [
+        297.3,
+        232.4,
+        1073.5,
+        1132.9
+      ]
+    }
+  ]
+}

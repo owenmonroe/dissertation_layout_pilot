@@ -1,0 +1,3 @@
+volume,gold_id,issue_no,issue_seq,result,first_found,last_found,missing_part_found_in,pipeline_imprint
+chambers_1844,10,24,1,complete,True,True,,"Published by W. and R. CHAMBERS, Edinburgh; and, with their permission, by W. S. ORR, Amen Corner, London.-Printed by W. and R. CHAMBERS, High Street, Edinburgh"
+chambers_1844,23,25,2,complete,True,True,,"Published by W. and R. CHAMBERS, Edinburgh; and, with their permission, by W. S. ORR, Amen Corner, London.-Printed by W. and R. CHAMBERS, High Street Edinburgı."

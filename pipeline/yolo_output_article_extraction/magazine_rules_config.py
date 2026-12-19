@@ -149,6 +149,7 @@ MODEL_OUTPUT_DIRS = {
     "masthead_check": "output/output_images_json_v7_masthead_check",
     "v7_test": "output/output_images_json_v7_article_extraction",
     "v8_build": "output/output_images_json_v8_chambers_1844",
+    "v8_test": "output/output_images_json_v8_article_extraction",
 }
 
 _MASTHEAD_PDF = "build_texts/v7_masthead_check/masthead_pages.pdf"
@@ -221,6 +222,11 @@ VOLUMES = {
         Volume("chambers_1844", "chambers_ns", "v8_build",
                "build_texts/v8_chambers_1844/chambers_v1.2_1844_v8_build_1issue.pdf",
                pages="7-22", index_pages="3-6"),
+        # v8's held-out test: Chambers new series, Nos. 24-25 (06-15 and 06-22-1844),
+        # pp. 369-400; not opened while v8 was built.
+        Volume("chambers_1844_test", "chambers_ns", "v8_test",
+               "evaluation/evaluating_v8_article_extraction/test_text_extraction_v8/chambers_v1.2_1844_v8_test_2issues.pdf",
+               pages="7-38", index_pages="3-6"),
         # v7 masthead check (build material): single masthead, supplement and
         # running-head pages from many volumes, in one PDF; one entry per
         # magazine. Expected values: build_texts/v7_masthead_check/masthead_check_sheet.csv.

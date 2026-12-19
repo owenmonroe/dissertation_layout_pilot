@@ -1,0 +1,23 @@
+volume,article_id,pipeline_title,pages,word_count,gold_starts,n_gold_starts,gold_ends,status,text_start
+chambers_1844_test,chambers_1844_test_0001,TWO DAYS IN BIRMINGHAM,7;8;9;10;11,5475,1,1,1,matched,"I HAD lately, in the course of an expedition southwards, an opportunity"
+chambers_1844_test,chambers_1844_test_0002,THE DEATH BLANKET,11;12;13;14,4838,2,1,2,matched,A CAREFUL examination of the map of North America will show that
+chambers_1844_test,chambers_1844_test_0003,FACTS ABOUT THE CHINESE,14;15;16;17,3108,3,1,3,matched,THE great principle upon which both the political and social system of
+chambers_1844_test,chambers_1844_test_0004,BEAU BRUMMELL,17;18;19,3120,4,1,4,matched,BEAU BRUMMELL was one of that class of whom the world is
+chambers_1844_test,chambers_1844_test_0005,THE ROYAL NAVY OF FRANCE,19;20,917,5,1,5,matched,"THE French navy, to which, for several years past, attention has, from"
+chambers_1844_test,chambers_1844_test_0006,A NEW EXPLANATION OF OLD SUPERSTITIONS,20;21,1823,6,1,6,matched,"THE Polytechnic Magazine [London, John Mortimer] presents, in a recent number, a"
+chambers_1844_test,chambers_1844_test_0007,GUANO,21;22,1613,7,1,7,matched,SOME recent and interesting proceedings respecting the importation of this highly fertilising
+chambers_1844_test,chambers_1844_test_0008,THE BRIDGE OF SIGHS,22,2,,0,,extra,'Drowned! Drowned!'-Hamlet.
+chambers_1844_test,chambers_1844_test_0009,,22,398,8,1,8,matched,"ONE more unfortunate, Weary of breath, Rashly importunate, Gone to her death!"
+chambers_1844_test,chambers_1844_test_0010,NEW DIVING-BELL,22,214,9,1,9,matched,"French journals mention with just triumph a discovery by Dr Payerne, which"
+chambers_1844_test,chambers_1844_test_0011,NO PERSON UNIMPORTANT,23;24,1872,11,1,11,matched,THE pride of class and individual state tend to make many members
+chambers_1844_test,chambers_1844_test_0012,RETURN THROUGH CANADA-EMIGRATION,24;25;26;27,4670,12,1,12,matched,I BELIEVE I have mentioned that I was in one of the
+chambers_1844_test,chambers_1844_test_0013,POSTHUMOUS HISTORY OF ST FLORENT,27;28;29,2388,13,1,13,matched,"WHIMSICAL as the fact may seem, the history of some men after"
+chambers_1844_test,chambers_1844_test_0014,SIR WILLIAM HERSCHEL,29;30;31,2249,14,1,14,matched,"SIR WILLIAM HERSCHEL, so eminent for his astronomical discoveries, entered life as"
+chambers_1844_test,chambers_1844_test_0015,BEFORE AND AFTER DINNER,31;32,1904,15,1,15,matched,"THE various propensities and dispositions of different individuals, have often been dissected"
+chambers_1844_test,chambers_1844_test_0016,ARREST OF THE ABBE BARTHELEMY.*,32;33,1430,16,1,16,matched,ALTHOUGH a sense of prudence made me keep as much as possible
+chambers_1844_test,chambers_1844_test_0017,THE LAW OF KINDNESS,33;34;35,2399,17,1,17,matched,"A VOLUME, entitled 'Illustrations of the Law of Kindness,' by the Rev."
+chambers_1844_test,chambers_1844_test_0018,FACTORY LIFE,35;36;37,3616,18,1,18,matched,It has become a sort of fashion to speak of factory life
+chambers_1844_test,chambers_1844_test_0019,MEANS OF IMPROVING AND PRESERVING HEALTH,37;38,648,19,1,19,matched,"1. HABITUAL CHEERFULNESS AND COMPOSURE OF MIND, arising from peace of conscience,"
+chambers_1844_test,chambers_1844_test_0020,POSTAGE-LABELS AND ENVELOPES,38,604,20,1,20;21,matched,The following facts relative to the manufacture of our present postage-labels and
+chambers_1844_test,chambers_1844_test_0021,CHINESE PUFFING,38,547,21,1,,matched,"The following, which is a verbal translation of an inkmaker's shop-bill at"
+chambers_1844_test,chambers_1844_test_0022,SOUNDS AT SEA,38,187,22,1,22,matched,"THE weary sea is tranquil, and the breeze Hath sunk to sleep"

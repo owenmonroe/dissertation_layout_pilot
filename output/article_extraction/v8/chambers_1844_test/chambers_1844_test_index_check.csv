@@ -1,0 +1,32 @@
+pipeline_version,volume,index_entry,heading,printed_page,scan_pages,article_id,article_title,matched_words,status,magazine
+v8,chambers_1844_test,"Before and After Dinner, 393",Before and After Dinner,393,31,chambers_1844_test_0015,BEFORE AND AFTER DINNER,"after, befor, dinne",matched,chambers_ns
+v8,chambers_1844_test,"No Person Unimportant, 385",No Person Unimportant,385,23,chambers_1844_test_0011,NO PERSON UNIMPORTANT,"perso, unimp",matched,chambers_ns
+v8,chambers_1844_test,"Bridge of Sighs, 384",Bridge of Sighs,384,22,chambers_1844_test_0008,THE BRIDGE OF SIGHS,"bridg, sighs",matched,chambers_ns
+v8,chambers_1844_test,"Sea, Sounds at, 400, Song of the, 47","Sea, Sounds at",400,38,chambers_1844_test_0022,SOUNDS AT SEA,sound,shared,chambers_ns
+v8,chambers_1844_test,"Sounds at Sea, 400",Sounds at Sea,400,38,chambers_1844_test_0022,SOUNDS AT SEA,sound,shared,chambers_ns
+v8,chambers_1844_test,"Legends of the History of St Florent, 389",Legends of the History of St Florent,389,27,chambers_1844_test_0013,POSTHUMOUS HISTORY OF ST FLORENT,"flore, legen",shared,chambers_ns
+v8,chambers_1844_test,"St Florent, Posthumous History of, 389","St Florent, Posthumous History of",389,27,chambers_1844_test_0013,POSTHUMOUS HISTORY OF ST FLORENT,"flore, posth",shared,chambers_ns
+v8,chambers_1844_test,"Herschel, Sir William, 391","Herschel, Sir William",391,29,chambers_1844_test_0014,SIR WILLIAM HERSCHEL,"hersc, willi",matched,chambers_ns
+v8,chambers_1844_test,"Barthelemy, the Abbe, Arrest of, 394","Barthelemy, the Abbe, Arrest of",394,32,chambers_1844_test_0016,ARREST OF THE ABBE BARTHELEMY.*,"abbe, arres, barth",shared,chambers_ns
+v8,chambers_1844_test,"Beau Brummell, 379",Beau Brummell,379,17,chambers_1844_test_0004,BEAU BRUMMELL,"beau, brumm",shared,chambers_ns
+v8,chambers_1844_test,"Birmingham, Two Days in, 369","Birmingham, Two Days in",369,7,chambers_1844_test_0001,TWO DAYS IN BIRMINGHAM,"birmi, days",matched,chambers_ns
+v8,chambers_1844_test,"[Blackfeet Indians ]-The Death Blanket, 373",[Blackfeet Indians ]-The Death Blanket,373,11,chambers_1844_test_0002,THE DEATH BLANKET,"black, blank, death, india",shared,chambers_ns
+v8,chambers_1844_test,"Brummell, Beau, 379","Brummell, Beau",379,17,chambers_1844_test_0004,BEAU BRUMMELL,"beau, brumm",shared,chambers_ns
+v8,chambers_1844_test,"Chinese, Facts about the, 339, 355, 376","Chinese, Facts about the",376,14,chambers_1844_test_0003,FACTS ABOUT THE CHINESE,"about, chine",shared,chambers_ns
+v8,chambers_1844_test,"Death Blanket, the, 373","Death Blanket, the",373,11,chambers_1844_test_0002,THE DEATH BLANKET,"blank, death",shared,chambers_ns
+v8,chambers_1844_test,"Factory Life, 397",Factory Life,397,35,chambers_1844_test_0018,FACTORY LIFE,"facto, life",shared,chambers_ns
+v8,chambers_1844_test,"Facts about the Chinese, 339, 355, 376",Facts about the Chinese,376,14,chambers_1844_test_0003,FACTS ABOUT THE CHINESE,"about, chine",shared,chambers_ns
+v8,chambers_1844_test,"France, the Royal Navy of, 381","France, the Royal Navy of",381,19,chambers_1844_test_0005,THE ROYAL NAVY OF FRANCE,"franc, navy, royal",matched,chambers_ns
+v8,chambers_1844_test,"Guano, 135, 383",Guano,383,21,chambers_1844_test_0007,GUANO,guano,matched,chambers_ns
+v8,chambers_1844_test,"Health, Means of Improving, 399","Health, Means of Improving",399,37,chambers_1844_test_0019,MEANS OF IMPROVING AND PRESERVING HEALTH,"healt, impro",shared,chambers_ns
+v8,chambers_1844_test,"[Indians, the Blackfeet ]—The Death Blanket, 373","[Indians, the Blackfeet ]—The Death Blanket",373,11,chambers_1844_test_0002,THE DEATH BLANKET,"black, blank, death, india",shared,chambers_ns
+v8,chambers_1844_test,"Italian, Recollections of an- 238, 243, 323, 394","Italian, Recollections of an-",394,32,chambers_1844_test_0016,ARREST OF THE ABBE BARTHELEMY.*,"itali, recol",shared,chambers_ns
+v8,chambers_1844_test,"Kindness, the Law of, 395","Kindness, the Law of",395,33,chambers_1844_test_0017,THE LAW OF KINDNESS,kindn,shared,chambers_ns
+v8,chambers_1844_test,"Law of Kindness, 395",Law of Kindness,395,33,chambers_1844_test_0017,THE LAW OF KINDNESS,kindn,shared,chambers_ns
+v8,chambers_1844_test,"Life, Factory, 397","Life, Factory",397,35,chambers_1844_test_0018,FACTORY LIFE,"facto, life",shared,chambers_ns
+v8,chambers_1844_test,"Means of. Improving and Pro- serving Health, 399",Means of. Improving and Pro- serving Health,399,37,chambers_1844_test_0019,MEANS OF IMPROVING AND PRESERVING HEALTH,"healt, impro",shared,chambers_ns
+v8,chambers_1844_test,"[Mesmerism and Witchcraft New Explanation of Old Super- stitions, 382",[Mesmerism and Witchcraft New Explanation of Old Super- stitions,382,20,chambers_1844_test_0006,A NEW EXPLANATION OF OLD SUPERSTITIONS,"expla, mesme, super, witch",shared,chambers_ns
+v8,chambers_1844_test,"Explanation of Old Super-, 382",Explanation of Old Super-,382,20,chambers_1844_test_0006,A NEW EXPLANATION OF OLD SUPERSTITIONS,"expla, super",shared,chambers_ns
+v8,chambers_1844_test,"Puffing, 400",Puffing,400,38,chambers_1844_test_0021,CHINESE PUFFING,puffi,shared,chambers_ns
+v8,chambers_1844_test,"208 Postage Labels and Envelopes, 400",208 Postage Labels and Envelopes,400,38,chambers_1844_test_0020,POSTAGE-LABELS AND ENVELOPES,"envel, label, posta",matched,chambers_ns
+v8,chambers_1844_test,"92 Puffing, Chinese, 400","92 Puffing, Chinese",400,38,chambers_1844_test_0021,CHINESE PUFFING,"chine, puffi",shared,chambers_ns

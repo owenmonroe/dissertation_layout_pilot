@@ -1,0 +1,135 @@
+{
+  "page_image": "/Users/owenmonroe/Desktop/GitHub/dissertation_layout_pilot/evaluation/evaluating_v8_article_extraction/test_text_extraction_v8/images/chambers_1844_test_images/chambers_1844_test_page_010.png",
+  "regions": [
+    {
+      "type": "plain text",
+      "score": 0.924,
+      "bbox": [
+        297.5,
+        713.2,
+        1077.0,
+        2617.9
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.8186,
+      "bbox": [
+        331.1,
+        2599.2,
+        1069.2,
+        2632.6
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.8165,
+      "bbox": [
+        1095.3,
+        1345.6,
+        1872.2,
+        2699.5
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.7768,
+      "bbox": [
+        307.9,
+        2984.7,
+        700.6,
+        3069.4
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.7597,
+      "bbox": [
+        298.9,
+        208.0,
+        1074.5,
+        713.9
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.7027,
+      "bbox": [
+        1095.5,
+        208.2,
+        1873.4,
+        1345.5
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.6153,
+      "bbox": [
+        1268.6,
+        2992.8,
+        1743.9,
+        3070.0
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.5965,
+      "bbox": [
+        476.3,
+        2662.9,
+        895.3,
+        2695.4
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.4911,
+      "bbox": [
+        754.4,
+        138.7,
+        1412.6,
+        178.5
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.3286,
+      "bbox": [
+        476.3,
+        2662.9,
+        895.3,
+        2695.4
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.3136,
+      "bbox": [
+        0.3,
+        1425.0,
+        75.5,
+        2994.9
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.3003,
+      "bbox": [
+        0.0,
+        642.0,
+        72.4,
+        2966.5
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.2506,
+      "bbox": [
+        302.1,
+        144.9,
+        358.0,
+        180.9
+      ]
+    }
+  ]
+}

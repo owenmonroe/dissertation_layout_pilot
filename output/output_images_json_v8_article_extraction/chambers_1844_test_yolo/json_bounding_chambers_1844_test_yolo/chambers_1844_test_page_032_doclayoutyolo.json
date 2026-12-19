@@ -1,0 +1,195 @@
+{
+  "page_image": "/Users/owenmonroe/Desktop/GitHub/dissertation_layout_pilot/evaluation/evaluating_v8_article_extraction/test_text_extraction_v8/images/chambers_1844_test_images/chambers_1844_test_page_032.png",
+  "regions": [
+    {
+      "type": "plain text",
+      "score": 0.9715,
+      "bbox": [
+        1073.7,
+        809.0,
+        1853.5,
+        1190.8
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9675,
+      "bbox": [
+        269.3,
+        1316.0,
+        1045.7,
+        2720.6
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9627,
+      "bbox": [
+        1069.9,
+        1190.2,
+        1850.2,
+        2665.0
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9349,
+      "bbox": [
+        1076.5,
+        517.0,
+        1854.2,
+        807.3
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9061,
+      "bbox": [
+        273.6,
+        227.9,
+        1055.3,
+        1319.4
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.8263,
+      "bbox": [
+        1122.3,
+        424.2,
+        1809.1,
+        463.4
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.8259,
+      "bbox": [
+        1077.4,
+        229.7,
+        1851.3,
+        366.3
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.6521,
+      "bbox": [
+        302.0,
+        2985.7,
+        689.4,
+        3068.5
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.5995,
+      "bbox": [
+        1248.8,
+        2993.8,
+        1717.0,
+        3070.0
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.5933,
+      "bbox": [
+        1083.0,
+        2690.8,
+        1803.7,
+        2724.0
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.4862,
+      "bbox": [
+        284.3,
+        162.8,
+        337.7,
+        198.6
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.4274,
+      "bbox": [
+        1117.3,
+        424.4,
+        1808.9,
+        463.4
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.3772,
+      "bbox": [
+        0.0,
+        1471.6,
+        77.1,
+        2991.8
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.351,
+      "bbox": [
+        0.0,
+        1481.9,
+        77.0,
+        3010.4
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.3443,
+      "bbox": [
+        1207.0,
+        476.6,
+        1720.2,
+        507.6
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.3436,
+      "bbox": [
+        732.3,
+        157.1,
+        1392.6,
+        198.7
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.3339,
+      "bbox": [
+        1.9,
+        1666.3,
+        73.8,
+        3028.7
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.2371,
+      "bbox": [
+        738.2,
+        157.1,
+        1393.6,
+        198.6
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.2134,
+      "bbox": [
+        1207.0,
+        476.6,
+        1720.2,
+        507.6
+      ]
+    }
+  ]
+}

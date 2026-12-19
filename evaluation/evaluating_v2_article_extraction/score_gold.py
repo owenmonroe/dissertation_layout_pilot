@@ -48,8 +48,12 @@ REPO_ROOT = Path(__file__).resolve().parents[2]  # evaluation/<stage>/this file
 EXTRACTION = REPO_ROOT / "output" / "article_extraction"
 HERE = Path(__file__).resolve().parent
 GOLD_PATH = HERE / "gold_article_list_test.csv"
-# Gold volume names that differ from the pipeline's volume keys.
-VOLUME_ALIASES = {"chambers_1840": "chambers_1839"}
+# Gold volume names that differ from the pipeline's volume keys, per gold list.
+# The v2 gold called Chambers Vol. 8 "chambers_1840" (the v5 test's Chambers
+# really is 1840). The v8 test's Chambers 1844 issues are "chambers_1844_test":
+# "chambers_1844" is the v8 build issue.
+VOLUME_ALIASES = {GOLD_PATH.name: {"chambers_1840": "chambers_1839"},
+                  "gold_article_list_test_v8.csv": {"chambers_1844": "chambers_1844_test"}}
 MATCH = 0.7  # least similarity (0-1) for a run of words to count as found
 PIECE_WORDS = 10  # words of a front/back-matter piece used to find it
 PAGE_SLACK = 1  # pages either side of the gold item's pages searched
@@ -175,9 +179,7 @@ def load_gold(path: Path = GOLD_PATH) -> pd.DataFrame:
     gold = pd.read_csv(path, dtype=str, keep_default_na=False)
     if "notes" not in gold:  # v4 gold splits notes into figure and item notes
         gold["notes"] = gold.get("figure_notes", "") + " " + gold.get("item_notes", "")
-    # The v2 gold called Chambers Vol. 8 "chambers_1840"; the v5 test's Chambers
-    # really is 1840, so the alias applies to the v2 gold list only.
-    aliases = VOLUME_ALIASES if Path(path).name == GOLD_PATH.name else {}
+    aliases = VOLUME_ALIASES.get(Path(path).name, {})
     gold["pipeline_volume"] = gold.volume.map(lambda v: aliases.get(v, v))
     gold["gold_id"] = gold.gold_id.astype(int)
     gold["article_type"] = gold.article_type.str.strip().str.replace(" ", "_")

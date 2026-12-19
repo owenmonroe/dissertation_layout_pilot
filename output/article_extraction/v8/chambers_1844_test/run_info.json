@@ -1,0 +1,12 @@
+{
+  "pipeline_version": "v8",
+  "git_commit": "bca9aff",
+  "uncommitted_changes": true,
+  "run_date": "2026-12-19T18:19:00",
+  "volume": "chambers_1844_test",
+  "magazine": "chambers_ns",
+  "split": "v8_test",
+  "pdf": "evaluation/evaluating_v8_article_extraction/test_text_extraction_v8/chambers_v1.2_1844_v8_test_2issues.pdf",
+  "pages": "7-38",
+  "ocr": "docai"
+}
