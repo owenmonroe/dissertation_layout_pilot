@@ -1,0 +1,12 @@
+{
+  "pipeline_version": "v8",
+  "git_commit": "491f759",
+  "uncommitted_changes": false,
+  "run_date": "2026-12-19T18:00:58",
+  "volume": "chambers",
+  "magazine": "chambers",
+  "split": "build",
+  "pdf": "build_texts/chambers_first3sample_hvd-hwrgz7-1779381321.pdf",
+  "pages": "1-24",
+  "ocr": "docai"
+}

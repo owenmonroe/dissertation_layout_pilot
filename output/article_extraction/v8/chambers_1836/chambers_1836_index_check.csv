@@ -1,0 +1,9 @@
+pipeline_version,volume,index_entry,heading,printed_page,scan_pages,article_id,article_title,matched_words,status,magazine
+v8,chambers_1836,Peculiar Habits 289,Peculiar Habits,289,7,chambers_1836_0001,PECULIAR HABITS,"habit, pecul",matched,chambers
+v8,chambers_1836,Butterflies 299,Butterflies,299,17,,,,unmatched,chambers
+v8,chambers_1836,109 Cinque Ports 310,109 Cinque Ports,310,28,chambers_1836_0042,THE CINQUE PORTS,"cinqu, ports",matched,chambers
+v8,chambers_1836,375 Cottage Farming 295,375 Cottage Farming,295,13,chambers_1836_0010,COTTAGE-FARMING,"cotta, farmi",matched,chambers
+v8,chambers_1836,153 Dolly's Chop House 304,153 Dolly's Chop House,304,22,chambers_1836_0027,DOLLY'S CHOP-HOUSE,"chop, dolly, house",matched,chambers
+v8,chambers_1836,"Kay's Pitting, of Wolves Portraits 228, 312","Kay's Pitting, of Wolves Portraits",312,30,chambers_1836_0045,KAY'S PORTRAITS AND CARICATURES,portr,matched,chambers
+v8,chambers_1836,Sub- Dinner Anecdote 296,Sub- Dinner Anecdote,296,14,chambers_1836_0013,DINNER ANECDOTE,dinne,matched,chambers
+v8,chambers_1836,128 ies 296,128 ies,296,14,,,,unmatched,chambers

@@ -1,0 +1,12 @@
+{
+  "pipeline_version": "v8",
+  "git_commit": "491f759",
+  "uncommitted_changes": false,
+  "run_date": "2026-12-19T18:00:21",
+  "volume": "penny",
+  "magazine": "penny",
+  "split": "build",
+  "pdf": "build_texts/penny_first3sample_inu-30000093220105-1779725606.pdf",
+  "pages": "1-26",
+  "ocr": "docai"
+}

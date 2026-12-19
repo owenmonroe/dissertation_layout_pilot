@@ -23,6 +23,7 @@ juxtaposition analysis and publishing history. Pipeline code:
 | `v5_decisions.md` | the v5 fixes A–H, built 2026-11-06, with evidence and results on the seen volumes (frozen as `extraction-v5`, with the held-out test) |
 | `v6_decisions.md` | the v6 fixes to issue starts, issue numbers and the masthead record, built 2026-11-10 (frozen as `extraction-v6`) |
 | `v7_decisions.md` | the v7 masthead, date and SUPPLEMENT fixes from the 84-page masthead check, built 2026-12-02 to 12-09 (frozen as `extraction-v7`) |
+| `v8_decisions.md` | v8: Chambers's new series (1844), two columns and 16-page issues; two rules from one build issue, built 2026-12-19 (frozen as `extraction-v8`) |
 | `v6_rules_and_limits.md` | every v6 rule, its known limits, and a code map |
 
 **Before this:** choosing and checking the layout and OCR models (Document AI,
@@ -44,6 +45,7 @@ it's always clear which rules produced which output.
 | v5 | `extraction-v5` | `output/article_extraction/v5/` | development: v2, v3 and v4 gold lists; held-out: `evaluation/evaluating_v5_article_extraction/gold_article_list_test_v5.csv`, `v5_gold_comp_eval_summary.md`, `evaluate_v5_with_gold.ipynb` | Frozen 2026-11-10. Held-out test: 68/87 exact (78%). |
 | v6 | `extraction-v6` | `output/article_extraction/v6/` | development: v2–v5 gold lists | Frozen 2026-11-11. Issue starts and mastheads only. No held-out test. |
 | v7 | `extraction-v7` | `output/article_extraction/v7/` | development: v2–v5 gold lists, `build_texts/v7_masthead_check/`; held-out: `evaluation/evaluating_v7_article_extraction/gold_article_list_test_v7.csv`, `v7_gold_comp_eval_summary.md`, `evaluate_v7_with_gold.ipynb` | Frozen 2026-12-09. Mastheads, dates and SUPPLEMENT only; articles identical to v6. Held-out test: 56/67 exact (84%). |
+| v8 | `extraction-v8` | `output/article_extraction/v8/` | development: `build_texts/v8_chambers_1844/` (one issue, build gold, page-by-page log); held-out: `evaluation/evaluating_v8_article_extraction/` | Frozen 2026-12-19. Chambers 1844 (`chambers_ns`): masthead marks in unboxed lines, 16-page issues, genre labels as front matter; other volumes identical to v7 except one fixed title (Chambers 1836). Held-out test: not yet run. |
 
 How versions are kept apart:
 - **Code:** `PIPELINE_VERSION` in `run_extraction.py` decides the output folder.
