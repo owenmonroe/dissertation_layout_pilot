@@ -1,0 +1,17 @@
+pipeline_version,volume,magazine,page,printed_page,issue_date,issue_no,issue_start,masthead_text,ocr,n_boxes,n_content,n_dropped,n_recovered,unboxed_lines,unboxed_text,page_image,duplicate_of,issue_evidence,issue_seq,issue_check
+v8,chambers_1844,chambers_ns,7,,,,False,,docai,14,9,2,0,1,No. 23. NEW SERIES.,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_007.png,,,1,issue number not found
+v8,chambers_1844,chambers_ns,8,,,,False,,docai,9,5,1,0,0,,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_008.png,,,1,issue number not found
+v8,chambers_1844,chambers_ns,9,,,,False,,docai,14,11,0,0,1,355,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_009.png,,,1,issue number not found
+v8,chambers_1844,chambers_ns,10,,,,False,,docai,15,10,0,0,1,18:37 GMT,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_010.png,,,1,issue number not found
+v8,chambers_1844,chambers_ns,11,,,,False,,docai,16,7,3,0,1,357,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_011.png,,,1,issue number not found
+v8,chambers_1844,chambers_ns,12,,,,False,,docai,19,15,1,0,1,18:37 GMT,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_012.png,,,1,issue number not found
+v8,chambers_1844,chambers_ns,13,,,,False,,docai,18,11,3,0,1,359,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_013.png,,,1,issue number not found
+v8,chambers_1844,chambers_ns,14,,,,False,,docai,33,29,0,0,0,,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_014.png,,,1,issue number not found
+v8,chambers_1844,chambers_ns,15,361,,,False,,docai,30,22,3,0,0,,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_015.png,,,1,issue number not found
+v8,chambers_1844,chambers_ns,16,,,,False,,docai,25,21,0,0,1,18:37 GMT,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_016.png,,,1,issue number not found
+v8,chambers_1844,chambers_ns,17,,,,False,,docai,19,13,1,0,1,363,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_017.png,,,1,issue number not found
+v8,chambers_1844,chambers_ns,18,,,,False,,docai,22,16,1,0,0,,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_018.png,,,1,issue number not found
+v8,chambers_1844,chambers_ns,19,365,,,False,,docai,19,12,2,1,1,18:37 GMT,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_019.png,,,1,issue number not found
+v8,chambers_1844,chambers_ns,20,,,,False,,docai,14,8,1,0,1,366,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_020.png,,,1,issue number not found
+v8,chambers_1844,chambers_ns,21,,,,False,,docai,12,8,1,0,1,367,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_021.png,,,1,issue number not found
+v8,chambers_1844,chambers_ns,22,,,,False,,docai,17,12,1,0,0,,build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_022.png,,,1,issue number not found

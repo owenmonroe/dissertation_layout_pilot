@@ -1,0 +1,125 @@
+{
+  "page_image": "/Users/owenmonroe/Desktop/GitHub/dissertation_layout_pilot/build_texts/v8_chambers_1844/images/chambers_1844_images/chambers_1844_page_021.png",
+  "regions": [
+    {
+      "type": "plain text",
+      "score": 0.976,
+      "bbox": [
+        252.0,
+        666.9,
+        1038.9,
+        1225.2
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9746,
+      "bbox": [
+        256.0,
+        2461.3,
+        1039.4,
+        2729.3
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9737,
+      "bbox": [
+        1062.2,
+        1049.8,
+        1847.7,
+        1901.5
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9713,
+      "bbox": [
+        1062.3,
+        1901.5,
+        1846.4,
+        2729.9
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9688,
+      "bbox": [
+        1061.8,
+        219.1,
+        1850.1,
+        1046.5
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9671,
+      "bbox": [
+        252.5,
+        1225.7,
+        1037.6,
+        2461.9
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.962,
+      "bbox": [
+        252.1,
+        216.1,
+        1038.7,
+        663.2
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.7509,
+      "bbox": [
+        309.5,
+        2992.5,
+        702.8,
+        3078.5
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.7155,
+      "bbox": [
+        710.7,
+        147.2,
+        1377.1,
+        185.9
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.5761,
+      "bbox": [
+        1272.2,
+        3000.3,
+        1750.7,
+        3079.0
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.4091,
+      "bbox": [
+        2.5,
+        1465.6,
+        75.8,
+        3020.4
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.2264,
+      "bbox": [
+        2.6,
+        1451.2,
+        74.6,
+        3005.2
+      ]
+    }
+  ]
+}

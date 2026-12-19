@@ -88,6 +88,18 @@ MAGAZINES = {
             imprint=re.compile(_IMPRINT + r"|^\W*EDINBURGH\s*:|BRADBURY (?:AND|&) EVANS", re.I),
             run_in_capitals_only=True,
         ),
+        # Chambers's new series (1844, v8): two columns inside a ruled border,
+        # 16-page issues. Wording as the old series (v7 baseline: only the columns differ).
+        Magazine(
+            key="chambers_ns",
+            columns=2,
+            name=re.compile(r"edinburgh\s+j?ournal", re.I),
+            masthead_words=re.compile(r"conducted by|author of|editors of|\bedition\b|halfpence"
+                                      r"|printed by", re.I),
+            issue_number=re.compile(r"(?:\bNUMBER|\bNo\.?)\s*(\d{1,4}|(?-i:[IVXLCDM]{1,12}))\b", re.I),
+            imprint=re.compile(_IMPRINT + r"|^\W*EDINBURGH\s*:|BRADBURY (?:AND|&) EVANS", re.I),
+            run_in_capitals_only=True,
+        ),
     ]
 }
 
@@ -132,6 +144,7 @@ MODEL_OUTPUT_DIRS = {
     "v5_test": "output/output_images_json_v5_article_extraction",
     "masthead_check": "output/output_images_json_v7_masthead_check",
     "v7_test": "output/output_images_json_v7_article_extraction",
+    "v8_build": "output/output_images_json_v8_chambers_1844",
 }
 
 _MASTHEAD_PDF = "build_texts/v7_masthead_check/masthead_pages.pdf"
@@ -200,6 +213,10 @@ VOLUMES = {
         Volume("chambers_1836", "chambers", "v7_test",
                "evaluation/evaluating_v7_article_extraction/test_text_extraction_v7/chambers_v5_1836_v7_test_3issues.pdf",
                pages="7-30", index_pages="4-6"),
+        # v8 build issue: Chambers new series, No. 23 (06-08-1844), pp. 353-368.
+        Volume("chambers_1844", "chambers_ns", "v8_build",
+               "build_texts/v8_chambers_1844/chambers_v1.2_1844_v8_build_1issue.pdf",
+               pages="7-22", index_pages="3-6"),
         # v7 masthead check (build material): single masthead, supplement and
         # running-head pages from many volumes, in one PDF; one entry per
         # magazine. Expected values: build_texts/v7_masthead_check/masthead_check_sheet.csv.

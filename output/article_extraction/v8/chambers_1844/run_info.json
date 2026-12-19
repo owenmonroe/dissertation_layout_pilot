@@ -1,0 +1,12 @@
+{
+  "pipeline_version": "v8",
+  "git_commit": "a529bff",
+  "uncommitted_changes": true,
+  "run_date": "2026-12-19T16:50:54",
+  "volume": "chambers_1844",
+  "magazine": "chambers_ns",
+  "split": "v8_build",
+  "pdf": "build_texts/v8_chambers_1844/chambers_v1.2_1844_v8_build_1issue.pdf",
+  "pages": "7-22",
+  "ocr": "docai"
+}
