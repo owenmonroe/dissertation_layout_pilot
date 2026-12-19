@@ -40,6 +40,9 @@ class Magazine:
     # wording (notices, errata, addresses to readers): e.g. its publishing
     # body's notices. None: shared wording only.
     editorial: re.Pattern | None = None
+    # Pages in an issue: a new issue every this many pages, almost without
+    # exception (Owen) (v8; 8 for every magazine until Chambers's new series).
+    issue_pages: int = 8
 
     @property
     def column_names(self) -> list[str]:
@@ -89,7 +92,7 @@ MAGAZINES = {
             run_in_capitals_only=True,
         ),
         # Chambers's new series (1844, v8): two columns inside a ruled border,
-        # 16-page issues. Wording as the old series (v7 baseline: only the columns differ).
+        # 16-page issues. Wording as the old series.
         Magazine(
             key="chambers_ns",
             columns=2,
@@ -99,6 +102,7 @@ MAGAZINES = {
             issue_number=re.compile(r"(?:\bNUMBER|\bNo\.?)\s*(\d{1,4}|(?-i:[IVXLCDM]{1,12}))\b", re.I),
             imprint=re.compile(_IMPRINT + r"|^\W*EDINBURGH\s*:|BRADBURY (?:AND|&) EVANS", re.I),
             run_in_capitals_only=True,
+            issue_pages=16,
         ),
     ]
 }

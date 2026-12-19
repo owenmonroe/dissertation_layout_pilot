@@ -143,7 +143,7 @@ def read_page(mag: str, n: int, ocr: str = "docai"):
     drop_empty(pg)
     promote_content(pg)
     mark_rules(pg)
-    mark_masthead(pg)
+    mark_masthead(pg, unboxed)
     mark_foot_issue(pg)
     order_regions(pg)
     # Unboxed text joins the masthead text: masthead lines YOLO drew no box
@@ -332,39 +332,40 @@ def extract(mag: str, page_spec: str | None = None, ocr: str = "docai") -> dict:
     return {"pages": pages, "articles": articles, "article_of": article_of, "tables": tables}
 
 
-ISSUE_PAGES = 8  # every magazine: a new issue every 8 pages, almost without exception (Owen)
-
-
 def issue_rhythm(pages: list, page_rows: list[dict], duplicates: dict) -> None:
-    """Issue starts follow an 8-page rhythm (v6). A start found only by the
+    """Issue starts follow an 8-page rhythm (v6; 16 pages in Chambers's new
+    series, v8: the magazine's issue_pages). A start found only by the
     magazine's name, off the rhythm, is dropped (a running head inside a
-    picture: Penny 1844 p9). A run of more than 8 pages with no start gets
-    one 8 pages on, when that page's printed number (if read) is a first page
-    (1, 9, 17, ...). Starts found by masthead wording or a foot number are
+    picture: Penny 1844 p9). A run of more than issue_pages with no start gets
+    one issue_pages on, when that page's printed number (if read) is a first page
+    (1, 9, 17, ...; 1, 17, 33, ...). Starts found by masthead wording or a foot number are
     kept wherever they fall: a monthly supplement can break the rhythm."""
     rows = {r["page"]: r for r in page_rows}
     seq = [pg for pg in pages if pg.page not in duplicates]  # repeated scans don't count
+    if not seq:
+        return
+    issue_pages = magazine_rules(seq[0].magazine).issue_pages
     pos = {pg.page: i for i, pg in enumerate(seq)}
     printed = printed_pages(page_rows)
     last = None
     for pg in seq:
         if not pg.issue_start:
             continue
-        if pg.issue_evidence == "magazine name" and last is not None and pos[pg.page] - pos[last] != ISSUE_PAGES:
+        if pg.issue_evidence == "magazine name" and last is not None and pos[pg.page] - pos[last] != issue_pages:
             pg.issue_start, rows[pg.page]["issue_start"] = False, False
-            pg.issue_evidence = "dropped: magazine name off the 8-page rhythm"
+            pg.issue_evidence = f"dropped: magazine name off the {issue_pages}-page rhythm"
             continue
         last = pg.page
     starts = [pos[pg.page] for pg in seq if pg.issue_start]
     bounds = starts + [len(seq)]
     for a, b in zip(bounds, bounds[1:]):
-        k = a + ISSUE_PAGES
+        k = a + issue_pages
         while k < b and k < len(seq):
             pg, n = seq[k], printed.get(seq[k].page)
-            if n is None or n % ISSUE_PAGES == 1:
+            if n is None or n % issue_pages == 1:
                 pg.issue_start, rows[pg.page]["issue_start"] = True, True
-                pg.issue_evidence = "8-page rhythm"
-            k += ISSUE_PAGES
+                pg.issue_evidence = f"{issue_pages}-page rhythm"
+            k += issue_pages
 
 
 # Digits OCR confuses with each other (Chambers "No. 3." read as "No. 8.").

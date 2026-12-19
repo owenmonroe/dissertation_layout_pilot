@@ -233,7 +233,7 @@ def named_masthead(pg: Page, r: Region, magazine) -> bool:
     return bool(magazine.masthead_words.search(magazine.name.sub("", r.text)))
 
 
-def mark_masthead(pg: Page) -> None:
+def mark_masthead(pg: Page, unboxed: list = ()) -> None:
     """On an issue's first page, the boxes at the top before the first article.
 
     Needs box text, so it runs after OCR. An issue starts on a page whose top
@@ -245,6 +245,10 @@ def mark_masthead(pg: Page) -> None:
     other title, or a full paragraph). A figure further down is the issue's
     opening illustration: kept, and the walk carries on past it, since its
     box can start above the last masthead line.
+
+    Masthead wording in a line YOLO drew no box for (unboxed: Document AI
+    lines outside every box) also marks the start (v8): Chambers 1844's
+    "No. 23. NEW SERIES." has no box.
     """
     content = [r for r in pg.regions if r.role in CONTENT_ROLES]
     top = [r for r in content if r.y1 < ISSUE_MARK_TOP * pg.height
@@ -263,8 +267,10 @@ def mark_masthead(pg: Page) -> None:
     # 1844 Nos. 739 and 791, "... KNOWLEDGE ... PRICE N° 739. JANUARY ...".
     banners = [r for r in pg.regions if r.role == "furniture" and r.text
                and r.y1 < ISSUE_MARK_TOP * pg.height and numbered_masthead(r)]
+    unboxed_marks = [l for l in unboxed if l.bbox[1] < ISSUE_MARK_TOP * pg.height
+                     and ISSUE_MARKS.search(l.text)]
     marks = any(ISSUE_MARKS.search(r.text) for r in top + pictures) \
-        or any(numbered_masthead(r) for r in pictures) or bool(banners)
+        or any(numbered_masthead(r) for r in pictures) or bool(banners) or bool(unboxed_marks)
     pg.issue_start = marks or any(named_masthead(pg, r, magazine) for r in top)
     pg.issue_evidence = "masthead wording" if marks else ("magazine name" if pg.issue_start else "")
     if not pg.issue_start:
