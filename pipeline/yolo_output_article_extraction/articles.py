@@ -260,6 +260,11 @@ TITLE_SMALL_WORDS = SMALL_WORDS | {"from", "by", "with", "upon", "into", "throug
 # Front matter (v2).
 ORDINAL = r"first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|\d+(?:st|nd|rd|th)"
 GENERIC_HEADING = re.compile(rf"^\W*(?:introduction|introductory|(?:{ORDINAL}) (?:article|paper|part))\W*$", re.I)
+# A genre label printed as a second heading under the title (v8): "A TALE.",
+# "A TRUE STORY.", "AN IRISH SKETCH." (Chambers 1844 "HELP YOURSELF." / "A
+# TALE."). The whole box: "A TALE OF THE SEA" is a title.
+GENRE_LABEL = re.compile(r"^\W*an?\s+(?:[a-z'’-]+\s+){0,2}(?:tale|story|sketch|legend|fable|romance"
+                         r"|narrative|anecdote|allegory|parable|ballad|poem|fragment|reminiscence)s?\W*$", re.I)
 FRONT_TITLE = re.compile(r"^\W*\[|^[\"“‘']|\bBY\b|^\W*(?:continued|concluded)\b", re.I)
 EPIGRAPH_MAX_WORDS = 130
 CENTRED_MAX_WORDS, CENTRED_INSET = 14, 0.05  # share of the paragraph's width free on each side
@@ -998,13 +1003,13 @@ def segment(pages: list) -> list[Article]:
                 continue
             if r.role == "title":
                 if title_only and (FRONT_TITLE.search(r.text) or GENERIC_HEADING.match(r.text)
-                                   or PART_LINE.match(r.text)
+                                   or GENRE_LABEL.match(r.text) or PART_LINE.match(r.text)
                                    or current.front_parts
                                    or (r.yolo_type == "unboxed_ocr" and current.title.rstrip().endswith("."))):
                     # A second title box that's a source, quoted saying, byline or
                     # continuation note: "[From a Correspondent.]", "AN ENGLISH TALE,
                     # BY MISS MITFORD.", "Continued."; a generic heading
-                    # ("INTRODUCTION."); a subtitle after a byline; or a line the
+                    # ("INTRODUCTION."); a genre label ("A TALE.", v8); a subtitle after a byline; or a line the
                     # paragraph box swallowed, under a title that ended with its
                     # full stop. A title with no stop runs on to that line. Boxed
                     # headings aren't tested this way: a series leader ends in a

@@ -2,7 +2,7 @@ pipeline_version,volume,index_entry,heading,printed_page,scan_pages,article_id,a
 v8,chambers_1844,"Back Street, the, 354","Back Street, the",354,8,chambers_1844_0001,THE BACK STREET,"back, stree",matched,chambers_ns
 v8,chambers_1844,"Jean de Neville, 365",Jean de Neville,365,19,chambers_1844_0006,NO. IV. JEAN DE NIVELLE,jean,shared,chambers_ns
 v8,chambers_1844,"Eben Elshender, the Moor -Farmer, 358","Eben Elshender, the Moor -Farmer",358,12,chambers_1844_0003,"EBEN ELSHENDER, THE MOOR-FARMER","eben, elshe, farme, moor",shared,chambers_ns
-v8,chambers_1844,"Help Yourself, 359",Help Yourself,359,13,chambers_1844_0004,A TALE,"help, yours",matched,chambers_ns
+v8,chambers_1844,"Help Yourself, 359",Help Yourself,359,13,chambers_1844_0004,HELP YOURSELF,"help, yours",matched,chambers_ns
 v8,chambers_1844,"Chinese, Facts about the, 339, 355, 376","Chinese, Facts about the",355,9,chambers_1844_0002,FACTS ABOUT THE CHINESE,"about, chine",shared,chambers_ns
 v8,chambers_1844,"Chit -Chat, London, 366","Chit -Chat, London",366,20,chambers_1844_0008,LONDON CHIT-CHAT,"chat, chit, londo",shared,chambers_ns
 v8,chambers_1844,"Discovery, Geographical, in 1843, 364","Discovery, Geographical, in 1843",364,18,chambers_1844_0005,GEOGRAPHICAL DISCOVERY IN 1843.*,"disco, geogr",shared,chambers_ns
