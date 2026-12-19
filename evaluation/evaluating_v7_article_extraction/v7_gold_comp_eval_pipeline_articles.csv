@@ -1,0 +1,91 @@
+volume,article_id,pipeline_title,pages,word_count,gold_starts,n_gold_starts,gold_ends,status,text_start
+chambers_1836,chambers_1836_0001,PECULIAR HABITS,7,1596,1,1,1,matched,"""A MAN,"" says La Bruyere, “may have virtue, capacity, and good conduct,"
+chambers_1836,chambers_1836_0002,BENEVOLENCE OF JEWS,7;8,2688,2,1,2,matched,"AMONG the great standing injustices of society, the contempt openly or covertly"
+chambers_1836,chambers_1836_0003,A SCENE AT BRUSSELS,8;9,2278,3,1,3,matched,"""WELL, mine host, what is the last news from Brussels?"" ""Alas! bad"
+chambers_1836,chambers_1836_0004,THE GENTRY,9;10,3011,4,1,4,matched,REFERRING to the style of living among the gentry in the earlier
+chambers_1836,chambers_1836_0005,AUTOMATONS,10;11,2380,5,1,5,matched,An automaton is a piece of mechanism made to resemble a living
+chambers_1836,chambers_1836_0006,JUMPING-UP-BEHIND-ISM,11,423,6,1,6,matched,"THERE could not, we think, be given so appropriate a name to"
+chambers_1836,chambers_1836_0007,THE PRINCESS SUMROO,11;12,1980,7,1,7,matched,PREVIOUS to the permanent and almost universal extension of the British power
+chambers_1836,chambers_1836_0008,MY FIRST FOLLY,12;13,2185,8,1,8,matched,I NEVER fell seriously in love till I was seventeen. Long before
+chambers_1836,chambers_1836_0009,TRAITS OF RUSSIAN CHARACTER,13,1660,9,1,9,matched,"AMONG other things highly agreeable to a stranger on visiting St Petersburgh,"
+chambers_1836,chambers_1836_0010,COTTAGE-FARMING,13;14,1601,10,1,10,matched,We have on more than one occasion alluded in pretty strong terms
+chambers_1836,chambers_1836_0011,THE FRENCH SLAUGHTER,14,519,11,1,11,matched,THE FRENCH SLAUGHTER-HOUSES. THESE excellent establishments are a credit to the metropolis
+chambers_1836,chambers_1836_0012,PERUVIAN INTOXICATING PLANT,14,741,12,1,12,matched,"In an excellently written article, in a late number of the Foreign"
+chambers_1836,chambers_1836_0013,DINNER ANECDOTE,14,208,13,1,13,matched,DINNER ANECDOTE.-The capabilities of a boiled edgebone of beef may be estimated
+chambers_1836,chambers_1836_0014,SIMPLE ORIGIN OF IMPORTANT DISCOVERIES,14,481,14,1,14,matched,"GLASS. It is certain, says Pliny, that the most valuable discoveries have"
+chambers_1836,chambers_1836_0015,THE TALES OF TRAVELLERS,15;16,3774,16,1,16,matched,In every age of the world the most astonishing relations have been
+chambers_1836,chambers_1836_0016,ROYAL CEMETERIES OF FRANCE,16;17,2800,17,1,17,matched,"ROYAL CEMETERIES OF FRANCE. THE ancient church of St Denis, which contained"
+chambers_1836,chambers_1836_0017,AN ENGLISH VILLAGE SKETCH,17;18;19,4131,18,1,18,matched,"AFTER many years of toil and vicissitude, having betaken myself to the"
+chambers_1836,chambers_1836_0018,REMARKABLE PHENOMENA OF SOUND,19,1559,19,1,19,matched,"THE phenomena accompanying the production and transmission of sound, have already been"
+chambers_1836,chambers_1836_0019,Column for the Boys,19;20,1392,20,1,,matched,"You may perhaps recollect that in one of my former papers, I"
+chambers_1836,chambers_1836_0020,"CHARLES AND GEORGE, OR THE TWO EDINBURGH APPRENTICES",20;21,3484,,0,20,extra,Some five or six-and-twenty years ago there lived a respectable widow lady
+chambers_1836,chambers_1836_0021,HOLLAND,21,378,21,1,,matched,"We are, it must be confessed, rather an egotistical people. In some"
+chambers_1836,chambers_1836_0022,SUMMER MORNING'S SONG,21,512,,0,,extra,"Up, sleeper! dreamer! up; for now There's gold upon the mountain's brow-"
+chambers_1836,chambers_1836_0023,THE NIGHTINGALE,21,362,,0,,extra,"Soul of living music! teach me, Teach me, floating thus along, Love-sick"
+chambers_1836,chambers_1836_0024,PRELUDE TO HYMN ON PROVIDENCE,21,267,,0,21,extra,"When Homer fills his fierce war-trump of glory, And wakes his mighty"
+chambers_1836,chambers_1836_0025,RIFLEMEN OF THE ALPS,22,1034,22,1,22,matched,"STROLLING, with my fishing-rod, in the latter end of the month of"
+chambers_1836,chambers_1836_0026,A DAY IN THE WOODS OF MORAY,22,1005,23,1,23,matched,"FROM the woods of Darnaway, we descended by a mountain path to"
+chambers_1836,chambers_1836_0027,DOLLY'S CHOP-HOUSE,22,294,24,1,24,matched,"THE well-frequented tavern of this name, in Queen's Head Passage, Paternoster Row"
+chambers_1836,chambers_1836_0028,AN AFRICAN POTENTATE,22,231,25,1,25,matched,AN AFRICAN POTENTATE. This monarch (King of Ashantee) was seated on a
+chambers_1836,chambers_1836_0029,SEALS,22,174,26,1,26,matched,SEALS. These animals (the Phoca Vitalina) have a very delicate sense of
+chambers_1836,chambers_1836_0030,TOWN VERSUS COUNTRY,23;24,3190,28,1,28,matched,"""I'M desperately afear'd, Luce, that that brother of shine will turn out"
+chambers_1836,chambers_1836_0031,CATARACT,24,740,29,1,,matched,"THE eye contains within its membranous coverings three lenses, the uses of"
+chambers_1836,chambers_1836_0032,BY EXTRACTION,24;25,257,,0,29,extra,"The average failures in both operations combined, amount to something less than"
+chambers_1836,chambers_1836_0033,CAPTAIN BACK'S EXPEDITION,25;26,2954,30,1,30,matched,CAPTAIN BACK'S EXPEDITION. CAPTAIN BACK's expedition to the arctic regions was undertaken
+chambers_1836,chambers_1836_0034,TURKISH IMPROVEMENTS,26,272,31,1,,matched,"RECENT travellers in European Turkey-among others, Walsh, Willis, and Tietz-communicate the agreeable"
+chambers_1836,chambers_1836_0035,DRESS AND DISCIPLINE OF THE SOLDIERS,26,382,,0,,extra,"Among the various reforms which the sultan has introduced throughout the empire,"
+chambers_1836,chambers_1836_0036,MILITARY BAND,26,133,,0,,extra,"We alighted at Scutari, the ancient Chrysopolis, which, although only a suburb"
+chambers_1836,chambers_1836_0037,KINDNESS TO DOGS,26,123,,0,,extra,"Even as regards their dogs, we find instances of the characteristic benevolence"
+chambers_1836,chambers_1836_0038,ST SOPHIA,26,968,,0,,extra,Twenty years ago it was death to a Christian to enter a
+chambers_1836,chambers_1836_0039,TURKISH TOLERATION,26,487,,0,,extra,"The Koran, like the Bible, ordains the holding our word sacred, without"
+chambers_1836,chambers_1836_0040,OPIUM-EATING ABANDONED,26;27,156,,0,31,extra,"The ""march of intellect"" in Turkey has destroyed much that was interesting;"
+chambers_1836,chambers_1836_0041,SHAKSPEARE,27;28,3063,32,1,32,matched,"THIS illustrious English dramatic poet lived fifty-two years, and wrote some of"
+chambers_1836,chambers_1836_0042,THE CINQUE PORTS,28;29,3103,33,1,33,matched,"MANY of our young readers, and perhaps even some among our elder"
+chambers_1836,chambers_1836_0043,MACPHERSON THE ROBBER,29,1964,34,1,34,matched,"THE daring character assigned to this outlaw in the verses of Burns,"
+chambers_1836,chambers_1836_0044,WAY TO PREVENT A MAN FROM DROWNING HIMSELF,29,256,35,1,35,matched,"WAY TO PREVENT A MAN FROM DROWNING HIMSELF. ""I recollect,"" said a"
+chambers_1836,chambers_1836_0045,KAY'S PORTRAITS AND CARICATURES,30,56,36,1,,matched,KAY'S PORTRAITS AND CARICATURES. THREE numbers of this extremely curious production are
+chambers_1836,chambers_1836_0046,CAPTAIN GROSE,30,650,,0,,extra,"In glancing over the two latest published parts, the first figure which"
+chambers_1836,chambers_1836_0047,GEORDIE CRANSTOUN,30,399,,0,,extra,Plate No. 19 represents an Edinburgh street porter in the act of
+chambers_1836,chambers_1836_0048,DRS BLACK AND HUTTON,30,396,,0,36,extra,"These were two of the most eminent last-century characters of Edinburgh, and"
+chambers_1836,chambers_1836_0049,"YE ARE NOT MISS'D, FAIR FLOWERS",30,139,37,1,37,matched,"Ye are not miss'd, fair flowers, that late were spreading The summer's"
+chambers_1836,chambers_1836_0050,CHEMICAL ACTION OF THE STOMACH,30,645,38,1,38,matched,In the report of the late proceedings of the British Association at
+chambers_1836,chambers_1836_0051,THE NEW ENGLANDERS,30,657,39,1,39,matched,The manners and habits of this great enstern division of the American
+chambers_1836,chambers_1836_0052,INCREASE OF POWER-LOOMS,30,114,40,1,40,matched,Power-looms in Glasgow have increased greatly of late years: some idea may
+penny_1835,penny_1835_0001,THE JUNGLE COCK,5;6,1593,42,1,42,matched,"THE bird known by this name among the English in India, is"
+penny_1835,penny_1835_0002,ENGLISH TRAVELLING IN THE SEVENTEENTH CENTURY,6;7;8,2728,43,1,43,matched,In following up the subject which Hogarth's picture gave us occasion to
+penny_1835,penny_1835_0003,,8,18,44,1,44,matched,"LOVE every one in whom ye behold the honoured traces of humanity,"
+penny_1835,penny_1835_0004,Devouring Books,8,180,45,1,45,matched,"Devouring Books. It is recorded of Madame de Stael Holstein, that before"
+penny_1835,penny_1835_0005,REMBRANDT,9;10,894,46,1,46,matched,"THE above scene is fully detailed in the Book of Genesis. Jacob,"
+penny_1835,penny_1835_0006,BEES IN RUSSIA AND PORTUGAL,10;11,1932,47,1,47,matched,In former Numbers we have furnished accounts of the management of bees
+penny_1835,penny_1835_0007,NARES'S GLOSSARY,11,243,48,1,,matched,THE 'Glossary' of Archdeacon Nares is unquestionably one of the most valuable
+penny_1835,penny_1835_0008,"Black Monday, Easter Monday",11,32,,0,,extra,"""Black Monday, Easter Monday. So called from the severity of that day,"
+penny_1835,penny_1835_0009,,11;12,227,,0,,extra,Then it was not for nothing that my nose fell a-bleeding on
+penny_1835,penny_1835_0010,Childermas Day,12,265,,0,,extra,"""Childermas Day. It was a popular superstition, which in the remote parts"
+penny_1835,penny_1835_0011,Com. of Errors,12,136,,0,,extra,"Com. of Errors. Act v. at the end. ""In the 'Complete Angler'"
+penny_1835,penny_1835_0012,Dinner Time,12,143,,0,,extra,"""Dinner Time. The proper time for dinner is laid down by Thomas"
+penny_1835,penny_1835_0013,Jew's Eye,12,453,,0,48,extra,"""Jew's Eye. This phrase does not require explanation, but its origin may"
+penny_1835,penny_1835_0014,THE LYNX,13;14;15,1968,50,1,50,matched,"THE Lynxes form a small section in the very extensive genus felis,"
+penny_1835,penny_1835_0015,BURIALS IN RUSSIA,15;16,2118,51,1,51,matched,THIS belongs to a class of subjects which the writer of this
+penny_1835,penny_1835_0016,ACCOUNT OF THE IMPOSTURE OF GARNET'S STRAW,16;17;18,1799,52,1,52,matched,"AFTER the execution of Oldcorne and Garnet, the most absurd tales of"
+penny_1835,penny_1835_0017,FOUNTAINS,18;19;20,2702,53,1,53,matched,THE very small number of fountains in London has been mentioned by
+penny_1835,penny_1835_0018,THE INNS OF COURT,21;22;23;24,3511,55,1,,matched,We have no direct evidence as to the precise period when the
+penny_1835,penny_1835_0019,There are four Inns of Court:,24;25;26;27,3280,,0,55,extra,"There are four Inns of Court: -Lincoln's Inn, the Inner Temple, the"
+penny_1835,penny_1835_0020,,27;28,1372,,0,,extra,"The expensive, and to us apparently trifling and childish, revels and mummeries"
+saturday_1838,saturday_1838_0001,"JOHANNESBERG, AND THE WINES OF THE RHINE",5;6;7;8,3685,57,1,57,matched,"COME with me, your faithful friend, On the wings of thought along,"
+saturday_1838,saturday_1838_0002,,8,140,58,1,58,matched,It is not the business of virtue to extirpate the affections of
+saturday_1838,saturday_1838_0003,THE WOOLLEN MANUFACTURE,8;9;10,1791,59,1,59,matched,No. III. a THE MANUFACTURE OF SHORT OR CLOTH WOOL. The first
+saturday_1838,saturday_1838_0004,ON EMPLOYMENTS WHICH INJURE THE EYE-SIGHT. No. IV EFFECTS OF THE EXPOSURE OF THE EYE TO ACRID FUMES,10,599,60,1,60,matched,"(4.) WE need not offer more than one illustration to this class,"
+saturday_1838,saturday_1838_0005,LAVA. MOUNT VESUVIUS,10;11,1588,61,1,61,matched,IT was in the month of February (1793) that I went with
+saturday_1838,saturday_1838_0006,,11,285,62,1,62,matched,THERE is inconsistency and something of the child's propensities still in mankind.
+saturday_1838,saturday_1838_0007,"THE CICADA, AND ITS ORGANS OF VOICE",12,1108,63,1,63,matched,"THE CICADA, AND ITS ORGANS OF VOICE. The Cicadæ are insects belonging"
+saturday_1838,saturday_1838_0008,PART II. CAUSES OF THE ROMANCE OF ANCIENT NAVAL HISTORY,13;14;15;16;17;18;19,8463,65,1,,matched,We have already observed that the scene of the earliest known navigation
+saturday_1838,saturday_1838_0009,THE WATCH TOWER OF PHAROS,19;20,1852,,0,65,extra,"All such, then, are mere inventions, which arise, as the foregoing pages"
+saturday_1838,saturday_1838_0010,,21;22;23,2887,67;68,2,67;68,merged,JUNE ONE PEN ( ONE PENNY. body ahe LVRE 000 LON 2ND
+saturday_1838,saturday_1838_0011,RECREATIONS IN NATURAL PHILOSOPHY,24,164,69,1,,matched,"We propose, under the above title, to present our readers with a"
+saturday_1838,saturday_1838_0012,I. THE SIPHON,24;25;26,2482,,0,69,extra,"Most persons who inhabit a city or large town, such as London,"
+saturday_1838,saturday_1838_0013,THE HEAD OF THE ELEPHANT,26,419,70,1,70,matched,A VULGAR admiration is excited by seeing the spidermonkey pick up a
+saturday_1838,saturday_1838_0014,MORNING SOUNDS,26,136,71,1,71,matched,BUT who the melodies of morn can tell? The wild brook babbling
+saturday_1838,saturday_1838_0015,DANGERS OF MORAL SENTIMENT UNAC- COMPANIED BY ACTIVE VIRTUE,26;27,1169,72,1,72,matched,"Or the various appearances of melancholy weakness in youth, none is more"
+saturday_1838,saturday_1838_0016,,27,54,73,1,73,matched,"GUILT, though it may attain temporal splendour, can never confer real happiness."
+saturday_1838,saturday_1838_0017,THE NESTS OF WASPS,27;28,1480,74,1,74,matched,"THE honeycomb of the bee is well known, and the instinct by"
+saturday_1838,saturday_1838_0018,,28,132,75,1,75,matched,"As beauty does not consist in taking what lies immediately before you,"

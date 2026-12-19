@@ -19,11 +19,9 @@ the word SUPPLEMENT.
 `extraction-v7`; all fifteen volumes rerun from commit `c18f900` with no
 uncommitted changes. New work goes into v8.
 
-**Not tested on new texts.** The masthead check sheet is build material: the
-rules were written from it. The scores below show the fixes work, not how v7
-does on pages it hasn't seen. v7's held-out score comes from the final test
-(`evaluation/evaluating_v7_article_extraction/`), with the gold list written
-before v7's output is seen.
+**Held-out test (2026-12-19):** 56 of 67 gold items exact (84%), on three
+fresh volumes (see "Held-out test" below). The masthead check scores below are
+build material: the rules were written from them.
 
 ## The masthead check
 
@@ -169,6 +167,62 @@ date, each pair of neighbouring rows is also read as one.
 
 **Status:** built and checked. Saturday No. 345: dates 46 → 47.
 
+## Held-out test (2026-12-19)
+
+Frozen v7 ran once on Penny 1835 (Vol. IV; Nos. 200, 207, 208), Saturday 1838
+(Vols. XII–XIII; Nos. 378–380) and Chambers 1836 (Vol. V; Nos. 245–247),
+three issues each. Owen chose the volumes and wrote the gold list from the
+printed pages before the run. None of these texts was opened while v7 was
+built.
+
+**Setup** (no rule changed):
+- **Code:** tag `extraction-v7`, with only the three volumes added to
+  `magazine_rules_config.py`, as for the v5 test.
+- **Gold list:** converted from Mac Roman to UTF-8 (text unchanged). Two year
+  typos corrected from the printed page: Chambers No. 247 (1826 → 1836) and
+  Penny No. 207 (18385 → 1835).
+- **Scorer:** `score_gold.py` now also reads the v7 gold's date forms
+  ("10-8-1836", "5-31-1835 to 6-30-1835"). The v5 results are unchanged.
+
+Scores are in `evaluation/evaluating_v7_article_extraction/v7_gold_comp_eval_summary.md`
+and `evaluate_v7_with_gold.ipynb`:
+
+| | Penny 1835 | Saturday 1838 | Chambers 1836 | All |
+|---|---|---|---|---|
+| Gold items | 12 | 17 | 38 | 67 |
+| Exact | 10 (83%) | 13 (76%) | 33 (87%) | 56 (84%) |
+| Merged / split / lost | 0 / 2 / 0 | 2 / 2 / 0 | 0 / 5 / 0 | 2 / 9 / 0 |
+| Boundary recall | 100% | 94% | 100% | 99% |
+| Boundary precision | 60% | 89% | 73% | 73% |
+| Titles | 12/12 | 14/16 | 36/38 | 62/66 (94%) |
+| Issue numbers | 5/12 | 16/16 | 38/38 | 59/66 (89%) |
+| Issue dates | 12/12 | 16/16 | 38/38 | 66/66 (100%) |
+| Imprints complete | 3/3 | 2/3 | 3/3 | 8/9 |
+
+Earlier held-out tests (different texts, so a rough comparison): v3 82%,
+v4 81%, v5 78% exact; v5 issue numbers 18%, dates 59%.
+
+**What went wrong:**
+- **Splits (9 of the 11 errors):** headings inside an article open new
+  articles. Chambers's "Turkish Improvements" and "Kay's Portraits and
+  Caricatures" break at their section heads (7 and 4 pieces). Owen's notes
+  say capturing them as sections is fine, but they are scored as splits.
+  Penny's "Nares's Glossary" breaks at its headwords ("Black Monday",
+  "Childermas Day"). Both supplements (Penny No. 208, Saturday No. 379) break
+  at a section heading. Most of the 24 extra pipeline articles are these
+  pieces, which is why precision (73%) is lower than recall (99%).
+- **Merged (2):** Saturday "Caister Castle, Norfolk" runs into the item after
+  it, and loses its title.
+- **Penny No. 200's issue number:** read correctly from the masthead, then
+  overwritten as 206. The extract jumps from No. 200 (pp. 185–192) to No. 207
+  (p. 241). An issue's first page has no printed number, so it is filled from
+  the page before (p. 193), which makes the three issues look continuous.
+  Neighbour inference then votes 206, 207, 208. In a full volume issues
+  follow on, so this mostly comes from the test extract skipping issues, but
+  a scan with missing pages would do the same.
+- **Series:** 4/10. Mostly series the gold names that the pipeline doesn't
+  (e.g. Saturday "Recreations in Natural Philosophy").
+
 ## Code
 
 - `run_extraction.read_page(mag, n, ocr)`: the per-page steps, so one page can
@@ -194,7 +248,6 @@ date, each pair of neighbouring rows is also read as one.
 
 ## Next
 
-1. The final held-out test (`evaluation/evaluating_v7_article_extraction/`):
-   three fresh issues per magazine, gold list written before the run.
-2. OCR text evaluation.
+1. OCR text evaluation.
+2. The Chambers new series (1844) as its own stage (`all_volumes_plan.md`).
 3. The all-volumes plan (`all_volumes_plan.md`).

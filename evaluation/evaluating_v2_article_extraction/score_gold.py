@@ -143,6 +143,11 @@ def parse_date(text) -> tuple | None:
     "08-1834") give day None. Pipeline v4 dates are numeric: "08-30-1834"."""
     if not isinstance(text, str):
         return None
+    # v7 gold: "10-8-1836", and ranges "5-31-1835 to 6-30-1835" (the end date).
+    text = text.split(" to ")[-1]
+    m = re.fullmatch(r"\s*(\d{1,2})-(\d{1,2})-(\d{4})\s*", text)
+    if m:
+        return int(m.group(1)), int(m.group(2)), int(m.group(3))
     m = re.fullmatch(r"\s*(\d{2})-(\d{2})(?:-(\d{4}))?\s*", text)
     if m:
         return int(m.group(1)), int(m.group(2)), int(m.group(3)) if m.group(3) else None

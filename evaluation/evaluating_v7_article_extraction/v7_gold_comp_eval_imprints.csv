@@ -1,0 +1,10 @@
+volume,gold_id,issue_no,issue_seq,result,first_found,last_found,missing_part_found_in,pipeline_imprint
+chambers_1836,15,245,1,complete,True,True,,"LONDON: Published, with permission of the Proprietors, by ORR & SMITH, Paternoster Row; Bancks & Co., Manchester; Wrightson & Webb, Birmingham; Willmer & Smith,"
+chambers_1836,27,246,2,complete,True,True,,"LONDON: Published, with Permission of the Proprietors, by Osk & SMITH, Paternoster Row; Bancks & Co., Manchester; Wrightson & Webb, Birmingham; Willmer & Smith,"
+chambers_1836,41,247,3,complete,True,True,,"LONDON: Published, with Permission of the Proprietors, by Onn & SMITH, Paternoster Row; Bancks & Co., Manchester; Wrightson & Webb, Birmingham; Willmer & Smith,"
+penny_1835,49,200,1,complete,True,True,,"**The Office of the Society for the Diffusion of Useful Knowledge is at 59, Lincoln's Inn Fields. LONDON: CHARLES KNIGHT, 22, LUDGATE STREET. Printed by WILLIAM"
+penny_1835,54,207,2,complete,True,True,,"• The Office of the Society for the Diffusion of Useful Knowledge is at 59, Lincoln's Inn LONDON CHARLES KNIGHT, 22, LUDGATE STREET, Printed by WILLIAM CLOWES a"
+penny_1835,56,208,3,complete,True,True,,"The Office of the Society for the Diffusion of Useful Knowledge is at 59, Lincoln's Inn Fields, LONDON: CHARLES KNIGHT, 22, LUDGATE STREET, Printed by WILLIAM C"
+saturday_1838,64,378,1,missing,False,False,box role: caption,
+saturday_1838,66,379,2,complete,True,True,,"LONDON: | JOHN WILLIAM PARKER, WEST STRAND. | PUBLISHED IN WEEKLY NUMBERS, PRICE ONE PENNY, AND IN MONTHLY PARTS, PRICE SIXPΕΝΟΣ. Sold by all Booksellers and Ne"
+saturday_1838,76,380,3,complete,True,True,,"LONDON: JOHN WILLIAM PARKER, WEST STRAND. PUBLISHED IN WEEKLY NUMBERS, PRICE ONE PENNY, AND IN MONTHLY PARTS, PRICE SIXPENCE. Sold by all Booksellers and Newsve"

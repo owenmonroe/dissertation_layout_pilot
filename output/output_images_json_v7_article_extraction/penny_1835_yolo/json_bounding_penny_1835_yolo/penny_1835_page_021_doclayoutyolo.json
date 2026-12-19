@@ -1,0 +1,105 @@
+{
+  "page_image": "/Users/owenmonroe/Desktop/GitHub/dissertation_layout_pilot/evaluation/evaluating_v7_article_extraction/test_text_extraction_v7/images/penny_1835_images/penny_1835_page_021.png",
+  "regions": [
+    {
+      "type": "figure",
+      "score": 0.904,
+      "bbox": [
+        208.3,
+        393.5,
+        2007.9,
+        3187.0
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.824,
+      "bbox": [
+        1771.3,
+        3172.0,
+        1865.2,
+        3217.1
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.6794,
+      "bbox": [
+        954.1,
+        3140.8,
+        1276.5,
+        3184.7
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.6111,
+      "bbox": [
+        336.6,
+        3345.7,
+        770.6,
+        3439.9
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.4712,
+      "bbox": [
+        1461.8,
+        3354.4,
+        1844.7,
+        3441.3
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.4423,
+      "bbox": [
+        201.5,
+        151.0,
+        2051.0,
+        344.2
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.399,
+      "bbox": [
+        356.1,
+        344.4,
+        1871.8,
+        447.7
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.3449,
+      "bbox": [
+        0.0,
+        1651.1,
+        86.2,
+        3356.1
+      ]
+    },
+    {
+      "type": "figure_caption",
+      "score": 0.2452,
+      "bbox": [
+        954.1,
+        3140.8,
+        1276.5,
+        3184.7
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.2385,
+      "bbox": [
+        3.6,
+        1865.4,
+        81.0,
+        3394.0
+      ]
+    }
+  ]
+}

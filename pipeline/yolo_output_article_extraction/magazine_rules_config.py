@@ -131,6 +131,7 @@ MODEL_OUTPUT_DIRS = {
     "v4_test": "output/output_images_json_v4_article_extraction",
     "v5_test": "output/output_images_json_v5_article_extraction",
     "masthead_check": "output/output_images_json_v7_masthead_check",
+    "v7_test": "output/output_images_json_v7_article_extraction",
 }
 
 _MASTHEAD_PDF = "build_texts/v7_masthead_check/masthead_pages.pdf"
@@ -189,6 +190,16 @@ VOLUMES = {
         Volume("chambers_1840", "chambers", "v5_test",
                "evaluation/evaluating_v5_article_extraction/test_text_extraction_v5/chambers_v9_1840_v5_test_3issues.pdf",
                pages="8-31", index_pages="5-7"),
+        # v7's held-out test (final): three issues per magazine, not opened while v7 was built.
+        Volume("penny_1835", "penny", "v7_test",
+               "evaluation/evaluating_v7_article_extraction/test_text_extraction_v7/penny_v4_1835_v7_test_3issues.pdf",
+               pages="5-28", index_pages="3"),
+        Volume("saturday_1838", "saturday", "v7_test",
+               "evaluation/evaluating_v7_article_extraction/test_text_extraction_v7/saturday_v12.13_1838_v7_test_3issues.pdf",
+               pages="5-28", index_pages="3-4"),
+        Volume("chambers_1836", "chambers", "v7_test",
+               "evaluation/evaluating_v7_article_extraction/test_text_extraction_v7/chambers_v5_1836_v7_test_3issues.pdf",
+               pages="7-30", index_pages="4-6"),
         # v7 masthead check (build material): single masthead, supplement and
         # running-head pages from many volumes, in one PDF; one entry per
         # magazine. Expected values: build_texts/v7_masthead_check/masthead_check_sheet.csv.

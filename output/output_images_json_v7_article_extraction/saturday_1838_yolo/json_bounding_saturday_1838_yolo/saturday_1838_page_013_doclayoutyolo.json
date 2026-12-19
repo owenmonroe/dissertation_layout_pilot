@@ -1,0 +1,95 @@
+{
+  "page_image": "/Users/owenmonroe/Desktop/GitHub/dissertation_layout_pilot/evaluation/evaluating_v7_article_extraction/test_text_extraction_v7/images/saturday_1838_images/saturday_1838_page_013.png",
+  "regions": [
+    {
+      "type": "plain text",
+      "score": 0.9505,
+      "bbox": [
+        150.4,
+        2665.6,
+        1055.5,
+        3122.4
+      ]
+    },
+    {
+      "type": "plain text",
+      "score": 0.9016,
+      "bbox": [
+        1083.3,
+        2525.8,
+        1980.9,
+        3087.5
+      ]
+    },
+    {
+      "type": "figure",
+      "score": 0.8889,
+      "bbox": [
+        159.6,
+        17.9,
+        2003.2,
+        2494.7
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.7987,
+      "bbox": [
+        1745.8,
+        3083.2,
+        1812.4,
+        3118.3
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.729,
+      "bbox": [
+        322.0,
+        3324.3,
+        743.5,
+        3415.0
+      ]
+    },
+    {
+      "type": "title",
+      "score": 0.7074,
+      "bbox": [
+        196.7,
+        2526.6,
+        1025.9,
+        2654.0
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.3755,
+      "bbox": [
+        1370.7,
+        3334.3,
+        1829.4,
+        3415.7
+      ]
+    },
+    {
+      "type": "figure_caption",
+      "score": 0.344,
+      "bbox": [
+        257.7,
+        2461.1,
+        1840.1,
+        2501.8
+      ]
+    },
+    {
+      "type": "abandon",
+      "score": 0.2654,
+      "bbox": [
+        1.0,
+        1858.6,
+        76.1,
+        3368.1
+      ]
+    }
+  ]
+}

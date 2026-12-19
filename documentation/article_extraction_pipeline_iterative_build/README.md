@@ -43,7 +43,7 @@ it's always clear which rules produced which output.
 | v4 | `extraction-v4` | `output/article_extraction/v4/` | development: v2 and v3 gold lists; held-out: `evaluation/evaluating_v4_article_extraction/gold_article_list_test_v4.csv`, `v4_gold_comp_eval_summary.md` | Frozen 2026-11-06. Held-out test: 95/118 exact (81%). |
 | v5 | `extraction-v5` | `output/article_extraction/v5/` | development: v2, v3 and v4 gold lists; held-out: `evaluation/evaluating_v5_article_extraction/gold_article_list_test_v5.csv`, `v5_gold_comp_eval_summary.md`, `evaluate_v5_with_gold.ipynb` | Frozen 2026-11-10. Held-out test: 68/87 exact (78%). |
 | v6 | `extraction-v6` | `output/article_extraction/v6/` | development: v2–v5 gold lists | Frozen 2026-11-11. Issue starts and mastheads only. No held-out test. |
-| v7 | `extraction-v7` | `output/article_extraction/v7/` | development: v2–v5 gold lists, `build_texts/v7_masthead_check/`; held-out: `evaluation/evaluating_v7_article_extraction/` (to build) | Frozen 2026-12-09. Mastheads, dates and SUPPLEMENT only; articles identical to v6. Held-out test to come. |
+| v7 | `extraction-v7` | `output/article_extraction/v7/` | development: v2–v5 gold lists, `build_texts/v7_masthead_check/`; held-out: `evaluation/evaluating_v7_article_extraction/gold_article_list_test_v7.csv`, `v7_gold_comp_eval_summary.md`, `evaluate_v7_with_gold.ipynb` | Frozen 2026-12-09. Mastheads, dates and SUPPLEMENT only; articles identical to v6. Held-out test: 56/67 exact (84%). |
 
 How versions are kept apart:
 - **Code:** `PIPELINE_VERSION` in `run_extraction.py` decides the output folder.
