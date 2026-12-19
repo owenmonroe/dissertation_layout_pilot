@@ -15,6 +15,8 @@ evaluation/evaluating_v4_article_extraction/test_text_extraction_v4/images/
 evaluation/evaluating_v5_article_extraction/test_text_extraction_v5/images/
 build_texts/v7_masthead_check/images/
 evaluation/evaluating_v7_article_extraction/test_text_extraction_v7/images/
+build_texts/v8_chambers_1844/images/
+evaluation/evaluating_v8_article_extraction/test_text_extraction_v8/images/
 
 # Python bytecode caches
 __pycache__/

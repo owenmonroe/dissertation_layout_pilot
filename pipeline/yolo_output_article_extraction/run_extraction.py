@@ -58,7 +58,7 @@ FROZEN_VERSIONS = {"v1", "v2", "v3", "v4", "v5", "v6", "v7"}  # v2: tag extracti
 # v3: tag extraction-v3; test volumes run 2026-11-02
 # v4: tag extraction-v4; test volumes run 2026-11-06
 # v5: tag extraction-v5; test volumes run 2026-11-10
-# v7: tag extraction-v7; fifteen volumes run 2026-12-09 from c18f900
+# v7: tag extraction-v7; fifteen volumes run 2026-12-09 from c18f900; test volumes run 2026-12-19
 OUT_ROOT = REPO_ROOT / "output" / "article_extraction" / PIPELINE_VERSION
 DB_PATH = OUT_ROOT / "articles.sqlite"
 CHECK_IMAGE_SCALE = 0.4
