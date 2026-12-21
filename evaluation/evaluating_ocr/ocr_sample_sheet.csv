@@ -3,7 +3,7 @@ ocr_01,penny,penny_1836,11,238.0,left,penny_1836_p011_r01,penny_1836_0005,crops/
 ocr_02,penny,penny_1836,17,244.0,right,penny_1836_p017_r03,penny_1836_0011,crops/ocr_02.jpg,transcriptions/ocr_02.txt,
 ocr_03,penny,penny_1838,12,495.0,left,penny_1838_p012_r08,penny_1838_0004,crops/ocr_03.jpg,transcriptions/ocr_03.txt,
 ocr_04,penny,penny_1838,12,495.0,left,penny_1838_p012_r11,penny_1838_0003,crops/ocr_04.jpg,transcriptions/ocr_04.txt,
-ocr_05,penny,penny_1843,20,,right,penny_1843_p020_r05,penny_1843_0012,crops/ocr_05.jpg,transcriptions/ocr_05.txt,
+ocr_05,penny,penny_1843,20,,right,penny_1843_p020_r05,penny_1843_0012,crops/ocr_05.jpg,transcriptions/ocr_05.txt, "page tilt, end of first line of paragraph is outside box but included in transcript" 
 ocr_06,penny,penny_1843,25,20.0,left,penny_1843_p025_r04,penny_1843_0016,crops/ocr_06.jpg,transcriptions/ocr_06.txt,
 ocr_07,penny,penny_1844,10,5.0,left,penny_1844_p010_r07,penny_1844_0002,crops/ocr_07.jpg,transcriptions/ocr_07.txt,
 ocr_08,penny,penny_1844,15,10.0,right,penny_1844_p015_r09,penny_1844_0006,crops/ocr_08.jpg,transcriptions/ocr_08.txt,
@@ -12,7 +12,7 @@ ocr_10,penny,penny_1835,22,250.0,left,penny_1835_p022_r05,penny_1835_0018,crops/
 ocr_11,saturday,saturday_1840,24,19.0,right,saturday_1840_p024_r07,saturday_1840_0024,crops/ocr_11.jpg,transcriptions/ocr_11.txt,
 ocr_12,saturday,saturday_1840,24,19.0,left,saturday_1840_p024_r01,saturday_1840_0024,crops/ocr_12.jpg,transcriptions/ocr_12.txt,
 ocr_13,saturday,saturday_1834,27,95.0,right,saturday_1834_p027_r05,saturday_1834_0032,crops/ocr_13.jpg,transcriptions/ocr_13.txt,
-ocr_14,saturday,saturday_1834,28,95.0,right,saturday_1834_p028_r10,saturday_1834_0032,crops/ocr_14.jpg,transcriptions/ocr_14.txt,
+ocr_14,saturday,saturday_1834,28,95.0,right,saturday_1834_p028_r10,saturday_1834_0032,crops/ocr_14.jpg,transcriptions/ocr_14.txt, "backmatter sign off included in text, given tab space before transcription."
 ocr_15,saturday,saturday_1843,19,255.0,left,saturday_1843_p019_r06,saturday_1843_0019,crops/ocr_15.jpg,transcriptions/ocr_15.txt,
 ocr_16,saturday,saturday_1843,27,263.0,left,saturday_1843_p027_r03,saturday_1843_0028,crops/ocr_16.jpg,transcriptions/ocr_16.txt,
 ocr_17,saturday,saturday_1837,25,29.0,left,saturday_1837_p025_r05,saturday_1837_0027,crops/ocr_17.jpg,transcriptions/ocr_17.txt,

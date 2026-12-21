@@ -93,20 +93,22 @@ PUNCT = set(string.punctuation) | {"\u00b7", "\u2020", "\u2021", "\u00a7", "\u00
 
 
 def as_printed(text: str) -> list[str]:
-    """Keyboard-level clean-up only: NFC, curly quotes/dashes to ASCII, '--' to '-',
-    whitespace collapsed. Spelling, capitals and punctuation are kept."""
+    """Keyboard- and spacing-level clean-up only: NFC, curly quotes/dashes to ASCII,
+    '--' to '-', no spaces around dashes or before , ; : . ! ? (print spacing is
+    ambiguous), whitespace collapsed. Spelling, capitals and punctuation are kept."""
     t = unicodedata.normalize("NFC", text).translate(QUOTES)
     t = re.sub(r"-{2,}", "-", t)
+    t = re.sub(r"\s*-\s*", "-", t)
+    t = re.sub(r"\s+([,;:.!?])", r"\1", t)
     return t.split()
 
 
 def normalised(words: list[str]) -> list[str]:
-    """Lowercase, punctuation removed; words left empty (e.g. a lone dash) dropped."""
+    """Lowercase; punctuation becomes a word break (so word-word and word - word
+    both give two words); empty pieces dropped."""
     out = []
     for w in words:
-        w = "".join(c for c in w.lower() if c not in PUNCT)
-        if w:
-            out.append(w)
+        out.extend("".join(" " if c in PUNCT else c for c in w.lower()).split())
     return out
 
 
@@ -136,8 +138,13 @@ def self_test() -> None:
     assert drop_illegible(["a", ILLEGIBLE, "c"], ["a", "c"]) == (["a", "c"], ["a", "c"])
     assert levenshtein(["a", ILLEGIBLE, "c"], ["a", "c"], wild=ILLEGIBLE) == 0
     assert drop_illegible([ILLEGIBLE], []) == ([], [])
-    assert as_printed("\u201cHe\u201d said\u2014no --  yes") == ['"He"', "said-no", "-", "yes"]
+    assert as_printed("\u201cHe\u201d said\u2014no --  yes") == ['"He"', "said-no-yes"]
+    assert as_printed("word \u2014 word") == as_printed("word--word") == as_printed("word-word")
+    assert as_printed("will be :-  1st") == as_printed("will be:-1st") == ["will", "be:-1st"]
     assert normalised(["The", "cat,", "-", "SAT."]) == ["the", "cat", "sat"]
+    assert normalised(["merchant-ships"]) == normalised(["merchant", "-", "ships"]) == ["merchant", "ships"]
+    s = score_pair("And then\u2014  so it was ; done", "And then-so it was; done")
+    assert s["printed_char_edits"] == 0 and s["norm_word_edits"] == 0
     s = score_pair("1st, The raising", "Ist, The raising")
     assert s["printed_char_edits"] == 1 and s["printed_word_edits"] == 1
     s = score_pair("Hello, world.", "hello world")

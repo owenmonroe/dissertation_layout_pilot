@@ -44,11 +44,16 @@ cut by the frame's edge if most of the line is outside.
 2. **Broken words are typed whole.** If a line ends in *produc-* and the next
    line starts *tive*, type *productive*. A real hyphen inside a word stays:
    *merchant-ships*.
-3. **Small capitals are typed as capitals.**
+3. **Small capitals are typed as capitals. Italics are typed as plain letters**,
+   with no markers such as `*` or `_`. Document AI text carries no formatting.
 4. **Illegible words are typed as `[?]`**, one per word. These words count as
    neither right nor wrong.
-5. **Line breaks don't matter.** Spaces and new lines are all treated as one
-   space. Paragraph breaks don't count.
+5. **Spacing doesn't matter.** Line breaks, double spaces and paragraph breaks
+   all count as one space. The scorer also ignores spaces around dashes
+   (*word—word* = *word — word*) and before punctuation (*be :—* = *be:—*),
+   because print spacing is ambiguous and Document AI is inconsistent about it.
+   Type words separated as you read them, and don't worry about how the dashes
+   and punctuation are spaced.
 6. **Keyboard short cuts are fine.** Straight or curly quotes, and `--` or `—`
    for a dash, are made the same in both texts before scoring. Use a plain-text
    editor so nothing gets auto-formatted (e.g. VS Code, not TextEdit rich text).
