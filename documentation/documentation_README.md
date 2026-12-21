@@ -68,6 +68,7 @@ Docs: `establishing_layout_detection_AIs/`.
 
 - **Built:** the first rule-based pipeline (YOLO boxes + Document AI words →
   articles), tagged `extraction-v1`.
+
 - **Evaluated** box by box on all 74 build pages for reading order and
   article assignment: 1,068 boxes, **90.9% correct**, no reading-order
   errors.
@@ -97,10 +98,10 @@ Docs: `article_extraction_pipeline_iterative_build/` (`v1_rules.md`,
 (`pipeline/run_volume.py`), then the code was frozen as `extraction-v2`.
 
 **Tested on held-out issues** from Penny 1836, Saturday 1840 and Chambers 1840
-(three issues each), scored against Owen's gold article list of 96 rows:
+(three issues each), scored against Owen's gold article list of 94 items:
 - **72%** of items extracted exactly;
 - boundary recall **93%** (v2 rarely misses where an article starts);
-- boundary precision **66%** (it over-splits);
+- boundary precision **64%** (it over-splits);
 - titles 81%;
 - all imprints captured.
 
@@ -113,104 +114,11 @@ Docs: `article_extraction_pipeline_iterative_build/` (`v1_rules.md`,
 Docs: `article_extraction_pipeline_iterative_build/` (`v2_pipeline.md`,
 `v1_to_v2_process.md`, `gold_article_list_annotation_guide.md`).
 
-### 4. Article extraction v3: Document AI + YOLO + rule scripts (done)
-
-**Built** from the v2 test findings, with the v2 test issues as build texts
-(`v3_decisions.md`), and frozen as `extraction-v3`.
-
-**Tested on held-out issues** from Penny 1838, Saturday 1834 and Chambers 1843
-(three issues each, 85 gold rows, 76 scored items), scored on the corrected
-gold list:
-- **82%** of items extracted exactly;
-- boundary recall **97%**, boundary precision **74%** (it over-splits);
-- titles 88%, front matter 67%, back matter 69%, series 20%;
-- issue numbers 100%, dates 99%.
-
-The score on the v2 test issues (94% exact) is not a held-out result, because
-v3 was built on them.
-
-### 5. Article extraction v4: Document AI + YOLO + rule scripts (frozen, tested)
-
-**Built** from the v3 test findings, one rule at a time, with the v3 test
-issues as build texts (`v4_decisions.md`). The six rules cover:
-- mastheads, front-page pictures and month-only dates;
-- supplements, read as one article with subsections;
-- numbered headings, as series parts or continuations;
-- more footnote marks, and "§" section headings;
-- footnotes boxed with the paragraph above;
-- sources at the end of Chambers paragraphs.
-
-**On the seen v3 test issues** (not a held-out result):
-- exact items 82% → 86%; extra articles 25 → 15;
-- titles 88% → 97%, series 20% → 78%, back matter 69% → 80%.
-
-The v2 test issues and the 1832 checks are unchanged.
-
-**Frozen** as `extraction-v4` and **tested on held-out issues** from Penny
-1843, Saturday 1843 and Chambers 1837 (118 gold items):
-- **81%** exact; boundary recall **91%**, precision **88%**;
-- titles 95%, back matter 72%, issue dates 94%;
-- Penny 1843's issue numbers are not read (0/18): its later issues have no masthead.
-
-### 6. Article extraction v5: the final round of fixes (frozen, tested)
-
-**Built** from the v4 test findings (`v5_decisions.md`), with the v4 test
-issues as build texts. The eight fixes cover:
-- headings boxed with the paragraph above;
-- OCR noise ending a box;
-- Penny issues numbered at the page foot (from 1841);
-- caption lines under figures;
-- titles carrying a footnote mark;
-- numbered sections ("SECTION 1.") read as sections, never titles;
-- longer "From…" sources;
-- issue numbers printed in Roman numerals.
-
-**On the seen v4 test issues** (not a held-out result):
-- exact items 81% → 86%;
-- issue numbers and dates 100%.
-
-The v2 and v3 test issues and the 1832 checks are unchanged.
-
-### 7. Article extraction v6: issue starts and mastheads (frozen)
-
-**Built** from v5's held-out test (`v6_decisions.md`):
-- mastheads boxed inside pictures;
-- running heads inside pictures;
-- bare Roman issue numbers;
-- the 8-page issue rhythm;
-- the masthead record, which now shows Saturday dropping the SPCK line from
-  21 January 1837.
-
-All fifteen seen volumes now find their three issues with the right numbers.
-No article-boundary rule changed.
-
-Frozen as `extraction-v6` (2026-11-11). **Not yet tested on held-out texts.** v5's
-78% remains the latest held-out result.
-
-### 8. Topic modelling pilot (built)
-
-**Built** on frozen v6's articles (`topic_modelling/topic_modelling_decisions.md`):
-- **corpus:** 550 articles, body text only, editorial notices left out;
-- **models:** LDA on whole articles, and BERTopic on text boxes (each box a
-  topic; each article a word-weighted mix);
-- **outputs:** topic shares per issue, page and column, and which topics
-  appear together.
-
-**Choice:** BERTopic, 16 topics. It was far more coherent and stable than
-LDA, which is set aside for now. 16 is the count where every topic names one
-subject and the seeds agree. The full corpus will be swept again.
-
 ## To do
 
-- **Article extraction v5:** frozen as `extraction-v5` and tested on held-out
-  issues from Penny 1844, Saturday 1837 and Chambers 1840. Results: 78% exact,
-  boundary recall 92%, precision 83%, titles 89%. Issue numbers were mostly
-  missed (18%), from three masthead forms (`v5_decisions.md`), fixed in v6.
-- **Article extraction v6:** frozen; apply it to all volumes.
-- **Topic modelling:** label the 16 pilot topics, explore co-occurrence, and
-  sweep again on the full corpus.
-- **CEJ edition:** the Chambers 1840 test volume is an American reprint; decide
-  which edition the corpus uses.
+- **Article extraction v3** (Document AI, YOLO, rule scripts): fix the v2
+  test findings, then evaluate on a **new** set of held-out test texts. The
+  v2 test texts have now been seen.
 - **OCR evaluation:** WER/CER on sampled passages against a literal
   transcription of what is printed, plus a check for words lost or
   duplicated between boxes.
@@ -224,26 +132,19 @@ dissertation_layout_pilot/
 ├── documentation/
 │   ├── documentation_README.md       this page
 │   ├── establishing_layout_detection_AIs/          stage 1: the models, their setup, the box evaluation
-│   ├── article_extraction_pipeline_iterative_build/ stages 2–3 and on: the article pipeline, version by version
-│   └── topic_modelling/                 stage 8: topic-modelling decisions and results
+│   └── article_extraction_pipeline_iterative_build/ stages 2–3 and on: the article pipeline, version by version
 ├── evaluation/
 │   ├── evaluating_layout_detection/      stage 1: box error log, analysis notebook, gold boxes, eval images
 │   ├── evaluating_v1_article_extraction/  stage 2: reading-order error log, v1-vs-v2 comparison
-│   ├── evaluating_v2_article_extraction/  stage 3: gold article list, scoring script + notebook, results,
-│   │                                     test_texts_extraction_v2/ (held-out test PDFs)
-│   ├── evaluating_v3_article_extraction/  stage 4: v3 gold list, results, test_texts_extraction_v3/ (held-out test PDFs)
-│   ├── evaluating_v4_article_extraction/  stage 5: v4 gold list, item notes and held-out test texts
-│   └── topic_modelling/                  stage 8: choose_k.ipynb (choosing the number of topics)
+│   └── evaluating_v2_article_extraction/  stage 3: gold article list, scoring script + notebook, results,
+│                                         test_texts_extraction_v2/ (held-out test PDFs)
 ├── output/
 │   ├── output_images_json_establishing_layout_AIs/  model output on the build texts (Document AI, YOLO, PrimaLayout)
 │   ├── output_images_json_v2_article_extraction/    model output on the v2 test texts (Document AI, YOLO)
-│   ├── output_images_json_v3_article_extraction/    model output on the v3 test texts (Document AI, YOLO)
-│   ├── article_extraction/<version>/<volume>/       extracted articles: CSVs, SQLite, check images, figures
-│   └── topic_models/<extraction>/                   topic-model corpus, sweeps and final runs (topics.sqlite)
+│   └── article_extraction/<version>/<volume>/       extracted articles: CSVs, SQLite, check images, figures
 ├── pipeline/
 │   ├── run_volume.py, run_doclayoutyolo_batch.py, run_docai_batch.py, run_prima_batch.py, …
-│   ├── yolo_output_article_extraction/   the rule-based article pipeline (config, layout, text, articles, series, …)
-│   └── topic_modelling/                  topic models on the extracted articles (LDA, BERTopic); env topicmodel-env
+│   └── yolo_output_article_extraction/   the rule-based article pipeline (config, layout, text, articles, series, …)
 ├── venv_build_test/                  environment setup checks and pdf_to_images.py (environments themselves git-ignored)
 ├── models/                           downloaded model weights (git-ignored)
 └── work_diary/diary.md               dated working log
@@ -274,14 +175,4 @@ dissertation_layout_pilot/
 | `v1_evaluation.md` | the v1 evaluation: method, conventions, results |
 | `v2_decisions.md` | the 10 decisions behind v2, with evidence and status |
 | `v2_recheck.md` | v2 re-checked against the v1 log |
-| `v3_decisions.md` | the v3 decisions, with evidence and v2-vs-v3 results |
-| `v4_decisions.md` | the v4 rules, with evidence and v3-vs-v4 results on the seen volumes |
-| `v5_decisions.md` | the v5 fixes (one round after the v4 test), with evidence and results |
-| `v6_decisions.md` | the v6 fixes to issue starts and the masthead record, after the v5 test |
 | `gold_article_list_annotation_guide.md` | how the test texts were annotated, and how they are scored |
-
-**Stage 8, `topic_modelling/`**
-
-| Page | What it covers |
-|---|---|
-| `topic_modelling_decisions.md` | corpus choices, LDA vs BERTopic, choosing 16 topics, the final run's topics and tables, known limits |
