@@ -25,6 +25,13 @@ Where a rule came from is given in brackets: [v3 d1] means `v3_decisions.md`,
 decision 1; [v5 A] means `v5_decisions.md`, fix A; [v7 6] means
 `v7_decisions.md`, fix 6; [v8 1] means `v8_decisions.md`, rule 1.
 
+**The articles behind the rules:** `rule_origins.md` lists, for each of
+these bracketed rules, the specific page, article or printed element that
+prompted it during gold-list testing. It is also the place to see the
+different forms articles take in these magazines (epigraphs, sign-offs,
+stacked headings, untitled fillers, numbered parts, supplements), since each
+form shaped a rule decision.
+
 ---
 
 ## 1. What the pipeline is
@@ -89,7 +96,8 @@ volume PDF ──► page images (300 DPI)
   - **Series:** a recurring leader over different subjects.
   - **Both** can apply to one article.
 - **Footnotes** belong to the article carrying their mark, not to the
-  nearest article.
+  nearest article. A footnote is always back matter, even when its mark is
+  on the title (Owen, 2026-12-22; Chambers 1844 "Beau Brummell").
 - **Errors to live with.** A split at a heading inside an article, or a front
   or back matter piece left in the text, loses no text, so these are accepted
   rather than chased with narrow rules (Owen, v8).
@@ -725,8 +733,6 @@ content, not an untested case.
   the wrong one.
 - **A footnote runs into the next box** when it quotes verse: the verse is
   read as article text (Chambers 1844, Jean de Nivelle).
-- **A footnote marked on the title** (the book under review) is back matter,
-  where it is printed, not front matter (Chambers 1844 "Beau Brummell").
 
 ### 4.5 Series and continuations
 

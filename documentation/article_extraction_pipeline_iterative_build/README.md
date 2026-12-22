@@ -35,6 +35,7 @@ the history behind it: why each rule was added, with evidence.
 | File | What it is |
 |---|---|
 | **`v8_rules_and_limits.md`** | **start here: the master sheet for the final pipeline (v8):** every rule in force, its known limits, held-out scores, the OCR evaluation (accuracy and coverage, section 6), and a code map from each rule to its file, function and thresholds |
+| **`rule_origins.md`** | **the pages and articles behind each rule (v2–v8):** the specific article, page or printed element that prompted each rule during gold-list testing. Also a place to see the different forms articles take (epigraphs, sign-offs, stacked headings, untitled fillers, supplements…), with a table grouping the cases by form |
 | **`v2_pipeline.md`** | **the v2 pipeline, in full**: volumes, running, every extraction step and rule, output tables and columns, versions, known limits |
 | `gold_article_list_annotation_guide.md` | the gold article list of the held-out test volumes (`evaluation/evaluating_v2_article_extraction/gold_article_list_test.csv`, done) and how it is scored: `evaluation/evaluating_v2_article_extraction/evaluate_v2_with_gold.ipynb` → `evaluation/evaluating_v2_article_extraction/` |
 | **`v1_to_v2_process.md`** | **how v2 was made**, step by step: v1 checked box by box, v2 rules decided and built, v2 re-checked, front end and freeze; every file used |

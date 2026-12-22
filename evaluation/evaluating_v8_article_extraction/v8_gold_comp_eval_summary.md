@@ -23,8 +23,8 @@ Written by `evaluation/evaluating_v2_article_extraction/score_gold.py`; definiti
 |:--------------------------------------|:----------------|:-------------|
 | items scored (open their own article) | 21              | 21           |
 | title                                 | 19/21 (90%)     | 19/21 (90%)  |
-| front matter pieces in place          | 2/5 (40%)       | 2/5 (40%)    |
-| back matter pieces in place           | 14/14 (100%)    | 14/14 (100%) |
+| front matter pieces in place          | 2/4 (50%)       | 2/4 (50%)    |
+| back matter pieces in place           | 15/15 (100%)    | 15/15 (100%) |
 | series (where either has one)         | 3/4 (75%)       | 3/4 (75%)    |
 | continued from                        | 21/21 (100%)    | 21/21 (100%) |
 | to be continued                       | 20/21 (95%)     | 20/21 (95%)  |
@@ -35,13 +35,12 @@ Written by `evaluation/evaluating_v2_article_extraction/score_gold.py`; definiti
 
 ## Front / back matter pieces
 
-| kind                    |   in back_matter |   in place |   in text |   missing |   total |
-|:------------------------|-----------------:|-----------:|----------:|----------:|--------:|
-| back matter             |                0 |          2 |         0 |         0 |       2 |
-| back matter (footnote)  |                0 |         12 |         0 |         0 |      12 |
-| front matter            |                0 |          2 |         1 |         1 |       4 |
-| front matter (footnote) |                1 |          0 |         0 |         0 |       1 |
-| total                   |                1 |         16 |         1 |         1 |      19 |
+| kind                   |   in place |   in text |   missing |   total |
+|:-----------------------|-----------:|----------:|----------:|--------:|
+| back matter            |          2 |         0 |         0 |       2 |
+| back matter (footnote) |         13 |         0 |         0 |      13 |
+| front matter           |          2 |         1 |         1 |       4 |
+| total                  |         17 |         1 |         1 |      19 |
 
 ## Imprints
 

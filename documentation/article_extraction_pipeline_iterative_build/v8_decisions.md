@@ -135,7 +135,9 @@ held-out score stays as recorded.
   Neither Owen's gold nor the PDF was opened while v8 was built.
 - **Gold:** `gold_article_list_test_v8.csv`, 21 articles and 2 imprints, by
   Owen from the printed pages. Format only changed: Mac Roman converted to
-  UTF-8; the empty `gold_id` column numbered 1–23.
+  UTF-8; the empty `gold_id` column numbered 1–23. One correction after the
+  run (Owen, 2026-12-22): gold 4's footnote moved from front matter to back
+  matter, because footnotes are always back matter (see "What went wrong").
 - **Run:** once, with the code of tag `extraction-v8` and only the test volume
   added to `magazine_rules_config.py`. Volume key `chambers_1844_test`
   (`chambers_1844` is the build issue); `score_gold.py` maps the gold's name
@@ -152,8 +154,8 @@ held-out score stays as recorded.
 | Merged / split / lost | 0 / 1 / 0 |
 | Boundary recall / precision | 21/21 (100%) / 21/22 (95%) |
 | Titles | 19/21 |
-| Front matter in place | 2/5 |
-| Back matter in place | 14/14 (12 footnotes, 2 source credits) |
+| Front matter in place | 2/4 |
+| Back matter in place | 15/15 (13 footnotes, 2 source credits) |
 | Series | 3/4 |
 | Continued from / to be continued | 21/21 / 20/21 |
 | Illustrations / editorial notice | 21/21 / 21/21 |
@@ -180,9 +182,12 @@ comparison): v3 82%, v4 81%, v5 78%, v7 84% exact.
   second as front matter; the pipeline reads a series leader over a title
   ("candidate: leader in one issue so far"). Title wrong, extra series. Whether
   this is a recurring series will show in the full volume.
-- **Gold 4 (Beau Brummell):** the footnote giving the book under review is
-  front matter in the gold (its mark is on the title) and back matter in the
-  output, where it is printed. Kept, in the other field.
+- **Gold 4 (Beau Brummell): a gold error, corrected.** The footnote giving
+  the book under review has its mark on the title. The gold first put it in
+  front matter; the pipeline puts it in back matter, where it is printed.
+  Owen (2026-12-22): footnotes are always back matter, so the pipeline was
+  right and the gold was corrected. The scores above are from the corrected
+  gold; before it, front matter was 2/5 and back matter 14/14.
 - **Gold 3 (Facts About the Chinese, third article):** to be continued in the
   gold from Owen's knowledge of the volume; the page prints nothing, so the
   pipeline cannot know.
