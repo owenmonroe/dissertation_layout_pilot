@@ -62,7 +62,7 @@ it's always clear which rules produced which output.
 | Version | Git tag | Output folder | Evaluation | State |
 |---|---|---|---|---|
 | v1 | `extraction-v1` | `output/article_extraction/v1/` | `evaluation/evaluating_v1_article_extraction/reading_order_error_log.csv` | Frozen. 74 development pages: 1,068 boxes, 90.9% correct. |
-| v2 | `extraction-v2` | `output/article_extraction/v2/` | re-check: `evaluation/evaluating_v1_article_extraction/reading_order_v1_vs_v2.csv`; test volumes: `evaluation/evaluating_v2_article_extraction/gold_article_list_test.csv` (to annotate) | Frozen 2026-10-16. Test volumes run with it (see below). Development re-check: of 97 v1 errors, 29 fixed (script-checked), 58 changed, 10 unchanged; no v1-correct box broken. |
+| v2 | `extraction-v2` | `output/article_extraction/v2/` | re-check: `evaluation/evaluating_v1_article_extraction/reading_order_v1_vs_v2.csv`; test volumes: `evaluation/evaluating_v2_article_extraction/gold_article_list_test.csv`, `v2_gold_comp_eval_summary.md` | Frozen 2026-10-16. Held-out test: 72% exact (63/87 on the corrected gold list). Development re-check: of 97 v1 errors, 29 fixed (script-checked), 58 changed, 10 unchanged; no v1-correct box broken. |
 | v3 | `extraction-v3` | `output/article_extraction/v3/` | `evaluation/evaluating_v3_article_extraction/gold_article_list_test_v3.csv`, `v3_gold_comp_eval_summary.md` | Frozen 2026-11-02. Held-out test: 62/76 exact (82%). |
 | v4 | `extraction-v4` | `output/article_extraction/v4/` | development: v2 and v3 gold lists; held-out: `evaluation/evaluating_v4_article_extraction/gold_article_list_test_v4.csv`, `v4_gold_comp_eval_summary.md` | Frozen 2026-11-06. Held-out test: 95/118 exact (81%). |
 | v5 | `extraction-v5` | `output/article_extraction/v5/` | development: v2, v3 and v4 gold lists; held-out: `evaluation/evaluating_v5_article_extraction/gold_article_list_test_v5.csv`, `v5_gold_comp_eval_summary.md`, `evaluate_v5_with_gold.ipynb` | Frozen 2026-11-10. Held-out test: 68/87 exact (78%). |
@@ -84,54 +84,64 @@ To re-run v1 exactly: `git checkout extraction-v1`, run the pipeline, then
 `git checkout main`. v1's code writes to the old unversioned folder, so move
 or compare its output by hand.
 
-## Status (2026-12-19)
+## Status (2026-12-22)
 
-- **Done:** v1–v8 built, frozen and tested; v8 is final.
-- **Next:**
-  1. the OCR text evaluation (WER/CER; roadmap item 5.4 below);
-  2. the full run on all volumes, 1832–1844 (`all_volumes_plan.md` at the
-     repo root).
+- **Done:**
+  - v1–v8 built, frozen and tested; **v8 is the final pipeline**;
+  - the OCR evaluation: accuracy (0.67% word error) and coverage (98.4% of
+    OCR words reach an article); `v8_rules_and_limits.md` section 6.
+- **Next:** the full run of frozen v8 on every volume, 1832–1844. The plan
+  and its open questions are in `all_volumes_plan.md` (repo root).
 
-## Roadmap (agreed 2026-10-16; kept as the record of the early plan)
+## How the pipeline was built
 
-1. **Documentation zone; tag `extraction-v1`.** *Done.*
-2. **Build v2** from the decisions. *Done*; italics left out (Owen,
-   2026-10-16).
-3. **Re-check v2 on the development pages** against the v1 log. *Done*
-   (`v2_recheck.md`).
-4. **Front end for new volumes** (`pipeline/run_volume.py`; volumes in
-   `magazine_rules_config.py`). *Done.*
-5. **Freeze v2 and run the test volumes.** Tagged `extraction-v2`. Next:
-   1. Run the held-out test volumes with frozen v2. *Done 2026-10-16:*
-      - `penny_1836`, `saturday_1840`, `chambers_1839`, 24 issue pages each,
-        all steps;
-      - output in `output/article_extraction/v2/<volume>/`;
-      - `run_info.json` records commit 2472eb78, which differs from the
-        `extraction-v2` tag only in documentation (pipeline code checked
-        identical before the run).
-   2. Add v2 to `FROZEN_VERSIONS`; new work goes into v3. *Done.*
-   3. Annotate a gold article list from the test pages (not from the
-      output): `gold_article_list_annotation_guide.md`. *Done 2026-10-22* (94 rows). Scored by
-      `evaluation/evaluating_v2_article_extraction/evaluate_v2_with_gold.ipynb`; results in
-      `evaluation/evaluating_v2_article_extraction/v2_gold_comp_eval_summary.md`. These are the baseline
-      numbers for the dissertation.
-      - v3 candidates from the test results:
-        - the Chambers 1840 masthead isn't recognised (its lines become
-          articles and titles, splitting each issue's first article and
-          losing issue numbers and dates);
-        - illustration captions are taken as titles;
-        - content is set aside as furniture (untitled poems);
-        - the numbered-title series convention needs settling.
-   4. The OCR evaluation: WER/CER on sampled passages against a literal
-      transcription of what is printed (keeping the magazine's own
-      spellings), plus an automatic check of words lost or duplicated
-      between boxes.
+**v1 → v2.** Every box of v1's output on the 74 build pages was checked by
+hand for reading order and article (90.9% correct). The 97 errors became the
+10 decisions behind v2 (`v1_to_v2_process.md`, `v2_decisions.md`).
 
-**Later:**
-- illustration descriptions;
-- scale-up to all volumes (1832–1844);
-- the volume index as a series source;
-- adding checked pages to `verified_pages.json`.
+**v3 → v8: goals, rules, held-out test, repeat.** From v2 on, each version
+went through the same cycle:
+1. **Goals.** The last held-out test's misses were read item by item. Owen
+   chose which error types to fix and settled any output conventions before
+   a rule was written. A miss only one page shows stays a known limit.
+2. **Rules, one at a time.** Each rule follows a printing convention, not a
+   particular page. It was built on texts already seen (the 1832 build texts
+   and every earlier test volume) and checked on all of them before the next
+   rule, so nothing already right changed. The checks: the five hand-verified
+   1832 pages (`check_verified.py`), the v1 reading-order log, and every
+   earlier gold list.
+3. **Freeze.** A git tag, the version added to `FROZEN_VERSIONS`, and all
+   volumes rerun into the version's own output folder.
+4. **Held-out test, scored once.** Owen annotated a gold article list for new
+   issues by hand from the printed pages, before the output was opened
+   (`gold_article_list_annotation_guide.md`). `score_gold.py` scored the
+   frozen output against it. Those texts then joined the seen texts.
+5. **Its misses became the next version's goals.**
+
+Two versions also had a hand check of their own: Owen's 84-page masthead
+check for v7 (`build_texts/v7_masthead_check/`), and a page-by-page log of
+the Chambers 1844 build issue for v8 (`build_texts/v8_chambers_1844/`).
+
+| Version | Goals (from the previous test) | Held-out exact items |
+|---|---|---|
+| v2 | the 10 decisions from the v1 box check | 72% |
+| v3 | printed rules, mastheads, captions as titles, content set aside as furniture, front matter, sign-offs, footnotes, series | 62/76 (82%) |
+| v4 | mastheads and dates, supplements, numbered headings, footnotes, sign-offs and sources | 95/118 (81%) |
+| v5 | fixes A–H: headings and OCR noise at a box's end, mastheads, captions, numbered sections, sources, Roman issue numbers | 68/87 (78%) |
+| v6 | issue starts, issue numbers, the masthead record | no test (metadata only) |
+| v7 | mastheads, dates and SUPPLEMENT | 56/67 (84%) |
+| v8 | Chambers's new series (1844): two columns, 16-page issues | 20/21 (95%) |
+
+Each version's goals, rules, evidence and test are in its
+`v*_decisions.md`. The rules in force are in `v8_rules_and_limits.md`.
+
+**Early roadmap (agreed 2026-10-16), all done:** documentation and the
+`extraction-v1` tag; v2 built and re-checked against the v1 log; the front
+end for new volumes (`pipeline/run_volume.py`); v2 frozen and tested against
+the first gold list; and the OCR evaluation, done after v8. Of the later
+items, the volume index is now used as a series source
+(`volume_index.extend_series`). Still open: the full run, illustration
+descriptions, and adding checked pages to `verified_pages.json`.
 
 ## Running
 
