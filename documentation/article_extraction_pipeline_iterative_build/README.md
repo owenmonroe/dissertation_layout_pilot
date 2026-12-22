@@ -12,9 +12,9 @@ juxtaposition analysis and publishing history. Pipeline code:
 **v8 (git tag `extraction-v8`, frozen 2026-12-19) is the final pipeline for
 this project.** Read **`v8_rules_and_limits.md`** first: it is the master
 documentation, with every rule in force, its known limits, the held-out
-scores, and a code map from each rule to the file, function and thresholds
-that apply it. The `v*_decisions.md` files are the history behind it: why
-each rule was added, with evidence.
+scores, the OCR evaluation (section 6), and a code map from each rule to the
+file, function and thresholds that apply it. The `v*_decisions.md` files are
+the history behind it: why each rule was added, with evidence.
 
 - **Output of the final pipeline:** `output/article_extraction/v8/`, one
   folder per volume (CSVs, check images, `run_info.json`) and every volume in
@@ -25,12 +25,16 @@ each rule was added, with evidence.
   held-out test (`chambers_1844_test`).
 - **Held-out score:** v7, three magazines, 56/67 exact (84%); v8, Chambers
   1844, 20/21 exact (95%). Details in `v8_rules_and_limits.md` section 5.
+- **OCR evaluation:** text accuracy 0.67% word error (normalised, raw OCR;
+  1.10% in the article text); 98.4% of OCR words reach an article, 0.12% are
+  in no box. Details in `v8_rules_and_limits.md` section 6; files in
+  `evaluation/evaluating_ocr/`.
 
 ## Where to read
 
 | File | What it is |
 |---|---|
-| **`v8_rules_and_limits.md`** | **start here: the master sheet for the final pipeline (v8):** every rule in force, its known limits, held-out scores, and a code map from each rule to its file, function and thresholds |
+| **`v8_rules_and_limits.md`** | **start here: the master sheet for the final pipeline (v8):** every rule in force, its known limits, held-out scores, the OCR evaluation (accuracy and coverage, section 6), and a code map from each rule to its file, function and thresholds |
 | **`v2_pipeline.md`** | **the v2 pipeline, in full**: volumes, running, every extraction step and rule, output tables and columns, versions, known limits |
 | `gold_article_list_annotation_guide.md` | the gold article list of the held-out test volumes (`evaluation/evaluating_v2_article_extraction/gold_article_list_test.csv`, done) and how it is scored: `evaluation/evaluating_v2_article_extraction/evaluate_v2_with_gold.ipynb` → `evaluation/evaluating_v2_article_extraction/` |
 | **`v1_to_v2_process.md`** | **how v2 was made**, step by step: v1 checked box by box, v2 rules decided and built, v2 re-checked, front end and freeze; every file used |

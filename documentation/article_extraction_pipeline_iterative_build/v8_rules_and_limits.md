@@ -16,7 +16,9 @@ the version number (`PIPELINE_VERSION = "v9"`) and the v8 test volume in
 - **Section 3:** the rules, in the order the code applies them.
 - **Section 4:** the known limitations.
 - **Section 5:** the held-out scores.
-- **Section 6:** a code map, with each file, its functions, and the patterns
+- **Section 6:** the OCR evaluation: how accurate the text is, and whether
+  all of it reaches the articles.
+- **Section 7:** a code map, with each file, its functions, and the patterns
   and thresholds the rules rely on.
 
 Where a rule came from is given in brackets: [v3 d1] means `v3_decisions.md`,
@@ -640,8 +642,8 @@ content, not an untested case.
     EDINBURGH").
   - A full-width line of real-looking noise words can't be told from text
     without a dictionary (Saturday 1843 p11).
-  - The OCR itself hasn't been scored yet (WER/CER is on the to-do list in
-    `documentation_README.md`).
+  - The OCR itself is accurate (0.67% normalised word error rate) and
+    almost all of it reaches the articles; see section 6.
 - **Distorted scans.** Chambers 1843 p9 is badly distorted and drove no rule.
   Its "Tact." has no title.
 - **Printed rules can be missed.** `rules.py` needs a solid line of 60 px or
@@ -815,7 +817,118 @@ Sources:
 
 ---
 
-## 6. Code map: which files apply the rules
+## 6. OCR evaluation
+
+How good is the text inside the articles? The article scores in section 5
+check *structure*: where each article starts and ends (by its first and last
+words), titles, front and back matter, issue numbers and dates. They don't
+read the text between an article's first and last words. The OCR evaluation
+(December 2026) checks that text in two parts:
+
+| Evaluation | Question | Scope |
+|---|---|---|
+| Gold article lists (section 5) | Is the text cut into the right articles, with the right fields? | held-out issues, hand-annotated |
+| **Part A: accuracy** | Are the words read correctly? | 40 text boxes, blind transcription |
+| **Part B: coverage** | Does every word Document AI read reach the output? | every page of all 20 v8 volumes, automatic |
+
+### 6.1 Part A: accuracy
+
+**Method.**
+- **Sample:** 40 body-text boxes (30–300 words each), drawn at random with a
+  fixed seed. There are 10 per layout (Penny, Saturday, Chambers 1832–1843,
+  Chambers 1844 new series), spread over the held-out test volumes.
+- **Gold:** Owen typed each box literally from its crop without seeing the
+  OCR. Line-end hyphens are rejoined, small capitals typed as capitals, and
+  italics typed as plain letters.
+- **Gold corrections:** after a first scoring, 58 typing slips in the gold
+  were confirmed against the printed crops and corrected.
+- **Measures:** character and word error rates (CER, WER) = edits ÷ gold
+  length, micro-averaged. "Normalised" means lowercased with punctuation
+  removed: what word-based analysis such as topic modelling sees. It is the
+  main figure. "Printed" keeps capitals and punctuation. Spacing around
+  punctuation never counts as an error.
+- **Two texts are scored:** `raw_ocr` is Document AI's own words inside the
+  box, which measures the OCR. `pipeline_text` is the v8 region text, which
+  is what the articles contain.
+
+**Headline (normalised, 40 boxes, 5,548 words):**
+
+| Text | CER | WER |
+|---|---|---|
+| Raw OCR | 0.39% | 0.67% |
+| Raw OCR, without ocr_05 (a tilted page) | 0.18% | 0.43% |
+| Pipeline text (in the articles) | 0.81% | 1.10% |
+
+- **By layout (raw OCR, WER):** Chambers new series 0.25%, Chambers 0.40%,
+  Saturday 0.77%, Penny 1.48%. Penny's figure comes almost entirely from
+  ocr_05.
+- **What the OCR errors are (56 token edits):**
+  - words lost at the box edge on the tilted page (29%);
+  - line-end hyphens mishandled;
+  - dropped dashes and punctuation;
+  - words read twice ("Santi, Santi");
+  - misread characters ("Ist" for "1st", Cyrillic "в. с." for "B. C.");
+  - a few words out of order.
+- **What the pipeline adds (the gap between raw and pipeline text):**
+  - words assigned to a neighbouring box on a tilted page (ocr_05);
+  - a line from just outside the box joined in (ocr_22);
+  - one broken word ("produc-. tive", ocr_21).
+
+  In ocr_22, and for ocr_05's first line, the article text is still right.
+
+### 6.2 Part B: coverage
+
+**Method.** For every page, Document AI's words are matched, by count, to
+the words in the pipeline's boxes (the regions CSV), grouped by where each
+box goes. Words are the normalised words of Part A. A word the pipeline
+joined across a line end is paired with the two halves Document AI read. The
+scan's own stamp (HathiTrust lines and library marks, 16,671 words) isn't
+printed text and is left out. No gold is needed, so the check can be rerun on
+the full-run output.
+
+**Headline (478 pages, 20 volumes, 813,687 words):**
+
+| Where Document AI's words go | Share |
+|---|---|
+| In an article | **98.43%** (body text 96.62%) |
+| Set aside by design (running heads, page numbers, mastheads, imprints, repeat-scan pages) | 1.45% |
+| In no box | **0.12%** (1,012 words) |
+| In the output but not read by Document AI on that page | 0.01% |
+
+- **Of the 1,012 words in no box, 518 are body text** (0.06% of all words).
+  They are nearly all single words or word halves at the start or end of a
+  line. The rest are margin and rule noise, masthead lines and "VOL." marks.
+- **The body-text losses cluster on a few pages.** Owen checked the five
+  worst (Chambers 1843 pp. 9, 11, 29; Chambers 1840 pp. 10, 20): all are
+  tilted or blurred scans, where box edges clip the start or end of lines.
+  That is a limit of the scans, not of the rules.
+- **Limit:** matching by count can't tell whether a word went into the
+  *right* article on its page. The gold article lists cover that.
+
+**Conclusion.** The words in the articles are read with under 1% word error,
+and the articles carry everything Document AI read, to within about a tenth
+of a percent. The losses that remain come from tilted or blurred scans.
+
+### 6.3 Files
+
+All in `evaluation/evaluating_ocr/`:
+
+| File | What it is |
+|---|---|
+| `ocr_evaluation_guide.md` | **start here:** both parts, method, transcription rules, how to run |
+| `ocr_summary.md` | Part A results: overall, by layout and year, error types, worst boxes |
+| `ocr_coverage_summary.md` | Part B results: what it measures, headline, by layout and volume, lost lines to check |
+| `score_ocr.py` | Part A scorer (self-tests with `--test`) |
+| `ocr_coverage.py` | Part B coverage count |
+| `make_ocr_sample.py` | draws the Part A sample and crops |
+| `crops/`, `transcriptions/` | the 40 box crops and Owen's gold transcriptions |
+| `gold_check_list.csv` | the 58 gold corrections, each confirmed against the crop |
+| `ocr_error_categories.csv`, `ocr_word_errors.csv` | every Part A token difference and its error type |
+| `ocr_coverage_lost_lines.csv` | every OCR line with words in no box, with its position on the page |
+
+---
+
+## 7. Code map: which files apply the rules
 
 All in `pipeline/yolo_output_article_extraction/` unless noted. Pixel values
 are at 300 DPI, and shares are of the page height unless said otherwise.
@@ -971,4 +1084,6 @@ are at 300 DPI, and shares are of the page height unless said otherwise.
   - `evaluation/evaluating_v1_article_extraction/compare_versions.py` checks
     a version against the v1 reading-order log, and
     `make_reading_order_template.py` makes a box-by-box log for a
-    page-by-page check.
+    page-by-page check;
+  - `evaluation/evaluating_ocr/score_ocr.py` (OCR accuracy) and
+    `evaluation/evaluating_ocr/ocr_coverage.py` (OCR coverage), section 6.

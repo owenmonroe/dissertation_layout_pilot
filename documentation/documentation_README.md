@@ -119,9 +119,11 @@ Docs: `article_extraction_pipeline_iterative_build/` (`v2_pipeline.md`,
 - **Article extraction v3** (Document AI, YOLO, rule scripts): fix the v2
   test findings, then evaluate on a **new** set of held-out test texts. The
   v2 test texts have now been seen.
-- **OCR evaluation:** WER/CER on sampled passages against a literal
-  transcription of what is printed, plus a check for words lost or
-  duplicated between boxes.
+- ~~**OCR evaluation**~~ **done (December 2026):** WER/CER on 40 sampled
+  boxes against a blind literal transcription (Part A), plus a count of
+  where every OCR word ends up (Part B). Results in
+  `article_extraction_pipeline_iterative_build/v8_rules_and_limits.md`
+  section 6; files in `evaluation/evaluating_ocr/`.
 - **Final pipeline:** apply it to all volumes, 1832–1844.
 
 ## Folder architecture
@@ -168,6 +170,7 @@ dissertation_layout_pilot/
 
 | Page | What it covers |
 |---|---|
+| **`v8_rules_and_limits.md`** | **very important, start here: the master sheet for the final pipeline (v8):** every rule in force, known limits, held-out scores, a code map, **and the OCR evaluation (section 6): text accuracy (0.67% word error) and coverage (98.4% of OCR words reach articles)** |
 | `README.md` | the pipeline's plan: versions, roadmap, how to run |
 | `v2_pipeline.md` | the v2 pipeline in full: every step, rule and output column |
 | `v1_to_v2_process.md` | how v2 was made, step by step, with every file used |
