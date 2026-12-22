@@ -1,0 +1,141 @@
+sample_id,hypothesis,gold,ocr,category
+ocr_03,raw_ocr,*,,Punctuation mark missed or misread
+ocr_03,pipeline_text,*,,Punctuation mark missed or misread
+ocr_04,raw_ocr,.,",",Punctuation mark missed or misread
+ocr_04,pipeline_text,.,",",Punctuation mark missed or misread
+ocr_05,raw_ocr,with,,Words lost at box edge (page tilt)
+ocr_05,raw_ocr,nearly,,Words lost at box edge (page tilt)
+ocr_05,raw_ocr,form,,Words lost at box edge (page tilt)
+ocr_05,raw_ocr,occupies,,Words lost at box edge (page tilt)
+ocr_05,raw_ocr,a,oca,Words lost at box edge (page tilt)
+ocr_05,raw_ocr,who,,Words lost at box edge (page tilt)
+ocr_05,raw_ocr,when,,Words lost at box edge (page tilt)
+ocr_05,raw_ocr,an,,Words lost at box edge (page tilt)
+ocr_05,raw_ocr,a,,Words lost at box edge (page tilt)
+ocr_05,raw_ocr,which,,Words lost at box edge (page tilt)
+ocr_05,raw_ocr,,impor,Words lost at box edge (page tilt)
+ocr_05,raw_ocr,importance,-,Words lost at box edge (page tilt)
+ocr_05,raw_ocr,,Com,Words lost at box edge (page tilt)
+ocr_05,raw_ocr,Committee,-,Words lost at box edge (page tilt)
+ocr_05,raw_ocr,a,,Words lost at box edge (page tilt)
+ocr_05,raw_ocr,ships,,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,The,,Pipeline: words assigned to another region
+ocr_05,pipeline_text,object,,Pipeline: words assigned to another region
+ocr_05,pipeline_text,of,,Pipeline: words assigned to another region
+ocr_05,pipeline_text,of,,Pipeline: words assigned to another region
+ocr_05,pipeline_text,the,,Pipeline: words assigned to another region
+ocr_05,pipeline_text,the,,Pipeline: words assigned to another region
+ocr_05,pipeline_text,society,,Pipeline: words assigned to another region
+ocr_05,pipeline_text,is,,Pipeline: words assigned to another region
+ocr_05,pipeline_text,based,,Pipeline: words assigned to another region
+ocr_05,pipeline_text,on,,Pipeline: words assigned to another region
+ocr_05,pipeline_text,principle,,Pipeline: words assigned to another region
+ocr_05,pipeline_text,with,,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,nearly,,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,form,,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,occupies,,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,occupies,,Pipeline: words assigned to another region
+ocr_05,pipeline_text,a,oca,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,who,,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,when,,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,an,,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,a,,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,a,,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,which,,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,Register,,Pipeline: words assigned to another region
+ocr_05,pipeline_text,,impor,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,importance,-,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,,Com,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,Committee,-,Words lost at box edge (page tilt)
+ocr_05,pipeline_text,very,,Pipeline: words assigned to another region
+ocr_05,pipeline_text,ships,,Words lost at box edge (page tilt)
+ocr_06,raw_ocr,,memo,Line-end hyphen handled wrongly
+ocr_06,raw_ocr,,-,Line-end hyphen handled wrongly
+ocr_06,raw_ocr,memorials,rials,Line-end hyphen handled wrongly
+ocr_06,pipeline_text,,memo,Line-end hyphen handled wrongly
+ocr_06,pipeline_text,,-,Line-end hyphen handled wrongly
+ocr_06,pipeline_text,memorials,rials,Line-end hyphen handled wrongly
+ocr_07,raw_ocr,,Santi,Word read twice
+ocr_07,raw_ocr,,",",Word read twice
+ocr_07,pipeline_text,,Santi,Word read twice
+ocr_07,pipeline_text,,",",Word read twice
+ocr_12,raw_ocr,,.,Punctuation mark missed or misread
+ocr_12,pipeline_text,,.,Punctuation mark missed or misread
+ocr_13,raw_ocr,,The,Words out of order
+ocr_13,raw_ocr,The,,Words out of order
+ocr_13,raw_ocr,,com,Line-end hyphen handled wrongly
+ocr_13,raw_ocr,commonly,monly,Line-end hyphen handled wrongly
+ocr_13,pipeline_text,,The,Words out of order
+ocr_13,pipeline_text,The,,Words out of order
+ocr_13,pipeline_text,,com,Line-end hyphen handled wrongly
+ocr_13,pipeline_text,commonly,monly,Line-end hyphen handled wrongly
+ocr_14,raw_ocr,tedious,R,Words out of order
+ocr_14,raw_ocr,R,tedious,Words out of order
+ocr_14,pipeline_text,tedious,R,Words out of order
+ocr_14,pipeline_text,R,tedious,Words out of order
+ocr_15,raw_ocr,B,в,Misread characters
+ocr_15,raw_ocr,C,с,Misread characters
+ocr_15,pipeline_text,B,в,Misread characters
+ocr_15,pipeline_text,C,с,Misread characters
+ocr_17,raw_ocr,,also,Word read twice
+ocr_17,pipeline_text,,also,Word read twice
+ocr_19,raw_ocr,Phœnicians,Phenicians,Misread characters
+ocr_19,raw_ocr,,cedar,Word read twice
+ocr_19,raw_ocr,,",",Word read twice
+ocr_19,pipeline_text,Phœnicians,Phenicians,Misread characters
+ocr_19,pipeline_text,,cedar,Word read twice
+ocr_19,pipeline_text,,",",Word read twice
+ocr_21,pipeline_text,,produc,Pipeline: line break kept inside a word
+ocr_21,pipeline_text,,-,Pipeline: line break kept inside a word
+ocr_21,pipeline_text,,.,Pipeline: line break kept inside a word
+ocr_21,pipeline_text,productive,tive,Pipeline: line break kept inside a word
+ocr_22,raw_ocr,1st,Ist,Misread characters
+ocr_22,pipeline_text,,The,Pipeline: line from outside the box joined in
+ocr_22,pipeline_text,,advantages,Pipeline: line from outside the box joined in
+ocr_22,pipeline_text,,of,Pipeline: line from outside the box joined in
+ocr_22,pipeline_text,,this,Pipeline: line from outside the box joined in
+ocr_22,pipeline_text,,establishment,Pipeline: line from outside the box joined in
+ocr_22,pipeline_text,,will,Pipeline: line from outside the box joined in
+ocr_22,pipeline_text,,be,Pipeline: line from outside the box joined in
+ocr_22,pipeline_text,,:,Pipeline: line from outside the box joined in
+ocr_22,pipeline_text,,-,Pipeline: line from outside the box joined in
+ocr_22,pipeline_text,1st,Ist,Misread characters
+ocr_23,raw_ocr,-,,Dash dropped
+ocr_23,pipeline_text,-,,Dash dropped
+ocr_25,raw_ocr,,mythe,Misread characters
+ocr_25,raw_ocr,myself,self,Misread characters
+ocr_25,raw_ocr,the,,Word dropped
+ocr_25,pipeline_text,him,,Pipeline: words assigned to another region
+ocr_25,pipeline_text,,mythe,Misread characters
+ocr_25,pipeline_text,myself,self,Misread characters
+ocr_25,pipeline_text,the,,Word dropped
+ocr_26,raw_ocr,-,,Dash dropped
+ocr_26,pipeline_text,-,,Dash dropped
+ocr_31,raw_ocr,,ugly,Word read twice
+ocr_31,pipeline_text,,ugly,Word read twice
+ocr_35,raw_ocr,',,Punctuation mark missed or misread
+ocr_35,raw_ocr,',,Punctuation mark missed or misread
+ocr_35,pipeline_text,',,Punctuation mark missed or misread
+ocr_35,pipeline_text,',,Punctuation mark missed or misread
+ocr_36,raw_ocr,',,Punctuation mark missed or misread
+ocr_36,raw_ocr,-,,Dash dropped
+ocr_36,raw_ocr,-,,Dash dropped
+ocr_36,pipeline_text,',,Punctuation mark missed or misread
+ocr_36,pipeline_text,-,,Dash dropped
+ocr_36,pipeline_text,-,,Dash dropped
+ocr_37,raw_ocr,usual,,"Dash dropped, words run together"
+ocr_37,raw_ocr,-,,"Dash dropped, words run together"
+ocr_37,raw_ocr,summoned,usualsummoned,"Dash dropped, words run together"
+ocr_37,pipeline_text,usual,,"Dash dropped, words run together"
+ocr_37,pipeline_text,-,,"Dash dropped, words run together"
+ocr_37,pipeline_text,summoned,usualsummoned,"Dash dropped, words run together"
+ocr_39,raw_ocr,-,,Dash dropped
+ocr_39,raw_ocr,-,,Dash dropped
+ocr_39,raw_ocr,-,,Dash dropped
+ocr_39,raw_ocr,ne,,Line-end hyphen handled wrongly
+ocr_39,raw_ocr,cose,necose,Line-end hyphen handled wrongly
+ocr_39,pipeline_text,-,,Dash dropped
+ocr_39,pipeline_text,-,,Dash dropped
+ocr_39,pipeline_text,-,,Dash dropped
+ocr_39,pipeline_text,ne,,Line-end hyphen handled wrongly
+ocr_39,pipeline_text,cose,necose,Line-end hyphen handled wrongly

@@ -7,7 +7,7 @@ answers that in two parts.
   without looking at the OCR, then scored with character and word error rates
   (CER and WER).
 - **Part B, coverage:** an automatic count of where every OCR word ends up
-  across all 20 v8 volumes (to follow).
+  across all 20 v8 volumes (see the Part B section at the end).
 
 ## The sample
 
@@ -49,11 +49,10 @@ cut by the frame's edge if most of the line is outside.
 4. **Illegible words are typed as `[?]`**, one per word. These words count as
    neither right nor wrong.
 5. **Spacing doesn't matter.** Line breaks, double spaces and paragraph breaks
-   all count as one space. The scorer also ignores spaces around dashes
-   (*word—word* = *word — word*) and before punctuation (*be :—* = *be:—*),
-   because print spacing is ambiguous and Document AI is inconsistent about it.
-   Type words separated as you read them, and don't worry about how the dashes
-   and punctuation are spaced.
+   all count as one space, and spacing around any punctuation mark is ignored
+   (*word—word* = *word — word*, *be :—* = *be:—*, *“ A* = *“A*): the scorer
+   treats every punctuation mark as its own token, because print spacing is
+   ambiguous and Document AI is inconsistent about it.
 6. **Keyboard short cuts are fine.** Straight or curly quotes, and `--` or `—`
    for a dash, are made the same in both texts before scoring. Use a plain-text
    editor so nothing gets auto-formatted (e.g. VS Code, not TextEdit rich text).
@@ -74,8 +73,13 @@ The script can be re-run as often as you like: empty transcriptions are skipped
 and listed. Outputs:
 
 - `ocr_scores.csv`: one row per box and text type, with raw edit counts.
-- `ocr_summary.md`: totals overall, by layout and by year, plus the 10 worst
-  boxes.
+- `ocr_summary.md`: totals overall, without ocr_05, by layout and by year, a
+  table of error types, and the 10 worst boxes.
+- `ocr_word_errors.csv`: every token difference, with its error type from
+  `ocr_error_categories.csv` (hand-assigned against the crops).
+
+Gold corrections made after scoring, each confirmed by Owen against the crop,
+are listed in `gold_check_list.csv`.
 
 **Two texts are scored against each transcription:**
 
@@ -112,3 +116,57 @@ and listed. Outputs:
 - The edit distance is the standard Levenshtein dynamic program, written in
   `score_ocr.py` and checked by self-tests. No packages beyond the Python
   standard library are needed.
+
+## Part B: coverage
+
+```
+~/anaconda3/bin/python ocr_coverage.py   # about 30 seconds for all 20 volumes
+```
+
+**What it asks.** Part A measures whether Document AI reads words correctly.
+Part B measures whether every word Document AI read reaches the pipeline's
+output, and where it goes: article body, front/back matter, title, caption,
+table, page furniture, a repeat-scan page, or no box at all. It needs no gold,
+so it runs on every page of every frozen v8 volume (478 pages, about 814,000
+words), and it can be rerun on the full-run output as a check.
+
+**How it differs from the gold article evaluations**
+(`evaluation/evaluating_v8_article_extraction/` and earlier). Those check
+article *structure*: where each article starts and ends (by its first and last
+words), its title, front/back matter, series, continuations, issue number and
+date. They do not read the text between an article's first and last words, so
+a line or box lost mid-article would not show there. Part B checks the
+*completeness* of that text. The three together:
+
+| evaluation | question | scope |
+|---|---|---|
+| gold article evaluations | is the text cut into the right articles, with the right fields? | test issues, hand-annotated |
+| Part A (accuracy) | are the words read correctly? | 40 boxes, blind transcription |
+| Part B (coverage) | does every word read reach the output? | every page, automatic |
+
+**How it works.** For each page, Document AI's words are matched by count to
+the words in the pipeline's boxes (regions CSV), grouped by each box's role.
+Words are Part A's normalised words (lowercase, punctuation removed). A word
+the pipeline joined across a line end ("custom") is paired with the two halves
+Document AI read ("cus", "tom"). The scan's own stamp (HathiTrust lines and
+library marks) is not printed text and is left out.
+
+**Limits.**
+- Matching by count cannot tell whether a word went into the *right* article on
+  its page (ocr_05's line-start words, put into a neighbouring paragraph, still
+  count as body text). The gold evaluations' boundary checks cover that.
+- For a common word missing on a page, the line it is pinned to in
+  `ocr_coverage_lost_lines.csv` is a guess; the page and the word are right.
+- The kinds of lost line (OCR noise, head of page, foot of page, printer's mark,
+  body of page) are set by simple rules, described in the summary.
+
+**Outputs.**
+- `ocr_coverage_summary.md`: headline, overall, by layout, build vs test, by
+  volume, kinds of lost line, pages losing the most body text, and the largest
+  lost lines to check on the page images.
+- `ocr_coverage_pages.csv`: one row per page, words per destination.
+- `ocr_coverage_lost_lines.csv`: every Document AI line with words in no box,
+  with its position (x, y as shares of the page).
+- `ocr_coverage_changed_words.csv`: words in boxes that Document AI did not read
+  on that page.
+

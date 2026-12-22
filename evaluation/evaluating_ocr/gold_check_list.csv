@@ -1,0 +1,61 @@
+sample_id,gold_as_typed,suggested_reading,kind,owen_verdict
+ocr_03,is a a-teending,is a-teending,doubled word,correct
+ocr_04,death the tore,death he tore,wrong word,correct
+ocr_06,antiquties,antiquities,spelling slip,correct
+ocr_07,"modern time,","modern times,",wrong word,correct
+ocr_07,Giovanni the father,"Giovanni Santi, the father",missing word,no change: gold already right; OCR doubles the word
+ocr_09,adherent should,adherents should,wrong word,correct
+ocr_11,hieght,height,spelling slip,correct
+ocr_11,must tough,must touch,wrong word,correct
+ocr_11,or all the former,for all the former,wrong word,correct
+ocr_12,sentiments expressed,sentiments here expressed,missing word,correct
+ocr_12,positon,position,spelling slip,correct
+ocr_12,making making,making,doubled word,correct
+ocr_12,langauge,language,spelling slip,correct
+ocr_13,lower that that,lower than that,wrong word,correct
+ocr_13,desscend,descend,spelling slip,correct
+ocr_13,heat wich,heat which,spelling slip,correct
+ocr_13,that wich,that which,spelling slip,correct
+ocr_17,Such facetiousness,SUCH facetiousness,small capitals (rule 3),correct
+ocr_17,harmless I say,"harmless, I say",missing punctuation,correct
+ocr_17,us ; it if may,us ; if it may,word order,correct
+ocr_17,in a a manly,in a manly,doubled word,correct
+ocr_18,intenally,internally,spelling slip,correct
+ocr_18,veritcally,vertically,spelling slip,correct
+ocr_19,dessensions,dissensions,spelling slip,correct
+ocr_19,shilp-building,ship-building,spelling slip,correct
+ocr_19,"elm, the cypress","elm, the cedar, the cypress",missing word,no change: gold already right; OCR doubles the word
+ocr_21,subjet,subject,spelling slip,correct
+ocr_21,Englad,England,spelling slip,correct
+ocr_23,perfured,perjured,spelling slip,correct
+ocr_23,supersition,superstition,spelling slip,correct
+ocr_24,justice we,"justice, we",missing punctuation,correct
+ocr_24,would the directors,would directors,extra word,correct
+ocr_26,nobilit,nobility,spelling slip,correct
+ocr_26,all other in,all others in,wrong word,correct
+ocr_26,and become appearance,and becoming appearance,wrong word,correct
+ocr_27,"white har,","white hair,",spelling slip,correct
+ocr_27,on top of,on the top of,missing word,correct
+ocr_28,to the shepherds,to shepherds,extra word,correct
+ocr_28,comforter for minds,comforter of minds,wrong word,correct
+ocr_28,slumb'ring with,"slumb'ring, with",missing punctuation,correct
+ocr_29,form on wave,form one wave,wrong word,correct
+ocr_29,sounds from,sound from,wrong word,correct
+ocr_29,this matter.,this manner.,wrong word,correct
+ocr_30,slide of beef,slice of beef,wrong word,correct
+ocr_31,commences and anti-,commences an anti-,wrong word,correct
+ocr_31,at ever second,at every second,wrong word,correct
+ocr_32,tewnty-five,twenty-five,spelling slip,correct
+ocr_32,interior craft,inferior craft,wrong word,correct
+ocr_34,heavely,heavenly,spelling slip,correct
+ocr_34,its bands,its banks,wrong word,correct
+ocr_35,not all my,not allow my,wrong word,correct
+ocr_35,ther performance,the performance,spelling slip,correct
+ocr_35,fingeres,fingers,spelling slip,correct
+ocr_35,"for to speak,'",for to speak.',wrong punctuation,correct
+ocr_35,skill united,"skill, united",missing punctuation,correct
+ocr_36,of her certificate,of his certificate,wrong word,correct
+ocr_36,like man,like a man,missing word,correct
+ocr_36,feallow,fellow,spelling slip,correct
+ocr_37,chiegs,chiefs,spelling slip,correct
+ocr_37,his from enveloped,his form enveloped,wrong word,correct
