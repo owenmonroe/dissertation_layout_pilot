@@ -30,6 +30,13 @@ The steps planned before the full run are done:
    version number (Owen, 2026-12-19; name to decide). The code currently
    writes to `v9`, which is identical to v8. The run should be made from the
    frozen v8 code, with the commit recorded in `run_info.json`.
+   - **The data folder:** a new folder in the home folder (not the
+     iCloud-synced Desktop), created together with Owen. Anything done
+     outside the repo (creating, writing, deleting) is planned and done
+     together, step by step, with great caution (Owen, 2026-12-22).
+   - **Nothing is ever written to `dissertation_texts`** (Owen, decided): the
+     source PDFs are read only. `images_dir`, which now saves page images
+     next to the PDF, must be changed to the data folder first (risk 3).
 2. **Volume keys.** HathiTrust ID for each file, a readable key for each
    printed volume (see "Keys" below); decide before the run, so every output
    and table uses the final keys.
@@ -39,11 +46,23 @@ The steps planned before the full run are done:
    two volumes before the run (50 printed volumes in all). Then build the
    file and volume tables. Chambers vols 7 and 10 are left out (no scan
    found).
+   - **Owen checks every split point by hand** (decided, risk 6).
+   - **Owen cleans the PDFs by hand** (decided, risk 1): deletes blank pages
+     and HathiTrust or library scan pages before the run.
+   - **Editions** may be a complex idea for keying: Owen to check each volume,
+     and to check and describe Chambers vol. 9 (the American reprint).
 4. **Model runs, storage and cost.** Page images, DocLayout-YOLO and Document
    AI for every page (`pipeline/run_volume.py`): about 14,000 pages, about
    $20 of Document AI, and page images too big to keep. See the note "Scale,
    storage, cost, and which repo" below.
+   - **Whole-volume runs first** (decided, Owen; risk 1): three whole volumes
+     (one Penny, one Saturday two-volume file, one Chambers), read and timed,
+     before the other 47.
+   - **The setup code is checked to change no results** (risk 4).
 5. **Checks on every volume, by script:**
+   - the issue sequence: numbers rise by exactly one (issues always count up
+     one by one, Owen) and dates by a week, with no gaps or repeats; every
+     `inferred` issue whose number was read is listed for a look (risk 2);
    - the OCR coverage count (`evaluation/evaluating_ocr/ocr_coverage.py`),
      flagging pages where unusually many words fall out;
    - the printed-index check (`volume_index.py`), where a volume has an index;
@@ -55,6 +74,105 @@ The steps planned before the full run are done:
      co-occurrence and juxtaposition analysis;
    - a taxonomy of article forms (title, epigraph, byline, series heading and
      so on): an idea in `article_forms_taxonomy_plan.md` (Owen, 2026-12-22).
+
+## Risks before the full run (2026-12-22)
+
+Storage is planned for (below). These are the other problem points, roughly
+by risk, with Owen's decisions where made. Points 1, 3 and 4 are setup work
+to finish before the first volume; point 2 becomes a script check on every
+volume.
+
+**1. Whole volumes hold pages the pipeline has never seen (biggest risk).**
+Every test so far ran on extracts of 2–3 issues with hand-chosen page ranges.
+A whole HathiTrust PDF also has the HathiTrust notice page, library or Google
+scan pages, the title page, preface, contents and index, plates, blank
+pages, maps, and in a two-volume file a second set of these partway through.
+These could become junk articles or false issue starts.
+- **Owen will clean the PDFs by hand** (decided): go through each file and
+  delete blank and scan pages before the run.
+- Each volume's page range (`pages=`) covers only its issues; its index pages
+  are set apart (`index_pages=`).
+- **Whole-volume runs first (decided, Owen):** before all 50 volumes, run
+  three whole volumes (one Penny, one Saturday two-volume file, one
+  Chambers) and read the output: junk articles, issue starts, the issue and
+  date sequence, the index check.
+
+**2. Issue numbers across a whole volume (about 52 issues in a row).** Issues
+always count up one by one (Owen). How the pipeline reads them now:
+- **The masthead first:** each issue's number is read from its masthead (or,
+  in Penny from 1841, the "No. N." at the page foot).
+- **Then the neighbours** (`infer_from_neighbours`, v3 d2): within a run of
+  issues whose printed pages follow on, the numbers must rise by one. The
+  starting number the most issues agree on wins. An unread number is filled
+  in, and a read number that disagrees is replaced (marked `inferred` in
+  `issue_check`), unless it is one OCR-confusable digit off ("3" read as
+  "8"), which is corrected instead. Breaks in the sequence that remain are
+  flagged as gaps or restarts.
+- **The risk:** neighbour inference and page counting have only seen three
+  issues at a time. A missing or repeated scan page can make issues look
+  continuous when they aren't, and the vote then overwrites a correctly
+  read number. This happened with Penny No. 200, read as 206 in the v7 test,
+  because the extract skipped issues. Chambers 1844 reads its printed page
+  number on only 2 of 16 pages and counts on from those.
+- **Check, by script, on every volume:** numbers rise by exactly one, dates
+  by exactly a week (allowing for monthly supplements), with no gaps or
+  repeats; and every `inferred` issue where a number *was read* is listed
+  for a look.
+
+**3. Nothing may be written to the `dissertation_texts` folder (Owen,
+decided).** The source PDFs in `~/Desktop/dissertation_texts/primary_texts/`
+are read only. Two things now break this:
+- **`images_dir`** (`magazine_rules_config.py`, line 137) is the folder where
+  the page images made from a volume's PDF are saved, for YOLO, Document AI
+  and extraction to read. It is set to "next to the PDF"
+  (`<PDF folder>/images/<volume>_images/`). Run on the source PDFs as it is,
+  it would write hundreds of GB of images into `dissertation_texts`, which is
+  also on the iCloud-synced Desktop. **It must be changed** to put images in
+  the data folder (e.g. `~/dissertation_data/full_run/images/`), along with
+  the other two output paths (see "How the pipeline would write outside the
+  repo").
+- **Deleting images after each volume** (decided) is not built yet.
+
+**4. The setup code must not change results.** The full run needs new code:
+the data folder, the new keys, the volume table, image deletion. None of it
+touches a rule. Before the run: `check_verified.py` still passes, and a
+re-run of one v8 test volume gives identical output. Then the full run is
+v8, and is recorded as such in `run_info.json`.
+
+**5. Years never sampled.** The rules come from extracts of about 19
+volumes. Not used for article rules: Penny 1833–34, 1837, 1839–42; Saturday
+1833, 1835–36, 1839, 1841–42; Chambers 1833–35, 1842. (The v7 masthead check's
+84 single pages came from across the magazines, so some of these years'
+mastheads have been seen.) A layout or masthead change in one of these would
+show as missed issue starts or odd articles, which the checks in point 2 and
+the whole-volume runs catch. Penny's foot numbers were seen on
+1843–44 only, and are assumed from 1841.
+
+**6. Volume splits are checked by hand (Owen, decided).** For each of the 15
+two-volume files, Owen finds and checks the page where the second volume
+starts; one wrong boundary would mislabel a whole volume.
+
+**7. Smaller points.**
+- Document AI has no retry: a network or quota error stops the run. A re-run
+  skips pages already done, so nothing is paid twice; a long run may need
+  restarting by hand.
+- Time YOLO and Document AI on one whole volume (part of point 1) to know how
+  long 14,000 pages takes.
+- A Google billing budget alert before starting.
+- Each volume needs its own index page range; later indexes' OCR is often
+  scrambled, which only weakens the index check (it flags, never changes
+  articles).
+
+**8. For the analysis, not the run.**
+- **Chambers vol. 9** (American reprint): Owen to check and describe the
+  volume.
+- **Editions:** what an edition is, for keying, may be complex; Owen to check
+  each volume (see "Volume keys" below).
+- **Chambers has no 1838 or 1841:** counts by year must allow for it.
+- **Many articles (accepted, Owen):** splits at section headings in long
+  articles are hard to avoid, and will add up over 14,000 pages, so article
+  counts run somewhat high. No text is lost, and many articles is the
+  project's result anyway.
 
 ## Notes and suggestions
 
@@ -301,7 +419,11 @@ but the crops are saved separately. Remaking an image needs only its PDF and
 `venv_build_test/pdf_to_images.py`.
 
 **Open questions for Owen:**
-- The data folder's exact location and name on each of the three.
+- The data folder's exact name, and its place on the external drive and
+  OneDrive. On the computer it will be a new folder in the home folder
+  (Owen, 2026-12-22), not on the iCloud-synced Desktop. Anything done outside
+  the repo (creating, writing, deleting) is planned and done together, with
+  great caution (Owen).
 - Whether to rename this repo (GitHub keeps redirects from the old name).
 
 ### Volume keys: name by volume number and edition, not by year (suggestion, not decided)
